@@ -1,0 +1,472 @@
+{
+  "temple": {
+    "qin": "Qin Mausoleum",
+    "inca": "Temple of the Sun",
+    "egypt": "Pharaoh’s Tomb",
+    "angkor": "Temple of Faces",
+    "atlantis": "Sunken Temple"
+  },
+  "story": {
+    "qin": "The keepers put out every lamp when they sealed the tomb. Now, when someone enters, the bronze lamps wake one by one.",
+    "inca": "Clouds hide the mountain path until dawn gilds the steps. The priests followed that light and hid the sun’s reflection inside.",
+    "egypt": "A sandstorm buried the entrance. At the end of the painted gallery, a scarab rolls the last ray of sunlight west.",
+    "angkor": "The rains let roots pry the gates apart. They say the stone faces turn to watch anyone who hesitates at a crossing.",
+    "atlantis": "When the city sank, its bells fell silent above the waves. A faint echo lingers in the coral as the tide sweeps through the arches."
+  },
+  "skins": {
+    "sentinel": "Clay Sentinel",
+    "paper": "Paper Guide",
+    "spirit": "Bronze Lamp Spirit",
+    "beast": "Tomb Beast",
+    "priest": "Sun Priest",
+    "jaguar": "Jaguar",
+    "serpent": "Feathered Serpent",
+    "watcher": "Stone Watcher",
+    "jackal": "Jackal Guard",
+    "mummy": "Mummy",
+    "hawk": "Falcon Priest",
+    "scarab": "Scarab",
+    "yaksha": "Yaksha",
+    "dancer": "Celestial Dancer",
+    "naga": "Naga",
+    "lion": "Stone Lion",
+    "trident": "Tide Warden",
+    "siren": "Siren",
+    "jellyfish": "Moon Jelly",
+    "crab": "Coral Crab"
+  },
+  "templeInfo": {
+    "qin": "Circle the burial halls. Turn at a junction to slip behind a pursuer.",
+    "inca": "Search the terraces in loops. Save a smoke bomb for the way back.",
+    "egypt": "Clear one gallery at a time. Check the map for gems left behind.",
+    "angkor": "Use the crossroads to draw guards away from the last few coins.",
+    "atlantis": "Plan a route to the outer gates. The red guard speeds up again below 10% of coins remaining."
+  },
+  "relic": {
+    "qin": "Jade Pendant",
+    "inca": "Golden Sun Disc",
+    "egypt": "Scarab Amulet",
+    "angkor": "Golden Idol",
+    "atlantis": "Heart of the Deep"
+  },
+  "relicInfo": {
+    "qin": "A jade pendant carved with the seal of the tomb.",
+    "inca": "Fine lines on this golden disc trace the path of the sun.",
+    "egypt": "The scarab’s golden wings guard the pharaoh’s name.",
+    "angkor": "The golden idol watches over the last gate of the temple.",
+    "atlantis": "A blue stone that still holds the light of the sunken city."
+  },
+  "training": {
+    "unranked": "Trial Court · Unranked",
+    "recommend": "New here? Try the Trial Court",
+    "choose": "Choose any tablet. Skip or replay a trial whenever you like.",
+    "progress": "{done} / 8 complete",
+    "done": "Done",
+    "safe": "Guards move slowly here. Supplies are temporary. Only completed trials are saved.",
+    "suggest": "Try trial {n}",
+    "ready": "Return to the route to begin your expedition.",
+    "resetMarks": "Clear trial checkmarks",
+    "confirm": "Clear all trial checkmarks? Expedition progress and items will be kept.",
+    "resetDone": "Trial checkmarks cleared.",
+    "reset": "Reset step",
+    "leave": "Exit",
+    "skip": "Skip & return",
+    "back": "Trial Court",
+    "start": "Start practice",
+    "next": "Next step",
+    "replay": "Replay trial",
+    "review": "Trial complete · Recap",
+    "passed": "Step complete",
+    "spotted": "Spotted. Try Light Foot before heading up.",
+    "caught": "Back at this checkpoint with fresh supplies.",
+    "expired": "Effect ended. Supplies refilled. Try again.",
+    "saved": "A doll saved you. The gate is open.",
+    "gate": "Follow the gold marker to the gate.",
+    "sprint": "Frenzy! Dolls are disabled. Reach the gold gate.",
+    "immune": "Invulnerable",
+    "noise": "Footstep radius · {n} tiles",
+    "touch": "Keep moving up into the glowing wall.",
+    "chaos": "Approach a confused guard and tap the mallet or press E.",
+    "respawn": "Shattered! Watch it respawn in {n}s.",
+    "smash": "Move within one tile and swing your mallet.",
+    "stepBack": "Step down one tile and wait for the guard to trigger the snare.",
+    "wait": "Wait for the smoke to block the guard.",
+    "bench": "Practice bench",
+    "benchHelp": "Fill a stack of Crude Speed Boosts. Craft and equip a Common one.",
+    "capacity": "Normal, Hard and Challenge have 5, 3 and 2 slots. Each stage limits the grade you can bring.",
+    "actions": [
+      "Take a Crude Speed Boost",
+      "Craft 3 Crude into 1 Common",
+      "Equip the Common Speed Boost"
+    ],
+    "walk": {
+      "name": "Move & collect",
+      "goals": [
+        "Go up, then right. Collect everything and head down to the gate."
+      ],
+      "hints": [
+        "Hold WASD, arrow keys or the on-screen pad. Release to stop, turn at a junction or reverse at any time."
+      ],
+      "review": [
+        "Walk over coins and gems to collect them. Gems add points.",
+        "Release or meet a wall to stop. Reverse at any time.",
+        "Collect every coin and gem to open a gate. Tap the map or press Tab or M to enlarge it."
+      ]
+    },
+    "quiet": {
+      "name": "Quiet steps",
+      "goals": [
+        "Use Light Foot, then go straight up without alerting the patrol."
+      ],
+      "hints": [
+        "Tap the green footprints or press 1, then hold up. A wider footstep ring makes you easier to hear."
+      ],
+      "review": [
+        "Your steps reach two tiles while moving. Standing still is silent.",
+        "Sound travels along corridors. Even silent steps cannot hide you up close.",
+        "A question mark means alert. An exclamation mark means pursuit. Gain distance to break the chase."
+      ]
+    },
+    "doll": {
+      "name": "Decoy dolls",
+      "goals": [
+        "Wait for a guard to catch you. After teleporting, reach the gate."
+      ],
+      "hints": [
+        "You have two dolls. Watch for the brief shield and the gold gate marker."
+      ],
+      "review": [
+        "A catch spends one doll and moves you to a random safe tile.",
+        "You are invulnerable for 1.5 seconds after teleporting.",
+        "With no dolls left or during frenzy, a catch ends the run."
+      ]
+    },
+    "tools": {
+      "name": "Items & targeting",
+      "steps": [
+        "Phase",
+        "Snare",
+        "Smoke",
+        "Boost"
+      ],
+      "goals": [
+        "Tap Phase or press 1 to target the visible guard.",
+        "Tap Snare or press 1, then step down one tile.",
+        "Tap Smoke or press 1 and wait for the guard.",
+        "Tap the bolt or press 1 to boost your speed."
+      ],
+      "hints": [
+        "The guard behind the wall is out of sight. Pursuers take priority, then the nearest target.",
+        "The snare lands under you. Move away before the guard steps on it.",
+        "Smoke covers your tile. Let it block the guard’s path.",
+        "Speed Boost and Light Foot affect you. Neither needs a target."
+      ],
+      "review": [
+        "Phase and Petrify require a clear on-screen target. No target costs nothing.",
+        "Walk through phased guards. Snared guards can still catch you.",
+        "Only you can enter smoke. Each self-buff refreshes its own timer."
+      ]
+    },
+    "hammer": {
+      "name": "Stone & mallet",
+      "goals": [
+        "Tap Petrify or press 1. Move close, then tap the mallet or press E."
+      ],
+      "hints": [
+        "Strike on the same tile or one tile away. Watch the guard respawn at its altar."
+      ],
+      "review": [
+        "Strike petrified or confused guards. A swing locks movement for 0.35s and cools down in 0.8s.",
+        "Chained shatters award 200, 400, 800 and 1,600 points. Guards respawn.",
+        "Only a shatter before frenzy counts toward the kill star."
+      ]
+    },
+    "craft": {
+      "name": "Stack & craft",
+      "goals": [
+        "Fill a stack, craft a better item, then equip it."
+      ],
+      "hints": [
+        "The practice bench uses its own supplies. Your regular locker stays untouched."
+      ],
+      "review": [
+        "Matching items stack by grade. Limits are 6, 4, 3, 2 and 1.",
+        "Combine three identical items to raise the grade by one.",
+        "Check the stage grade cap. Normal, Hard and Challenge offer 5, 3 and 2 slots."
+      ]
+    },
+    "relic": {
+      "name": "Keys & relics",
+      "goals": [
+        "Go up for the key, touch the wall, then shatter a confused guard."
+      ],
+      "hints": [
+        "Keep moving up to the glowing wall. Move left or right, then tap the mallet or press E."
+      ],
+      "review": [
+        "Search treasure spots for the key. Carrying it reveals a guide to the wall.",
+        "Touching the wall spends the key. The relic confuses guards so you can pass through or shatter them.",
+        "Escape with the key for silver or the relic for gold. Trials award no borders."
+      ]
+    },
+    "escape": {
+      "name": "Final frenzy",
+      "steps": [
+        "Coin",
+        "Gem"
+      ],
+      "goals": [
+        "Go up for the last coin. Keep going up to escape.",
+        "Go up two tiles for the gem, then turn right to escape."
+      ],
+      "hints": [
+        "Every guard will pursue you. Plan your route first. A catch resets only this step.",
+        "The last gem can trigger frenzy too. Hold right as you reach the junction."
+      ],
+      "review": [
+        "Either a coin or a gem can be the final pickup.",
+        "When the gate opens, all guards chase you and dolls stop working.",
+        "Follow the gold marker. Step onto the gate to escape."
+      ]
+    }
+  },
+  "hub": {
+    "training": "Trial Court",
+    "home": "Sanctuary",
+    "route": "Expeditions",
+    "workshop": "Workshop",
+    "codex": "Collection",
+    "history": "Challenge records",
+    "settings": "Settings",
+    "go": "Depart",
+    "back": "Return to sanctuary",
+    "abandon": "Abandon expedition",
+    "confirm": "Leave this run? All items in your pack will be lost. A spent key cannot be recovered.",
+    "retry": "Retry with an empty pack",
+    "new": "New seed · empty pack",
+    "lab": "Free play & replays",
+    "practice": "Practice only · progress is not saved",
+    "stage": "Temple {n}",
+    "normalGate": "Clear all five temples on Normal to unlock Hard and Challenge.",
+    "nextGate": "Clear the previous temple",
+    "open": "All five temples available",
+    "locked": "Locked",
+    "best": "Best score",
+    "noBest": "No clears yet",
+    "locker": "Locker",
+    "pack": "Pack",
+    "bench": "Crafting bench",
+    "max": "Max grade · {grade}",
+    "unlockBench": "Clear the first temple on Normal to unlock the locker and crafting bench.",
+    "empty": "Empty",
+    "move": "Tap or drag to transfer one item. Changing the destination returns your pack to the locker.",
+    "craftHint": "Combine three matching items. Locker items are used first, then your pack. The result goes to the locker.",
+    "materials": "Locker {a} · Pack {b}",
+    "blocked": "Check the grade cap and available slots.",
+    "made": "Crafted {item}",
+    "rule": "Unused items return on victory. Defeat or abandonment empties your pack.",
+    "itemHint": "Pick up this item to reveal its use.",
+    "relicHint": "Find the key, open the hidden wall and escape with the relic.",
+    "relicEffect": "On pickup, gain 1,000 points and confuse active guards for a base duration of 6 seconds.",
+    "tool": "Sanctum Hammer",
+    "toolInfo": "Permanent. Shatters a petrified or confused guardian within one tile. Does not use a slot.",
+    "challenge": "Random maze · Gems ×3 · +10 per second under {par}s · +1,000 for no decoys used",
+    "historyHint": "Each seed has a separate best. Retrying uses current progress. Switching temples or modes returns packed items to the locker.",
+    "version": "Rules {version}",
+    "time": "Time bonus",
+    "safe": "No damage bonus",
+    "noDoll": "No decoys used",
+    "kill": "Shatter before frenzy",
+    "shatter": "Shatter",
+    "clear": "Escape",
+    "returned": "Returned to locker · {n}",
+    "lost": "All carried items lost. No new stars or records.",
+    "keyLost": "The key was spent. The relic was not saved.",
+    "drop": "Hold an item or press Shift + 1–5 to discard one.",
+    "dropped": "Discarded {item}",
+    "local": "Saved in this browser. Reloading resumes your expedition on pause.",
+    "temporary": "Storage unavailable. New changes may be lost on reload.",
+    "newer": "Newer save detected. This session will not overwrite it.",
+    "recovered": "Recovered the last valid save. The damaged copy was backed up.",
+    "restored": "Unreadable save backed up. Started a new local save.",
+    "changed": "Another tab updated the save. Reload to use it. This tab is no longer saving.",
+    "invalid": "Could not resume. Your original pack was returned.",
+    "levels": "Normal clears · {n}/5",
+    "items": "Packed · {n}/{max}",
+    "failedMap": "Could not generate this maze. Choose another seed.",
+    "guardians": "Guard tactics",
+    "guardianHint": "These tactics apply during pursuit. In the final frenzy, all four guards chase you directly."
+  },
+  "app": {
+    "title": "TempleMaze · P0.5 Rule Debug",
+    "subtitle": "2D debug arena · Fixed-step simulation"
+  },
+  "scene": {
+    "volume": "Volume",
+    "motion": "Reduce motion",
+    "symbols": "Guard symbols",
+    "symbolHint": "Show a distinct shape for each guard on the map and above the guard.",
+    "lost": "Graphics paused. Waiting for the display to recover.",
+    "reload": "Reload game",
+    "notices": "Credits and licenses",
+    "soundOn": "Game audio · On",
+    "soundOff": "Game audio · Off",
+    "title": "Temple Maze",
+    "map": "Toggle map size",
+    "remaining": "Remaining",
+    "collect": "Collect all coins and gems",
+    "wall": "Find the hidden wall",
+    "saved": "Decoy used",
+    "noHammer": "No breakable guardian nearby",
+    "resume": "Resume",
+    "debug": "2D lab",
+    "replay": "Replay",
+    "up": "Up",
+    "left": "Left",
+    "down": "Down",
+    "right": "Right",
+    "controls": "Hold WASD, arrows or the pad to move. Use 1–5 for items, E for the hammer, Tab or M for the map and Esc to pause.",
+    "metrics": "{fps} FPS · {calls} draws · {triangles} triangles",
+    "fallback": "3D could not start. Open the 2D arena"
+  },
+  "debug": {
+    "difficulty": "Difficulty",
+    "language": "Language",
+    "newRun": "New run",
+    "retrySameSeed": "Retry same seed",
+    "replayClear": "Watch clear ×8",
+    "replayFail": "Watch failure ×8",
+    "replaying": "Replay ×8",
+    "paused": "Paused",
+    "controls": "Hold WASD / arrows to move · 1–5 use item · E hammer · R exit replay and start a new run",
+    "seedValue": "Seed {seed}",
+    "coins": "Coins",
+    "gems": "Gems",
+    "score": "Score",
+    "time": "Time",
+    "dolls": "Decoy dolls",
+    "items": "Items",
+    "noItems": "No items — find an item stand",
+    "hammer": "Hammer",
+    "hammerHint": "[E]",
+    "hammerCooldown": "Hammer cooling down",
+    "key": "Key",
+    "keyHeld": "Key held",
+    "keyNone": "No key",
+    "relic": "Relic",
+    "relicObtained": "Relic obtained",
+    "relicNotObtained": "No relic",
+    "frenzy": "Final Frenzy",
+    "frenzyActive": "FINAL FRENZY · exit open",
+    "status": "Status",
+    "stars": "Stars",
+    "border": "Border",
+    "guardians": "Guardians",
+    "player": "Player",
+    "noTarget": "No visible target",
+    "inventoryFull": "Inventory full — cannot pick up",
+    "itemUsed": "Used {item}",
+    "resultSummary": "{status} · {stars}★ · {border} · {score} pts",
+    "restartHint": "Press R or New run to restart",
+    "visibilityNote": "The 2D lab treats all guardians as visible. In 3D, item lock requires an on-screen target and a clear line of sight.",
+    "playerTile": "Player tile {tile}"
+  },
+  "runStatus": {
+    "playing": "Playing",
+    "cleared": "Cleared",
+    "failed": "Failed"
+  },
+  "difficulty": {
+    "normal": "Normal",
+    "hard": "Hard",
+    "challenge": "Challenge"
+  },
+  "item": {
+    "phase": {
+      "short": "Phase",
+      "name": "Phase Out",
+      "desc": "Freeze a guard in place and walk through it safely. Targets visible guards with a clear line of sight, prioritizing frenzy, then pursuit, then proximity."
+    },
+    "trap": {
+      "short": "Snare",
+      "name": "Snare",
+      "desc": "Set a snare on your tile for 15 seconds. A trapped guard stays put but can still catch you."
+    },
+    "petrify": {
+      "short": "Stone",
+      "name": "Petrify",
+      "desc": "Turn a guard to stone. Shatter it with the Spirit-Sealing Mallet. Targets visible guards with a clear line of sight, prioritizing frenzy, then pursuit, then proximity."
+    },
+    "speed": {
+      "short": "Haste",
+      "name": "Speed Boost",
+      "desc": "Move 10–32% faster for 4–10 seconds, depending on grade."
+    },
+    "lightFoot": {
+      "short": "Quiet",
+      "name": "Light Foot",
+      "desc": "Cuts footstep radius by 50–100% for 5–12 seconds. Nearby guards can still sense you."
+    },
+    "smoke": {
+      "short": "Smoke",
+      "name": "Smoke Bomb",
+      "desc": "Block guards from entering your tile for 3–9 seconds. You can walk through the smoke. Cast during frenzy to double its duration."
+    }
+  },
+  "grade": {
+    "crude": "Crude",
+    "common": "Common",
+    "fine": "Fine",
+    "flawless": "Flawless",
+    "perfect": "Perfect"
+  },
+  "guardian": {
+    "red": {
+      "name": "Crimson Guardian",
+      "short": "R",
+      "desc": "Chases you directly. It speeds up when fewer than 20% of the coins remain."
+    },
+    "pink": {
+      "name": "Pink Ambusher",
+      "short": "P",
+      "desc": "Aims four tiles ahead. When you face up, it also aims four tiles to your left."
+    },
+    "blue": {
+      "name": "Blue Weaver",
+      "short": "B",
+      "desc": "Uses the red guard’s position to flank you. Turn early to break the pincer."
+    },
+    "orange": {
+      "name": "Orange Wanderer",
+      "short": "O",
+      "desc": "Hunts you when the horizontal and vertical gaps add up to eight tiles or less. Otherwise it heads for its corner."
+    }
+  },
+  "condition": {
+    "normal": "Normal",
+    "trap": "Trapped",
+    "phase": "Phased",
+    "petrify": "Petrified",
+    "chaos": "Chaos",
+    "respawn": "Respawning"
+  },
+  "behavior": {
+    "patrol": "Patrol",
+    "alert": "Alert",
+    "hunt": "Hunt",
+    "frenzy": "Frenzy"
+  },
+  "level": {
+    "debug": {
+      "name": "Debug Arena"
+    },
+    "challengeRandom": {
+      "name": "Uncharted Temple"
+    }
+  },
+  "border": {
+    "none": "No border",
+    "silver": "Silver border",
+    "gold": "Gold border"
+  }
+}
