@@ -54,6 +54,15 @@ pnpm smoke:portal    # 需要 Chrome；可用 CHROME_PATH 指定
 3. 在 Y8 后台用预览/验证流程确认 SDK 接入正确，再提交发布 / 更新。
 4. 在真实 Y8 页面实测：首次出征 `start` 广告、后续出征（点击 Retry/再次出征）`next` 广告、结算页不自动弹广告、广告期间静音、广告后能继续操作、广告拦截器下仍能正常游戏。
 
+## Y8 提交要求与素材（2026-12-31 核对官方文档）
+
+- 官方依据：https://docs.y8.com/studio/media/ 、/studio/game-requirements/ 、/sdk/ad-placement-guidelines/ 、/sdk/advertising/ 。提交审核前每个图片槽位至少 1 张图，并至少有 1 个 gameplay 视频；每次更新都重新审核；媒体槽位批准后 7 天内不能换。
+- 图片槽位：Standard 760×570（4:3，≤2MB，≤6 张）；Widescreen 1280×720（16:9，≤5MB，≤6 张）；Landscape Promo 1920×1080（≤5MB，≤3 张）；Portrait Promo 1080×1920（≤5MB，≤3 张）；Game Card Promo 760×570（4:3，≤2MB，≤3 张）。JPG/PNG 尺寸必须精确，不能黑边/拉伸。
+- 视频：16:9 至少 1280×720、至少 15 秒、MP4/MOV ≤50MB，前 20 秒为预览，必须一镜到底真实玩法；可选 4:3 clip 恰好 960×720（否则 Y8 会从 16:9 中间裁切，会裁掉两侧 HUD）。
+- 单人游戏插屏必须由玩家点击按钮触发；结算/失败自动插屏不允许，因此 `runResult` 关闭。暂停放在 `beforeAd`、恢复放在 `afterAd`。
+- 门户构建已隐藏并禁用 `?mode=lab` / `?mode=2d` 开发入口（baseline `632f0f2`）。
+- 已生成并核验的媒体文件在本机 `releases/y8/media/`（截图、Promo、16:9 与 4:3 视频），表单英文文案与提交流程见本机 `releases/y8/submission-pack.md`。
+
 ## 合并 baseline 更新
 
 ```powershell
