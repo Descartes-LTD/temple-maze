@@ -1,0 +1,2 @@
+# Portal ZIPs are build products; keep them local / in CI artifacts.
+releases/*/

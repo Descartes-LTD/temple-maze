@@ -32,6 +32,8 @@ import { TempleScene } from "./scene";
 import { Overlay } from "./overlay";
 import { VIEW, position } from "./view";
 import { markup, icon } from "./ui";
+import { platform } from "../platform";
+import type { PlatformHost, RunEndReason } from "../platform/types";
 
 const READY_MS = 3000;
 const keys: Record<string, Direction> = {
@@ -80,6 +82,17 @@ export class TempleApp {
   private fps = 0;
   private inputs = new Map<string, Direction>();
   private visible = (_: Point, g: GuardianRuntime) => this.scene.view.visible(this.game, g);
+  /** A portal advertisement currently occupies the screen (audio muted, no ticks/input). */
+  private adPaused = false;
+  /** A campaign run (original or restored) is active and still owes one `runEnd`. */
+  private runActive = false;
+  private currentRunFirst = false;
+  private startedRun = false;
+  /** A departure is waiting for the platform's start-ad gate; UI actions are blocked. */
+  private departing = false;
+  readonly platformHost: PlatformHost = {
+    setAdPaused: (paused: boolean) => this.setAdPaused(paused),
+  };
 
   async start(root: HTMLElement) {
     let warning = "";
@@ -107,6 +120,8 @@ export class TempleApp {
       );
       this.paused = true;
     }
+    // A restored active expedition has already begun; it still owes one runEnd.
+    this.runActive = !!this.campaign?.data.active;
     this.layout(root);
     const canvas = el<HTMLCanvasElement>("world");
     this.scene = new TempleScene(canvas, await loadAssets(undefined, true));
@@ -146,6 +161,8 @@ export class TempleApp {
       this.readyMs = READY_MS;
       this.pause(false);
     }
+    // Only the real campaign shell talks to portal SDKs; `?mode=lab` is internal.
+    if (this.hub) platform.ready();
     requestAnimationFrame(this.frame);
   }
 
@@ -240,22 +257,55 @@ export class TempleApp {
     else if (s.trial === "craft") el("bench").innerHTML = practiceBench(s);
   }
 
+  /** Abandon an active run for the given reason and notify the platform once. */
+  private endRun(reason: RunEndReason) {
+    this.campaign!.abandon(this.game);
+    this.notifyRunEnd(reason);
+  }
+
+  private notifyRunEnd(reason: RunEndReason) {
+    if (!this.runActive) return;
+    this.runActive = false;
+    platform.runEnd({ firstRunInSession: this.currentRunFirst, reason });
+  }
+
+  /** Leave the current run to return to the hub. Blocked while a departure awaits an ad. */
   private leave() {
+    if (this.departing) return false;
     if (!this.campaign?.data.active) return true;
     if (!window.confirm(t("hub.confirm"))) return false;
-    this.campaign.abandon(this.game);
+    this.endRun("abandon");
     return true;
   }
 
-  private depart(seed?: number) {
-    if (!this.leave()) return;
+  /** Like `leave`, but an active run abandoned only to restart reports "restart". */
+  private leaveForRestart() {
+    if (!this.campaign?.data.active) return true;
+    if (!window.confirm(t("hub.confirm"))) return false;
+    this.endRun("restart");
+    return true;
+  }
+
+  private async depart(seed?: number) {
+    if (this.departing) return;
+    this.departing = true;
     try {
-      this.game = this.campaign!.start(seed);
-    } catch {
-      this.hub!.show(t("hub.failedMap"));
-      return;
+      if (!this.leaveForRestart()) return;
+      try {
+        this.game = this.campaign!.start(seed);
+      } catch {
+        this.hub!.show(t("hub.failedMap"));
+        return;
+      }
+      this.runActive = true;
+      this.currentRunFirst = !this.startedRun;
+      this.startedRun = true;
+      this.hub!.hide();
+      // Gameplay stays paused (hub-hidden pause state) until the ad gate resolves.
+      await platform.runStart({ firstRunInSession: this.currentRunFirst });
+    } finally {
+      this.departing = false;
     }
-    this.hub!.hide();
     this.resetScene();
   }
 
@@ -415,15 +465,38 @@ export class TempleApp {
     }
   }
 
+  /**
+   * Portal ad pause: only freezes the shell (no ticks, no input, no audio).
+   * It never changes `paused`, so releasing it cannot resume a pause owned by
+   * the player, a result screen or the hub.
+   */
+  private setAdPaused(paused: boolean) {
+    if (this.adPaused === paused) return;
+    this.adPaused = paused;
+    const g = this.game as GameEngine | undefined;
+    if (paused) {
+      this.audio.stop();
+      this.inputs.clear();
+      if (g && !this.replay && g.player.heldDirection) this.command(["release", g.player.heldDirection]);
+      this.showCountdown();
+    } else {
+      this.last = performance.now();
+      if (g && !this.paused) this.audio.start(g);
+    }
+  }
+
   private pause(value: boolean) {
     if (this.hub?.open || (this.lost && !value)) return;
+    // External resume is blocked while an ad occupies the screen or a departure
+    // waits for the platform's start-ad gate.
+    if (!value && (this.departing || this.adPaused)) return;
     const g = this.game;
     const s = this.training;
     this.paused = value || !!g.result || (!!s && s.state !== "playing");
     this.inputs.clear();
     if (!this.replay && g.player.heldDirection) this.command(["release", g.player.heldDirection]);
-    if (!this.paused) this.audio.start(g);
-    else if (s || !g.result || document.hidden) this.audio.stop();
+    if (!this.paused && !this.adPaused) this.audio.start(g);
+    else if (s || !g.result || document.hidden || this.adPaused) this.audio.stop();
     this.soundLabel();
     if (this.paused && !s) this.campaign?.checkpoint(g, true);
     this.showCountdown();
@@ -475,15 +548,17 @@ export class TempleApp {
   }
 
   private press(id: string, dir: Direction, time: number) {
-    if (this.replay || this.paused || this.inputs.get(id) === dir) return;
+    if (this.replay || this.paused || this.adPaused || this.departing || this.inputs.get(id) === dir)
+      return;
     this.advance(time);
-    if (this.paused) return;
+    if (this.paused || this.adPaused) return;
     this.inputs.delete(id);
     this.inputs.set(id, dir);
     // Only a direction still held at zero should move the player.
     if (!this.readyMs) this.command(["press", dir]);
   }
   private release(id: string, time: number) {
+    if (this.adPaused || this.departing) return;
     const direction = this.inputs.get(id);
     if (!direction) return;
     this.advance(time);
@@ -495,7 +570,7 @@ export class TempleApp {
   }
 
   private key = (e: KeyboardEvent) => {
-    if (this.hub?.open || this.lost) return;
+    if (this.hub?.open || this.lost || this.adPaused || this.departing) return;
     const k = e.key.toLowerCase();
     if (this.training && k === "r" && !e.repeat) {
       if (this.training.state === "playing") {
@@ -561,18 +636,18 @@ export class TempleApp {
   }
 
   private drop(i: number) {
-    if (this.paused || this.replay || this.readyMs) return;
+    if (this.paused || this.adPaused || this.departing || this.replay || this.readyMs) return;
     this.advance(performance.now());
-    if (this.paused) return;
+    if (this.paused || this.adPaused) return;
     const item = this.game.inventory[i];
     if (item && this.command(["drop", i]))
       this.toast(t("hub.dropped", { item: t(ITEM_NAME_KEYS[item.type]) }));
   }
 
   private cast(i: number) {
-    if (this.paused || this.replay || this.readyMs) return;
+    if (this.paused || this.adPaused || this.departing || this.replay || this.readyMs) return;
     this.advance(performance.now());
-    if (this.paused) return;
+    if (this.paused || this.adPaused) return;
     const item = this.game.inventory[i];
     if (!item) return;
     this.toast(
@@ -582,15 +657,15 @@ export class TempleApp {
     );
   }
   private hammer() {
-    if (this.paused || this.replay || this.readyMs) return;
+    if (this.paused || this.adPaused || this.departing || this.replay || this.readyMs) return;
     this.advance(performance.now());
-    if (this.paused) return;
+    if (this.paused || this.adPaused) return;
     if (!this.command(["hammer"]))
       this.toast(t(this.game.hammerCooldownRemaining ? "debug.hammerCooldown" : "scene.noHammer"));
   }
 
   private advance(now: number) {
-    if (this.paused || now <= this.last) return;
+    if (this.paused || this.adPaused || this.departing || now <= this.last) return;
     // Spend time on preparation before giving any remainder to the simulation.
     // Both frame and input timestamps go through this path.
     if (this.readyMs) {
@@ -636,10 +711,13 @@ export class TempleApp {
   }
   private previous = 0;
   private frame = (now: number) => {
-    if (!this.paused) {
+    if (!this.paused && !this.adPaused) {
       this.advance(now);
       this.paint(Math.min(0.1, (now - this.previous) / 1000));
-      if (this.game.result && !this.training) this.pause(true);
+      if (this.game.result && !this.training) {
+        this.pause(true);
+        this.notifyRunEnd("result");
+      }
       this.frames++;
       if (now - this.sampleStart >= 1000) {
         this.fps = Math.round((1000 * this.frames) / (now - this.sampleStart));

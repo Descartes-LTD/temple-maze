@@ -35,6 +35,7 @@
 | [12 · 五关主题与试炼庭](docs/12-worlds.md) | 五关截图、守卫图鉴、资源清单和回放验收 | P6 |
 | [13 · P7 发布候选](docs/13-release.md) | 圣遗物、移动端、离线、存档、性能与验收结果 | RC2 |
 | [14 · 代码架构与维护](docs/14-architecture.md) | 模块职责、数据流、确定性/存档/视野约束、验证命令与维护入口 | 基线说明 |
+| [15 · 门户发布](docs/15-portal-release.md) | GameMonetize / Y8 分支模型、平台接口层、门户构建与打包验证流程 | 平台层已就绪，适配器待接 |
 
 ## 目录结构
 
@@ -57,17 +58,20 @@ temple-maze/
 │   ├── 12-worlds.md
 │   ├── 13-release.md
 │   ├── 14-architecture.md
+│   ├── 15-portal-release.md
 │   ├── p5/                # 秦陵切片历史清单
 │   ├── p6/                # 五关与试炼庭资产清单
 │   ├── p7/                # 当前资产清单与独立采样结果
 │   └── whitebox/          # 五关图纸、采样统计和翻译表
-├── releases/            # 本地发布候选包
+├── releases/            # 本地发布候选包（releases/*/ 为门户打包产物，不入库）
 └── game/                # P7 实现工程
     ├── README.md
     ├── package.json
-    ├── src/
+    ├── vite.config.ts
+    ├── portal.config.json   # 仅发布分支：platform / ids / base / offline
+    ├── src/                 # platform/ 为平台接口层与适配器
     ├── tests/
-    └── scripts/
+    └── scripts/             # pack-portal.mjs、portal-smoke.mjs 等
 ```
 
 ## 关键设计口径

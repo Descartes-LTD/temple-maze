@@ -2,15 +2,18 @@
  * Browser entry point.
  *
  * Default route boots the Three.js app. Production builds additionally register
- * the generated service worker; the 2D rule debugger stays available through
- * `?mode=2d` and never shares a run with the campaign flow.
+ * the generated service worker when the build is offline-enabled (baseline /
+ * web builds; portal builds have `portal.offline === false`); the 2D rule
+ * debugger stays available through `?mode=2d` and never shares a run with the
+ * campaign flow, nor does it initialise the platform layer.
  */
 import { initI18n, t } from "./i18n";
+import { portal } from "./platform/portal";
 
 const root = document.getElementById("app");
 if (!root) throw new Error("Missing #app root element");
 
-if (import.meta.env.PROD && "serviceWorker" in navigator) {
+if (import.meta.env.PROD && portal.offline && "serviceWorker" in navigator) {
   // Offline caching is optional, including in browsers with restricted storage.
   void navigator.serviceWorker.register("/sw.js").catch(() => {});
 }
@@ -22,7 +25,11 @@ if (new URLSearchParams(location.search).get("mode") === "2d") {
 } else {
   try {
     const { TempleApp } = await import("./render/TempleApp");
-    await new TempleApp().start(root);
+    const { platform } = await import("./platform");
+    const app = new TempleApp();
+    // Adapters always resolve (timeouts inside); the game boots either way.
+    await platform.init(app.platformHost);
+    await app.start(root);
   } catch (error) {
     console.error(error);
     const link = document.createElement("a");

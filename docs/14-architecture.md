@@ -10,7 +10,8 @@
 
 ## 1. 入口与运行分层
 
-- `game/src/main.ts` 是唯一入口：先初始化 i18n；生产构建注册 `/sw.js`；`?mode=2d` 加载 Canvas 2D `DebugApp`，默认加载 Three.js `TempleApp`。3D 初始化失败时提供 `?mode=2d` 降级链接。
+- `game/src/main.ts` 是唯一入口：先初始化 i18n；生产构建在离线启用时注册 `/sw.js`（门户构建 `portal.offline === false` 时不注册）；`?mode=2d` 加载 Canvas 2D `DebugApp`，默认加载 Three.js `TempleApp`。3D 路径先 `platform.init(app.platformHost)` 再 `app.start()`；3D 初始化失败时提供 `?mode=2d` 降级链接。
+- `game/src/platform/` 是平台接口层：`portal.ts`/`env.d.ts` 读取构建期 `__PORTAL__`，`types.ts` 定义适配器契约，`index.ts` 用 `import.meta.glob` 选中 `adapters/<platform>/index.ts` 并在缺失时回退 `none`。baseline 只有 `none` 适配器；`release/gamemonetize`、`release/y8` 分支各自新增适配器目录与 `game/portal.config.json`，不改 baseline 文件。训练、回放、`?mode=lab` 与 `?mode=2d` 不触发平台生命周期。
 - `game/src/render/TempleApp.ts` 负责浏览器壳层：生成 DOM/HUD、处理键盘和 Pointer 输入、驱动 `requestAnimationFrame`、连接存档/出征、音频、场景和小地图。规则逻辑不在这里。
 - `game/src/core/` 是纯 TypeScript 规则与数据层，不依赖 Three.js；同一份核心同时服务 3D 正式流程和 2D 调试场。
 - `game/src/render/` 负责 Three.js 场景、相机、视野判定、程序化资源、音频、HUD/小地图和程序化插图。
@@ -84,6 +85,8 @@
 | `pnpm build` | 类型、资产、许可、文案、Vite 构建、离线 SW、资产清单 |
 | `pnpm whitebox:check` | 冻结地图、翻译表、关卡与生成器相关测试 |
 | `pnpm smoke:release` | 生产预览下的离线、存档、触控、图形恢复和圣遗物流程 |
+| `pnpm smoke:portal` | 仅发布分支：子路径托管 + 模拟 SDK 冒烟（启动、出征广告闸门、SDK 拦截降级） |
+| `pnpm portal:pack` | 仅发布分支：校验 `dist` 并打包 `releases/<platform>/` ZIP（零依赖） |
 | `pnpm smoke:3d` / `smoke:worlds` / `smoke:qin` / `smoke:campaign` / `smoke:training` / `smoke:ui` | 浏览器流程与视觉/性能回归 |
 
 开发服务不注册离线缓存；`smoke:release` 会自行启动生产预览。Headless Chrome 使用软件渲染，因此性能数字不等于手机真机数据。

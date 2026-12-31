@@ -6,6 +6,8 @@
   "scripts": {
     "art:export": "node scripts/art-catalog.mjs",
     "smoke:release": "node scripts/release-smoke.mjs",
+    "smoke:portal": "node scripts/portal-smoke.mjs",
+    "portal:pack": "node scripts/pack-portal.mjs",
     "smoke:worlds": "node scripts/worlds-smoke.mjs",
     "smoke:qin": "node scripts/qin-smoke.mjs",
     "whitebox:freeze": "node scripts/whitebox/freeze.mjs",
