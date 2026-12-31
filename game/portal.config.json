@@ -1,0 +1,8 @@
+{
+  "platform": "y8",
+  "appId": "6b35d351c175e279d77cdd71",
+  "gameId": "318669",
+  "base": "./",
+  "offline": false,
+  "sdkHosts": ["cdn.y8.com"]
+}
