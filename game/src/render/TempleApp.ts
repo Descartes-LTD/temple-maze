@@ -97,7 +97,8 @@ export class TempleApp {
   async start(root: HTMLElement) {
     let warning = "";
     this.game = new GameEngine(debugArena, { difficulty: "normal", seed: pickRunSeed() });
-    if (new URLSearchParams(location.search).get("mode") !== "lab") {
+    // `?mode=lab` is a developer route; portal builds always boot the campaign.
+    if (__PORTAL__.platform !== "none" || new URLSearchParams(location.search).get("mode") !== "lab") {
       const c = (this.campaign = new Campaign(new SaveStore()));
       await setLanguage(c.data.language);
       if (c.data.active) {
