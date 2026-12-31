@@ -3,9 +3,9 @@
 import { readFileSync, writeFileSync } from "node:fs";
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 const credits = [
-  "Temple Maze",
-  "Models, illustrations and synthesized audio: TempleMaze original",
-  "Noto Serif SC (Adobe / Google), subset by TempleMaze, SIL Open Font License 1.1. See /fonts/OFL.txt.",
+  "Relic Vigil",
+  "Models, illustrations and synthesized audio: Relic Vigil original",
+  "Noto Serif SC (Adobe / Google), subset by Relic Vigil, SIL Open Font License 1.1. See /fonts/OFL.txt.",
 ];
 for (const name of Object.keys(pkg.dependencies)) {
   const dir = "node_modules/" + name;

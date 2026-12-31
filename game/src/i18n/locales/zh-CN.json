@@ -298,7 +298,7 @@
     "guardianHint": "以下是追踪时的行动规律。最后疯狂时，四名守卫都会直接追向你。"
   },
   "app": {
-    "title": "TempleMaze · P0.5 规则调试",
+    "title": "Relic Vigil · P0.5 规则调试",
     "subtitle": "2D 调试场 · 固定步长模拟"
   },
   "scene": {
@@ -311,7 +311,7 @@
     "notices": "制作与授权",
     "soundOn": "游戏声音 · 开",
     "soundOff": "游戏声音 · 关",
-    "title": "神殿寻宝",
+    "title": "Relic Vigil",
     "map": "放大或收起地图",
     "remaining": "剩余",
     "collect": "收集全部金币与宝石",
