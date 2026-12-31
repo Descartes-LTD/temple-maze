@@ -4,8 +4,9 @@
  * Default route boots the Three.js app. Production builds additionally register
  * the generated service worker when the build is offline-enabled (baseline /
  * web builds; portal builds have `portal.offline === false`); the 2D rule
- * debugger stays available through `?mode=2d` and never shares a run with the
- * campaign flow, nor does it initialise the platform layer.
+ * debugger stays available through `?mode=2d` in baseline/web builds only and
+ * never shares a run with the campaign flow, nor does it initialise the
+ * platform layer. Portal builds ignore the developer routes.
  */
 import { initI18n, t } from "./i18n";
 import { portal } from "./platform/portal";
@@ -18,7 +19,11 @@ if (import.meta.env.PROD && portal.offline && "serviceWorker" in navigator) {
   void navigator.serviceWorker.register("/sw.js").catch(() => {});
 }
 await initI18n("en");
-if (new URLSearchParams(location.search).get("mode") === "2d") {
+// Development routes exist only in the baseline/web build. Portal review
+// guidelines require development content to be absent, so portal builds
+// ignore `?mode=2d` and `?mode=lab` and boot the regular game.
+const devRoutes = portal.platform === "none";
+if (devRoutes && new URLSearchParams(location.search).get("mode") === "2d") {
   await import("./style.css");
   const { DebugApp } = await import("./debug2d/DebugApp");
   new DebugApp(root);
@@ -32,9 +37,13 @@ if (new URLSearchParams(location.search).get("mode") === "2d") {
     await app.start(root);
   } catch (error) {
     console.error(error);
-    const link = document.createElement("a");
-    link.href = "?mode=2d";
-    link.textContent = t("scene.fallback");
-    root.replaceChildren(link);
+    if (devRoutes) {
+      const link = document.createElement("a");
+      link.href = "?mode=2d";
+      link.textContent = t("scene.fallback");
+      root.replaceChildren(link);
+    } else {
+      root.textContent = t("scene.fallback");
+    }
   }
 }
