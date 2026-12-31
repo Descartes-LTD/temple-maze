@@ -95,8 +95,8 @@ pnpm --dir game install --frozen-lockfile
 pnpm --dir game typecheck
 pnpm --dir game test
 pnpm --dir game build
-node game/scripts/pack-portal.mjs         # 或 pnpm --dir game portal:pack
-node game/scripts/portal-smoke.mjs        # 需要 Chrome；设置 CHROME_PATH
+pnpm --dir game portal:pack
+pnpm --dir game smoke:portal              # 需要 Chrome；设置 CHROME_PATH
 git tag gamemonetize/v0.7.0
 git push origin release/gamemonetize --tags
 ```
