@@ -1,0 +1,7 @@
+{
+  "platform": "gamemonetize",
+  "gameId": "krukhslgm3fgurx5jukp2p5t1rw2zmn1",
+  "base": "./",
+  "offline": false,
+  "sdkHosts": ["api.gamemonetize.com"]
+}
