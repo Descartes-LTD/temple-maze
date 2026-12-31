@@ -97,7 +97,6 @@ pnpm --dir game test
 pnpm --dir game build
 node game/scripts/pack-portal.mjs         # 或 pnpm --dir game portal:pack
 node game/scripts/portal-smoke.mjs        # 需要 Chrome；设置 CHROME_PATH
-pnpm --dir game smoke:release             # 可选：出包后回归离线/设置等基线功能
 git tag gamemonetize/v0.7.0
 git push origin release/gamemonetize --tags
 ```
@@ -110,4 +109,5 @@ git push origin release/gamemonetize --tags
 
 - ZIP 输出到 `releases/<platform>/`（根 `.gitignore` 已忽略 `releases/*/`），ZIP 根直接包含 `index.html` 与所有文件；版本、commit、sha256 由脚本打印。
 - `portal-smoke` 覆盖：`/portal/` 子路径下无 404、无未预期外链、SDK 脚本与 init 调用、点击「出征」经过 `runStart` 广告闸门后进入倒计时、SDK 被拦截时仍能启动并出征。
+- `smoke:release` 以离线 SW 和根路径为前提，是 baseline / web 构建的门槛；门户分支关闭了 SW 且使用相对路径，不适用，门户分支以 `portal-smoke` + 门户后台验证为准。
 - 门槛：`typecheck`、`test`、`build`、`pack-portal`、`portal-smoke` 全过，再做门户后台验证：GameMonetize 上传 ZIP → Verify Game → Request Activation；Y8 先建游戏拿到 appId/gameId 写入配置后再构建上传，并在门户页面实测广告时机与静音。
