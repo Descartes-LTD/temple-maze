@@ -6,10 +6,13 @@
  * then `y8.sdk().init({ appId, autoLogin }, { gameId, preloadAdBreaks })`.
  * `showAd({ type, name, beforeAd, afterAd, adBreakDone })` runs a break.
  *
- * Confirmed placements (same policy as the GameMonetize branch):
- *   - runStart: before every campaign expedition. The first expedition of the
- *     session uses type "start"; later ones use type "next".
- *   - runResult: on the result screen of a cleared/failed run, type "next".
+ * Placements follow Y8's Ad Placement Guidelines: for single-player games an
+ * interstitial must be triggered by the player clicking a button (Play, Next,
+ * Retry, Continue); automatic ads when a run ends are not allowed. Therefore:
+ *   - runStart: before every campaign expedition, triggered by the Depart /
+ *     Retry / Fresh button click. The first expedition of the session uses
+ *     type "start"; later ones use type "next".
+ *   - runResult: disabled (the result screen opens automatically, not by click).
  *   - abandon / restart: no ad.
  * Training, replays, `?mode=lab` and `?mode=2d` never call this adapter.
  *
@@ -27,10 +30,14 @@ const AD_START_GRACE_MS = 1500;
 /** Last-resort release if a started break never reports its end. */
 const AD_MAX_WAIT_MS = 60_000;
 
-/** Placement policy in one place; edit here to change ad breaks. */
+/**
+ * Placement policy in one place; edit here to change ad breaks.
+ * `runResult` stays off: Y8 forbids automatic interstitials on a single-player
+ * result screen; the next click on Retry/Play goes through `runStart` instead.
+ */
 const PLACEMENTS = {
   runStart: true,
-  runResult: true,
+  runResult: false,
   abandon: false,
   restart: false,
 } as const;
