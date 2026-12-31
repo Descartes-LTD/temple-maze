@@ -177,7 +177,7 @@ export const manifest: AssetManifest = {
     id,
     kind: kinds[id.split("_")[0] as keyof typeof kinds],
     path: "procedural:" + id,
-    license: "TempleMaze original",
+    license: "Relic Vigil original",
     source: "procedural",
     version: worlds.some((w) => kits[w].relic === id)
       ? "7.0"

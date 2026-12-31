@@ -51,7 +51,7 @@ for (const id of temples) {
 
 const plan = `<!doctype html>
 <html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>神殿寻宝 · 固定关卡图纸</title>
+<title>Relic Vigil · 固定关卡图纸</title>
 <style>
 body{background:#0a1922;color:#dfede9;max-width:820px;margin:2em auto;padding:0 4vw;font:16px/1.6 system-ui}
 nav{display:flex;flex-wrap:wrap;gap:1em}a,h2{color:#ffc77a}p{color:#bfd7d9}

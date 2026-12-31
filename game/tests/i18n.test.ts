@@ -33,7 +33,7 @@ describe("i18n base", () => {
     expect(t("grade.perfect")).toBe("完美");
 
     await setLanguage("en");
-    expect(t("app.title")).toBe("TempleMaze · P0.5 Rule Debug");
+    expect(t("app.title")).toBe("Relic Vigil · P0.5 Rule Debug");
   });
 
   it("interpolates values without relying on string concatenation", async () => {

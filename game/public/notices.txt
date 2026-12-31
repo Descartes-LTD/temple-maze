@@ -1,8 +1,8 @@
-Temple Maze
+Relic Vigil
 
-Models, illustrations and synthesized audio: TempleMaze original
+Models, illustrations and synthesized audio: Relic Vigil original
 
-Noto Serif SC (Adobe / Google), subset by TempleMaze, SIL Open Font License 1.1. See /fonts/OFL.txt.
+Noto Serif SC (Adobe / Google), subset by Relic Vigil, SIL Open Font License 1.1. See /fonts/OFL.txt.
 
 i18next 27.2.17 (MIT)
 The MIT License (MIT)

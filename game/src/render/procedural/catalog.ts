@@ -11,7 +11,7 @@ const original = (id: string, kind: AssetManifestEntry["kind"], theme = "shared"
   theme,
   source: "procedural",
   version: kind === "ui" ? "7.0" : "6.0",
-  license: "TempleMaze original",
+  license: "Relic Vigil original",
 });
 
 export const catalog = {

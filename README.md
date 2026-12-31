@@ -1,11 +1,11 @@
-# TempleMaze · 《神殿寻宝：守护者》
+# Relic Vigil
 
 > 项目文档库。把关于“吃豆人规则 + 全 3D 神殿探索”的讨论沉淀为可继续迭代的设计资料。
 
 | 项目信息 | 内容 |
 |---|---|
-| 项目代号 | TempleMaze |
-| 工作名 | 《神殿寻宝：守护者》 |
+| 项目代号 | Relic Vigil |
+| 工作名 | Relic Vigil |
 | 类型 | 全 3D H5 迷宫探索 / 追逐 × 收集 |
 | 实现栈 | Vite + TypeScript + Three.js + Web Audio；i18next；程序化美术（几何/Shader/程序化贴图/SVG）+ 可选 CC0/授权 GLB/KTX2 |
 | 语言 | English（默认、源文案）+ 简体中文（内置可选）；架构支持扩展 |

@@ -298,7 +298,7 @@
     "guardianHint": "These tactics apply during pursuit. In the final frenzy, all four guards chase you directly."
   },
   "app": {
-    "title": "TempleMaze · P0.5 Rule Debug",
+    "title": "Relic Vigil · P0.5 Rule Debug",
     "subtitle": "2D debug arena · Fixed-step simulation"
   },
   "scene": {
@@ -311,7 +311,7 @@
     "notices": "Credits and licenses",
     "soundOn": "Game audio · On",
     "soundOff": "Game audio · Off",
-    "title": "Temple Maze",
+    "title": "Relic Vigil",
     "map": "Toggle map size",
     "remaining": "Remaining",
     "collect": "Collect all coins and gems",

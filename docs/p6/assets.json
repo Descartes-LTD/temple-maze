@@ -5,7 +5,7 @@
       "id": "env_inca_path",
       "kind": "environment",
       "path": "procedural:env_inca_path",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "inca",
@@ -17,7 +17,7 @@
       "id": "env_inca_wall",
       "kind": "environment",
       "path": "procedural:env_inca_wall",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "inca",
@@ -29,7 +29,7 @@
       "id": "env_inca_column",
       "kind": "environment",
       "path": "procedural:env_inca_column",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "inca",
@@ -41,7 +41,7 @@
       "id": "env_inca_relief",
       "kind": "environment",
       "path": "procedural:env_inca_relief",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "inca",
@@ -53,7 +53,7 @@
       "id": "env_inca_cornice",
       "kind": "environment",
       "path": "procedural:env_inca_cornice",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "inca",
@@ -65,7 +65,7 @@
       "id": "env_inca_lamp",
       "kind": "environment",
       "path": "procedural:env_inca_lamp",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "inca",
@@ -77,7 +77,7 @@
       "id": "env_inca_tablet",
       "kind": "environment",
       "path": "procedural:env_inca_tablet",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "inca",
@@ -89,7 +89,7 @@
       "id": "prop_inca_altar",
       "kind": "prop",
       "path": "procedural:prop_inca_altar",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "inca",
@@ -101,7 +101,7 @@
       "id": "prop_inca_seal",
       "kind": "prop",
       "path": "procedural:prop_inca_seal",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "inca",
@@ -113,7 +113,7 @@
       "id": "prop_inca_stand",
       "kind": "prop",
       "path": "procedural:prop_inca_stand",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "inca",
@@ -125,7 +125,7 @@
       "id": "prop_inca_gate",
       "kind": "prop",
       "path": "procedural:prop_inca_gate",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "inca",
@@ -137,7 +137,7 @@
       "id": "prop_inca_relic",
       "kind": "prop",
       "path": "procedural:prop_inca_relic",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "inca",
@@ -149,7 +149,7 @@
       "id": "grd_inca_red",
       "kind": "guardian",
       "path": "procedural:grd_inca_red",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "inca",
@@ -171,7 +171,7 @@
       "id": "grd_inca_pink",
       "kind": "guardian",
       "path": "procedural:grd_inca_pink",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "inca",
@@ -193,7 +193,7 @@
       "id": "grd_inca_blue",
       "kind": "guardian",
       "path": "procedural:grd_inca_blue",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "inca",
@@ -215,7 +215,7 @@
       "id": "grd_inca_orange",
       "kind": "guardian",
       "path": "procedural:grd_inca_orange",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "inca",
@@ -237,7 +237,7 @@
       "id": "env_egypt_path",
       "kind": "environment",
       "path": "procedural:env_egypt_path",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "egypt",
@@ -249,7 +249,7 @@
       "id": "env_egypt_wall",
       "kind": "environment",
       "path": "procedural:env_egypt_wall",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "egypt",
@@ -261,7 +261,7 @@
       "id": "env_egypt_column",
       "kind": "environment",
       "path": "procedural:env_egypt_column",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "egypt",
@@ -273,7 +273,7 @@
       "id": "env_egypt_relief",
       "kind": "environment",
       "path": "procedural:env_egypt_relief",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "egypt",
@@ -285,7 +285,7 @@
       "id": "env_egypt_cornice",
       "kind": "environment",
       "path": "procedural:env_egypt_cornice",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "egypt",
@@ -297,7 +297,7 @@
       "id": "env_egypt_lamp",
       "kind": "environment",
       "path": "procedural:env_egypt_lamp",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "egypt",
@@ -309,7 +309,7 @@
       "id": "env_egypt_tablet",
       "kind": "environment",
       "path": "procedural:env_egypt_tablet",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "egypt",
@@ -321,7 +321,7 @@
       "id": "prop_egypt_altar",
       "kind": "prop",
       "path": "procedural:prop_egypt_altar",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "egypt",
@@ -333,7 +333,7 @@
       "id": "prop_egypt_seal",
       "kind": "prop",
       "path": "procedural:prop_egypt_seal",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "egypt",
@@ -345,7 +345,7 @@
       "id": "prop_egypt_stand",
       "kind": "prop",
       "path": "procedural:prop_egypt_stand",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "egypt",
@@ -357,7 +357,7 @@
       "id": "prop_egypt_gate",
       "kind": "prop",
       "path": "procedural:prop_egypt_gate",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "egypt",
@@ -369,7 +369,7 @@
       "id": "prop_egypt_relic",
       "kind": "prop",
       "path": "procedural:prop_egypt_relic",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "egypt",
@@ -381,7 +381,7 @@
       "id": "grd_egypt_red",
       "kind": "guardian",
       "path": "procedural:grd_egypt_red",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "egypt",
@@ -403,7 +403,7 @@
       "id": "grd_egypt_pink",
       "kind": "guardian",
       "path": "procedural:grd_egypt_pink",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "egypt",
@@ -425,7 +425,7 @@
       "id": "grd_egypt_blue",
       "kind": "guardian",
       "path": "procedural:grd_egypt_blue",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "egypt",
@@ -447,7 +447,7 @@
       "id": "grd_egypt_orange",
       "kind": "guardian",
       "path": "procedural:grd_egypt_orange",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "egypt",
@@ -469,7 +469,7 @@
       "id": "env_angkor_path",
       "kind": "environment",
       "path": "procedural:env_angkor_path",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "angkor",
@@ -481,7 +481,7 @@
       "id": "env_angkor_wall",
       "kind": "environment",
       "path": "procedural:env_angkor_wall",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "angkor",
@@ -493,7 +493,7 @@
       "id": "env_angkor_column",
       "kind": "environment",
       "path": "procedural:env_angkor_column",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "angkor",
@@ -505,7 +505,7 @@
       "id": "env_angkor_relief",
       "kind": "environment",
       "path": "procedural:env_angkor_relief",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "angkor",
@@ -517,7 +517,7 @@
       "id": "env_angkor_cornice",
       "kind": "environment",
       "path": "procedural:env_angkor_cornice",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "angkor",
@@ -529,7 +529,7 @@
       "id": "env_angkor_lamp",
       "kind": "environment",
       "path": "procedural:env_angkor_lamp",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "angkor",
@@ -541,7 +541,7 @@
       "id": "env_angkor_tablet",
       "kind": "environment",
       "path": "procedural:env_angkor_tablet",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "angkor",
@@ -553,7 +553,7 @@
       "id": "prop_angkor_altar",
       "kind": "prop",
       "path": "procedural:prop_angkor_altar",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "angkor",
@@ -565,7 +565,7 @@
       "id": "prop_angkor_seal",
       "kind": "prop",
       "path": "procedural:prop_angkor_seal",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "angkor",
@@ -577,7 +577,7 @@
       "id": "prop_angkor_stand",
       "kind": "prop",
       "path": "procedural:prop_angkor_stand",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "angkor",
@@ -589,7 +589,7 @@
       "id": "prop_angkor_gate",
       "kind": "prop",
       "path": "procedural:prop_angkor_gate",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "angkor",
@@ -601,7 +601,7 @@
       "id": "prop_angkor_relic",
       "kind": "prop",
       "path": "procedural:prop_angkor_relic",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "angkor",
@@ -613,7 +613,7 @@
       "id": "grd_angkor_red",
       "kind": "guardian",
       "path": "procedural:grd_angkor_red",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "angkor",
@@ -635,7 +635,7 @@
       "id": "grd_angkor_pink",
       "kind": "guardian",
       "path": "procedural:grd_angkor_pink",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "angkor",
@@ -657,7 +657,7 @@
       "id": "grd_angkor_blue",
       "kind": "guardian",
       "path": "procedural:grd_angkor_blue",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "angkor",
@@ -679,7 +679,7 @@
       "id": "grd_angkor_orange",
       "kind": "guardian",
       "path": "procedural:grd_angkor_orange",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "angkor",
@@ -701,7 +701,7 @@
       "id": "env_atlantis_path",
       "kind": "environment",
       "path": "procedural:env_atlantis_path",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "atlantis",
@@ -713,7 +713,7 @@
       "id": "env_atlantis_wall",
       "kind": "environment",
       "path": "procedural:env_atlantis_wall",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "atlantis",
@@ -725,7 +725,7 @@
       "id": "env_atlantis_column",
       "kind": "environment",
       "path": "procedural:env_atlantis_column",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "atlantis",
@@ -737,7 +737,7 @@
       "id": "env_atlantis_relief",
       "kind": "environment",
       "path": "procedural:env_atlantis_relief",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "atlantis",
@@ -749,7 +749,7 @@
       "id": "env_atlantis_cornice",
       "kind": "environment",
       "path": "procedural:env_atlantis_cornice",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "atlantis",
@@ -761,7 +761,7 @@
       "id": "env_atlantis_lamp",
       "kind": "environment",
       "path": "procedural:env_atlantis_lamp",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "atlantis",
@@ -773,7 +773,7 @@
       "id": "env_atlantis_tablet",
       "kind": "environment",
       "path": "procedural:env_atlantis_tablet",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "atlantis",
@@ -785,7 +785,7 @@
       "id": "prop_atlantis_altar",
       "kind": "prop",
       "path": "procedural:prop_atlantis_altar",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "atlantis",
@@ -797,7 +797,7 @@
       "id": "prop_atlantis_seal",
       "kind": "prop",
       "path": "procedural:prop_atlantis_seal",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "atlantis",
@@ -809,7 +809,7 @@
       "id": "prop_atlantis_stand",
       "kind": "prop",
       "path": "procedural:prop_atlantis_stand",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "atlantis",
@@ -821,7 +821,7 @@
       "id": "prop_atlantis_gate",
       "kind": "prop",
       "path": "procedural:prop_atlantis_gate",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "atlantis",
@@ -833,7 +833,7 @@
       "id": "prop_atlantis_relic",
       "kind": "prop",
       "path": "procedural:prop_atlantis_relic",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "atlantis",
@@ -845,7 +845,7 @@
       "id": "grd_atlantis_red",
       "kind": "guardian",
       "path": "procedural:grd_atlantis_red",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "atlantis",
@@ -867,7 +867,7 @@
       "id": "grd_atlantis_pink",
       "kind": "guardian",
       "path": "procedural:grd_atlantis_pink",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "atlantis",
@@ -889,7 +889,7 @@
       "id": "grd_atlantis_blue",
       "kind": "guardian",
       "path": "procedural:grd_atlantis_blue",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "atlantis",
@@ -911,7 +911,7 @@
       "id": "grd_atlantis_orange",
       "kind": "guardian",
       "path": "procedural:grd_atlantis_orange",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "atlantis",
@@ -933,7 +933,7 @@
       "id": "env_training_path",
       "kind": "environment",
       "path": "procedural:env_training_path",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "training",
@@ -945,7 +945,7 @@
       "id": "env_training_wall",
       "kind": "environment",
       "path": "procedural:env_training_wall",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "training",
@@ -957,7 +957,7 @@
       "id": "env_training_column",
       "kind": "environment",
       "path": "procedural:env_training_column",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "training",
@@ -969,7 +969,7 @@
       "id": "env_training_relief",
       "kind": "environment",
       "path": "procedural:env_training_relief",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "training",
@@ -981,7 +981,7 @@
       "id": "env_training_cornice",
       "kind": "environment",
       "path": "procedural:env_training_cornice",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "training",
@@ -993,7 +993,7 @@
       "id": "env_training_lamp",
       "kind": "environment",
       "path": "procedural:env_training_lamp",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "training",
@@ -1005,7 +1005,7 @@
       "id": "env_training_tablet",
       "kind": "environment",
       "path": "procedural:env_training_tablet",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "training",
@@ -1017,7 +1017,7 @@
       "id": "prop_training_altar",
       "kind": "prop",
       "path": "procedural:prop_training_altar",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "training",
@@ -1029,7 +1029,7 @@
       "id": "prop_training_seal",
       "kind": "prop",
       "path": "procedural:prop_training_seal",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "training",
@@ -1041,7 +1041,7 @@
       "id": "prop_training_stand",
       "kind": "prop",
       "path": "procedural:prop_training_stand",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "training",
@@ -1053,7 +1053,7 @@
       "id": "prop_training_gate",
       "kind": "prop",
       "path": "procedural:prop_training_gate",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "training",
@@ -1065,7 +1065,7 @@
       "id": "prop_training_relic",
       "kind": "prop",
       "path": "procedural:prop_training_relic",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "training",
@@ -1077,7 +1077,7 @@
       "id": "grd_training_red",
       "kind": "guardian",
       "path": "procedural:grd_training_red",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "training",
@@ -1099,7 +1099,7 @@
       "id": "grd_training_pink",
       "kind": "guardian",
       "path": "procedural:grd_training_pink",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "training",
@@ -1121,7 +1121,7 @@
       "id": "grd_training_blue",
       "kind": "guardian",
       "path": "procedural:grd_training_blue",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "training",
@@ -1143,7 +1143,7 @@
       "id": "grd_training_orange",
       "kind": "guardian",
       "path": "procedural:grd_training_orange",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "6.0",
       "theme": "training",
@@ -1165,7 +1165,7 @@
       "id": "env_qin_path",
       "kind": "environment",
       "path": "procedural:env_qin_path",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "qin",
@@ -1177,7 +1177,7 @@
       "id": "env_qin_wall",
       "kind": "environment",
       "path": "procedural:env_qin_wall",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "qin",
@@ -1189,7 +1189,7 @@
       "id": "env_qin_relief",
       "kind": "environment",
       "path": "procedural:env_qin_relief",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "qin",
@@ -1201,7 +1201,7 @@
       "id": "env_qin_column",
       "kind": "environment",
       "path": "procedural:env_qin_column",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "qin",
@@ -1213,7 +1213,7 @@
       "id": "env_qin_eaves",
       "kind": "environment",
       "path": "procedural:env_qin_eaves",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "qin",
@@ -1225,7 +1225,7 @@
       "id": "env_qin_lamp",
       "kind": "environment",
       "path": "procedural:env_qin_lamp",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "qin",
@@ -1237,7 +1237,7 @@
       "id": "env_qin_tablet",
       "kind": "environment",
       "path": "procedural:env_qin_tablet",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "qin",
@@ -1249,7 +1249,7 @@
       "id": "prop_qin_gate",
       "kind": "prop",
       "path": "procedural:prop_qin_gate",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "qin",
@@ -1261,7 +1261,7 @@
       "id": "prop_qin_altar",
       "kind": "prop",
       "path": "procedural:prop_qin_altar",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "qin",
@@ -1273,7 +1273,7 @@
       "id": "prop_qin_seal",
       "kind": "prop",
       "path": "procedural:prop_qin_seal",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "qin",
@@ -1285,7 +1285,7 @@
       "id": "prop_qin_jade",
       "kind": "prop",
       "path": "procedural:prop_qin_jade",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "qin",
@@ -1297,7 +1297,7 @@
       "id": "prop_qin_coin",
       "kind": "prop",
       "path": "procedural:prop_qin_coin",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "shared",
@@ -1309,7 +1309,7 @@
       "id": "prop_qin_gem",
       "kind": "prop",
       "path": "procedural:prop_qin_gem",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "shared",
@@ -1321,7 +1321,7 @@
       "id": "prop_qin_stand",
       "kind": "prop",
       "path": "procedural:prop_qin_stand",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "qin",
@@ -1333,7 +1333,7 @@
       "id": "prop_qin_speed",
       "kind": "prop",
       "path": "procedural:prop_qin_speed",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "shared",
@@ -1345,7 +1345,7 @@
       "id": "prop_qin_phase",
       "kind": "prop",
       "path": "procedural:prop_qin_phase",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "shared",
@@ -1357,7 +1357,7 @@
       "id": "prop_qin_petrify",
       "kind": "prop",
       "path": "procedural:prop_qin_petrify",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "shared",
@@ -1369,7 +1369,7 @@
       "id": "prop_qin_smoke",
       "kind": "prop",
       "path": "procedural:prop_qin_smoke",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "shared",
@@ -1381,7 +1381,7 @@
       "id": "prop_qin_light_foot",
       "kind": "prop",
       "path": "procedural:prop_qin_light_foot",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "shared",
@@ -1393,7 +1393,7 @@
       "id": "prop_qin_trap",
       "kind": "prop",
       "path": "procedural:prop_qin_trap",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "shared",
@@ -1405,7 +1405,7 @@
       "id": "vfx_qin_shard",
       "kind": "vfx",
       "path": "procedural:vfx_qin_shard",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "shared",
@@ -1417,7 +1417,7 @@
       "id": "vfx_qin_beam",
       "kind": "vfx",
       "path": "procedural:vfx_qin_beam",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "shared",
@@ -1429,7 +1429,7 @@
       "id": "chr_qin_body",
       "kind": "character",
       "path": "procedural:chr_qin_body",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "shared",
@@ -1450,7 +1450,7 @@
       "id": "chr_qin_boot",
       "kind": "character",
       "path": "procedural:chr_qin_boot",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "shared",
@@ -1471,7 +1471,7 @@
       "id": "chr_qin_sleeve",
       "kind": "character",
       "path": "procedural:chr_qin_sleeve",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "shared",
@@ -1492,7 +1492,7 @@
       "id": "prop_qin_hammer",
       "kind": "prop",
       "path": "procedural:prop_qin_hammer",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "shared",
@@ -1504,7 +1504,7 @@
       "id": "grd_qin_sentinel",
       "kind": "guardian",
       "path": "procedural:grd_qin_sentinel",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "qin",
@@ -1526,7 +1526,7 @@
       "id": "grd_qin_paper",
       "kind": "guardian",
       "path": "procedural:grd_qin_paper",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "qin",
@@ -1548,7 +1548,7 @@
       "id": "grd_qin_spirit",
       "kind": "guardian",
       "path": "procedural:grd_qin_spirit",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "qin",
@@ -1570,7 +1570,7 @@
       "id": "grd_qin_beast",
       "kind": "guardian",
       "path": "procedural:grd_qin_beast",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
       "theme": "qin",
@@ -1592,7 +1592,7 @@
       "id": "env_path",
       "kind": "environment",
       "path": "procedural:env_path",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "1.0",
       "theme": "shared",
@@ -1604,7 +1604,7 @@
       "id": "env_wall",
       "kind": "environment",
       "path": "procedural:env_wall",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "1.0",
       "theme": "shared",
@@ -1616,7 +1616,7 @@
       "id": "env_pillar",
       "kind": "environment",
       "path": "procedural:env_pillar",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "1.0",
       "theme": "shared",
@@ -1628,7 +1628,7 @@
       "id": "env_moss",
       "kind": "environment",
       "path": "procedural:env_moss",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "1.0",
       "theme": "shared",
@@ -1640,7 +1640,7 @@
       "id": "env_fire",
       "kind": "environment",
       "path": "procedural:env_fire",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "1.0",
       "theme": "shared",
@@ -1652,7 +1652,7 @@
       "id": "chr_explorer",
       "kind": "character",
       "path": "procedural:chr_explorer",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "1.0",
       "theme": "shared",
@@ -1664,7 +1664,7 @@
       "id": "grd_idol",
       "kind": "guardian",
       "path": "procedural:grd_idol",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "1.0",
       "theme": "shared",
@@ -1676,7 +1676,7 @@
       "id": "prop_coin",
       "kind": "prop",
       "path": "procedural:prop_coin",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "1.0",
       "theme": "shared",
@@ -1688,7 +1688,7 @@
       "id": "prop_gem",
       "kind": "prop",
       "path": "procedural:prop_gem",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "1.0",
       "theme": "shared",
@@ -1700,7 +1700,7 @@
       "id": "prop_stand",
       "kind": "prop",
       "path": "procedural:prop_stand",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "1.0",
       "theme": "shared",
@@ -1712,7 +1712,7 @@
       "id": "prop_altar",
       "kind": "prop",
       "path": "procedural:prop_altar",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "1.0",
       "theme": "shared",
@@ -1724,7 +1724,7 @@
       "id": "prop_gate",
       "kind": "prop",
       "path": "procedural:prop_gate",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "1.0",
       "theme": "shared",
@@ -1736,7 +1736,7 @@
       "id": "prop_key",
       "kind": "prop",
       "path": "procedural:prop_key",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "1.0",
       "theme": "shared",
@@ -1748,7 +1748,7 @@
       "id": "prop_trap",
       "kind": "prop",
       "path": "procedural:prop_trap",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "1.0",
       "theme": "shared",
@@ -1760,7 +1760,7 @@
       "id": "vfx_ring",
       "kind": "vfx",
       "path": "procedural:vfx_ring",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "1.0",
       "theme": "shared",
@@ -1772,7 +1772,7 @@
       "id": "vfx_mist",
       "kind": "vfx",
       "path": "procedural:vfx_mist",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "source": "procedural",
       "version": "1.0",
       "theme": "shared",
@@ -1787,7 +1787,7 @@
       "theme": "shared",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "vfx_shared_contact",
@@ -1796,7 +1796,7 @@
       "theme": "shared",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "vfx_atlantis_caustics",
@@ -1805,7 +1805,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "env_qin_texture_brick",
@@ -1814,7 +1814,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "size": 512
     },
     {
@@ -1824,7 +1824,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "size": 512
     },
     {
@@ -1834,7 +1834,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_qin_wind",
@@ -1843,7 +1843,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_qin_theme",
@@ -1852,7 +1852,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_qin_pursuit",
@@ -1861,7 +1861,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_qin_frenzy",
@@ -1870,7 +1870,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_qin_steps",
@@ -1879,7 +1879,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_qin_coin",
@@ -1888,7 +1888,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_qin_gem",
@@ -1897,7 +1897,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_qin_supply",
@@ -1906,7 +1906,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_qin_key",
@@ -1915,7 +1915,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_qin_near_key",
@@ -1924,7 +1924,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_qin_relic",
@@ -1933,7 +1933,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_qin_cast",
@@ -1942,7 +1942,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_qin_hammer",
@@ -1951,7 +1951,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_qin_alert",
@@ -1960,7 +1960,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_qin_petrify",
@@ -1969,7 +1969,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_qin_break",
@@ -1978,7 +1978,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_qin_revive",
@@ -1987,7 +1987,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_qin_doll",
@@ -1996,7 +1996,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_qin_escape",
@@ -2005,7 +2005,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_qin_cleared",
@@ -2014,7 +2014,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_qin_failed",
@@ -2023,7 +2023,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "ui_qin_palace",
@@ -2032,7 +2032,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "ui_qin_hud",
@@ -2041,7 +2041,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "ui_qin_relic",
@@ -2050,7 +2050,7 @@
       "theme": "qin",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "env_inca_texture_brick",
@@ -2059,7 +2059,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "size": 512
     },
     {
@@ -2069,7 +2069,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "size": 512
     },
     {
@@ -2079,7 +2079,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_inca_wind",
@@ -2088,7 +2088,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_inca_theme",
@@ -2097,7 +2097,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_inca_pursuit",
@@ -2106,7 +2106,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_inca_frenzy",
@@ -2115,7 +2115,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_inca_steps",
@@ -2124,7 +2124,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_inca_coin",
@@ -2133,7 +2133,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_inca_gem",
@@ -2142,7 +2142,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_inca_supply",
@@ -2151,7 +2151,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_inca_key",
@@ -2160,7 +2160,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_inca_near_key",
@@ -2169,7 +2169,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_inca_relic",
@@ -2178,7 +2178,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_inca_cast",
@@ -2187,7 +2187,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_inca_hammer",
@@ -2196,7 +2196,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_inca_alert",
@@ -2205,7 +2205,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_inca_petrify",
@@ -2214,7 +2214,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_inca_break",
@@ -2223,7 +2223,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_inca_revive",
@@ -2232,7 +2232,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_inca_doll",
@@ -2241,7 +2241,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_inca_escape",
@@ -2250,7 +2250,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_inca_cleared",
@@ -2259,7 +2259,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_inca_failed",
@@ -2268,7 +2268,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "ui_inca_palace",
@@ -2277,7 +2277,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "ui_inca_hud",
@@ -2286,7 +2286,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "ui_inca_relic",
@@ -2295,7 +2295,7 @@
       "theme": "inca",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "env_egypt_texture_brick",
@@ -2304,7 +2304,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "size": 512
     },
     {
@@ -2314,7 +2314,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "size": 512
     },
     {
@@ -2324,7 +2324,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_egypt_wind",
@@ -2333,7 +2333,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_egypt_theme",
@@ -2342,7 +2342,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_egypt_pursuit",
@@ -2351,7 +2351,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_egypt_frenzy",
@@ -2360,7 +2360,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_egypt_steps",
@@ -2369,7 +2369,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_egypt_coin",
@@ -2378,7 +2378,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_egypt_gem",
@@ -2387,7 +2387,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_egypt_supply",
@@ -2396,7 +2396,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_egypt_key",
@@ -2405,7 +2405,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_egypt_near_key",
@@ -2414,7 +2414,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_egypt_relic",
@@ -2423,7 +2423,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_egypt_cast",
@@ -2432,7 +2432,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_egypt_hammer",
@@ -2441,7 +2441,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_egypt_alert",
@@ -2450,7 +2450,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_egypt_petrify",
@@ -2459,7 +2459,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_egypt_break",
@@ -2468,7 +2468,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_egypt_revive",
@@ -2477,7 +2477,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_egypt_doll",
@@ -2486,7 +2486,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_egypt_escape",
@@ -2495,7 +2495,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_egypt_cleared",
@@ -2504,7 +2504,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_egypt_failed",
@@ -2513,7 +2513,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "ui_egypt_palace",
@@ -2522,7 +2522,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "ui_egypt_hud",
@@ -2531,7 +2531,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "ui_egypt_relic",
@@ -2540,7 +2540,7 @@
       "theme": "egypt",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "env_angkor_texture_brick",
@@ -2549,7 +2549,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "size": 512
     },
     {
@@ -2559,7 +2559,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "size": 512
     },
     {
@@ -2569,7 +2569,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_angkor_wind",
@@ -2578,7 +2578,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_angkor_theme",
@@ -2587,7 +2587,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_angkor_pursuit",
@@ -2596,7 +2596,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_angkor_frenzy",
@@ -2605,7 +2605,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_angkor_steps",
@@ -2614,7 +2614,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_angkor_coin",
@@ -2623,7 +2623,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_angkor_gem",
@@ -2632,7 +2632,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_angkor_supply",
@@ -2641,7 +2641,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_angkor_key",
@@ -2650,7 +2650,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_angkor_near_key",
@@ -2659,7 +2659,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_angkor_relic",
@@ -2668,7 +2668,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_angkor_cast",
@@ -2677,7 +2677,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_angkor_hammer",
@@ -2686,7 +2686,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_angkor_alert",
@@ -2695,7 +2695,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_angkor_petrify",
@@ -2704,7 +2704,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_angkor_break",
@@ -2713,7 +2713,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_angkor_revive",
@@ -2722,7 +2722,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_angkor_doll",
@@ -2731,7 +2731,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_angkor_escape",
@@ -2740,7 +2740,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_angkor_cleared",
@@ -2749,7 +2749,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_angkor_failed",
@@ -2758,7 +2758,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "ui_angkor_palace",
@@ -2767,7 +2767,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "ui_angkor_hud",
@@ -2776,7 +2776,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "ui_angkor_relic",
@@ -2785,7 +2785,7 @@
       "theme": "angkor",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "env_atlantis_texture_brick",
@@ -2794,7 +2794,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "size": 512
     },
     {
@@ -2804,7 +2804,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "size": 512
     },
     {
@@ -2814,7 +2814,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_atlantis_wind",
@@ -2823,7 +2823,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_atlantis_theme",
@@ -2832,7 +2832,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_atlantis_pursuit",
@@ -2841,7 +2841,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_atlantis_frenzy",
@@ -2850,7 +2850,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_atlantis_steps",
@@ -2859,7 +2859,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_atlantis_coin",
@@ -2868,7 +2868,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_atlantis_gem",
@@ -2877,7 +2877,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_atlantis_supply",
@@ -2886,7 +2886,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_atlantis_key",
@@ -2895,7 +2895,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_atlantis_near_key",
@@ -2904,7 +2904,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_atlantis_relic",
@@ -2913,7 +2913,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_atlantis_cast",
@@ -2922,7 +2922,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_atlantis_hammer",
@@ -2931,7 +2931,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_atlantis_alert",
@@ -2940,7 +2940,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_atlantis_petrify",
@@ -2949,7 +2949,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_atlantis_break",
@@ -2958,7 +2958,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_atlantis_revive",
@@ -2967,7 +2967,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_atlantis_doll",
@@ -2976,7 +2976,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_atlantis_escape",
@@ -2985,7 +2985,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_atlantis_cleared",
@@ -2994,7 +2994,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_atlantis_failed",
@@ -3003,7 +3003,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "ui_atlantis_palace",
@@ -3012,7 +3012,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "ui_atlantis_hud",
@@ -3021,7 +3021,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "ui_atlantis_relic",
@@ -3030,7 +3030,7 @@
       "theme": "atlantis",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "env_training_texture_brick",
@@ -3039,7 +3039,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "size": 512
     },
     {
@@ -3049,7 +3049,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original",
+      "license": "Relic Vigil original",
       "size": 512
     },
     {
@@ -3059,7 +3059,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_training_wind",
@@ -3068,7 +3068,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_training_theme",
@@ -3077,7 +3077,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_training_pursuit",
@@ -3086,7 +3086,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_training_frenzy",
@@ -3095,7 +3095,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_training_steps",
@@ -3104,7 +3104,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_training_coin",
@@ -3113,7 +3113,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_training_gem",
@@ -3122,7 +3122,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_training_supply",
@@ -3131,7 +3131,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_training_key",
@@ -3140,7 +3140,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_training_near_key",
@@ -3149,7 +3149,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_training_relic",
@@ -3158,7 +3158,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_training_cast",
@@ -3167,7 +3167,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_training_hammer",
@@ -3176,7 +3176,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_training_alert",
@@ -3185,7 +3185,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_training_petrify",
@@ -3194,7 +3194,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_training_break",
@@ -3203,7 +3203,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_training_revive",
@@ -3212,7 +3212,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_training_doll",
@@ -3221,7 +3221,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_training_escape",
@@ -3230,7 +3230,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_training_cleared",
@@ -3239,7 +3239,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "audio_training_failed",
@@ -3248,7 +3248,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "ui_training_court",
@@ -3257,7 +3257,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "ui_training_hud",
@@ -3266,7 +3266,7 @@
       "theme": "training",
       "source": "procedural",
       "version": "6.0",
-      "license": "TempleMaze original"
+      "license": "Relic Vigil original"
     },
     {
       "id": "ui_temple_serif",
