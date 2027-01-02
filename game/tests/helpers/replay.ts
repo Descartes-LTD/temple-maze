@@ -1,5 +1,5 @@
-import type { GameEngine } from "../core/engine";
-import type { Direction } from "../core/types";
+import type { GameEngine } from "../../src/core/engine";
+import type { Direction } from "../../src/core/types";
 
 export const REPLAY_SEED = 1;
 export type ReplayEnding = "cleared" | "failed";

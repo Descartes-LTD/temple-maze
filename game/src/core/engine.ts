@@ -632,8 +632,7 @@ export class GameEngine {
    * Returns the guard a control item / hammer preview would target without
    * consuming anything. HUD highlights and actual casts must call this same
    * method so priority (frenzy, hunt, patrol) and BFS distance never diverge.
-   * `isVisible` is supplied by the active view: camera + LOS in 3D, and the
-   * all-visible stub in the 2D rule debugger.
+   * `isVisible` is supplied by the active 3D view (camera + line of sight).
    */
   lockTarget(isVisible: (tile: Point, guardian: GuardianRuntime) => boolean): GuardianRuntime | null {
     const candidates = this.guardians.filter(
@@ -1223,17 +1222,4 @@ export class GameEngine {
     return distanceFromMap(this.getFloorDistanceMapFrom(a), b);
   }
 
-  // The following helper is kept for tests / debug tooling to inspect a
-  // guardian's current target; it is not used by the movement loop directly.
-  debugGuardTarget(guardian: GuardianRuntime): Point {
-    return this.guardTarget(guardian);
-  }
-
-  debugIsPlayerWalkable(point: Point): boolean {
-    return isFloor(this.level.grid, point);
-  }
-
-  debugIsFloor(point: Point): boolean {
-    return inBounds(this.level.grid, point) && isFloor(this.level.grid, point);
-  }
 }

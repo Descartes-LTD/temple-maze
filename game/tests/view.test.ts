@@ -4,8 +4,8 @@ import { TempleView, VIEW, clearSight, playerPosition, position } from "../src/r
 import { BASE_PLAYER_SPEED_TILES, LOGIC_HZ } from "../src/core/config";
 import { campaignLevel } from "../src/data/levels/campaign";
 import { ruleArena } from "./fixtures/ruleArena";
-import { createReplay, REPLAY_SEED } from "../src/debug2d/replay";
-import { debugArena } from "../src/data/levels/debugArena";
+import { createReplay, REPLAY_SEED } from "./helpers/replay";
+import { debugArena } from "./helpers/debugArena";
 
 describe("Player movement between fixed ticks", () => {
   it.each([30, 60, 75, 90, 120, 144, "variable"] as const)(

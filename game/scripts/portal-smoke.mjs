@@ -4,7 +4,8 @@
 // implementation, boots the game, starts a first expedition and checks:
 //   - every local asset under the sub-path resolves (no root-absolute 404s)
 //   - the SDK script is requested, init runs, no console/page errors
-//   - clicking "depart" goes through the runStart ad gate and the run starts
+//   - activating "Depart" through the accessible Pixi button goes through the
+//     runStart ad gate and the run starts
 //   - when the SDK host is blocked the game still boots and starts a run
 //
 // Requires `game/portal.config.json`, a portal build in dist (pnpm build) and
@@ -172,12 +173,34 @@ async function runCase({ blockSdk }) {
     });
     const started = Date.now();
     await page.goto(url, { waitUntil: "domcontentloaded" });
-    await page.waitForSelector("#depart", { state: "visible", timeout: 15000 });
+    await page.waitForFunction(() => document.getElementById("pixi-ui")?.style.display === "block", null, {
+      timeout: 15000,
+    });
     const bootMs = Date.now() - started;
-    const routeTab = page.locator('[data-page="route"]');
-    if (await routeTab.count()) await routeTab.first().click();
-    await page.click("#depart");
-    await page.waitForSelector("#countdown", { state: "visible", timeout: 15000 });
+    assert.equal(
+      await page.evaluate(() => document.querySelectorAll("#atlas,#pad,#slots,#menu,#lesson,#bench,#sanctuary,.glass").length),
+      0,
+      "legacy DOM interface nodes are still in the page",
+    );
+    assert.equal(
+      await page.evaluate(() => "__pixiHub" in window || "__pixiHud" in window || "__temple" in window),
+      false,
+      "test bridges leaked into the production build",
+    );
+    // Drive the real Pixi hub through its native accessibility buttons.
+    const depart = page.getByRole("button", { name: /^(?:Depart|开始出征)/ }).first();
+    await depart.waitFor({ state: "attached", timeout: 15000 });
+    await depart.focus();
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(() => document.getElementById("pixi-ui")?.style.display === "none", null, {
+      timeout: 15000,
+    });
+    await page.getByRole("button", { name: /^(?:Pause|暂停)$/ }).first().waitFor({ state: "attached", timeout: 15000 });
+    await page.waitForFunction(
+      () => (window.__portalCalls ?? []).some((call) => /^sdk-show/.test(call)),
+      null,
+      { timeout: 15000 },
+    );
     await page.waitForTimeout(300);
     const calls = await page.evaluate(() => window.__portalCalls ?? []);
     return { errors, external, localFailures, calls, bootMs };

@@ -10,7 +10,7 @@ import {
   DEBUG_ARENA_SPEC,
   createChallengeLevel,
   debugArena,
-} from "../src/data/levels/debugArena";
+} from "./helpers/debugArena";
 
 function floorPoints(level: LevelDefinition): Point[] {
   const points: Point[] = [];

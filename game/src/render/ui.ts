@@ -1,10 +1,7 @@
 /**
- * Shared inline SVG glyphs (gameplay HUD, item slots, minimap and codex).
- * Keeping these as vector paths means icon meaning does not depend on a
- * baked bitmap or on colour alone.
+ * Shared vector glyphs, rasterised by Pixi for HUD icons, item slots, the
+ * minimap and the hub. They never become player-interface DOM nodes.
  */
-import { t, getLanguage } from "../i18n";
-import type { Difficulty } from "../core/types";
 
 export const guardMask = "M2 1L8 6H16L22 1V17L12 23L2 17Z";
 export const guardEyes = "M5 10L10 12V15L5 13ZM19 10L14 12V15L19 13Z";
@@ -33,57 +30,3 @@ const paths: Record<string, string> = {
 };
 export const icon = (name: string) =>
   `<svg data-icon="${name}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">${paths[name]}</svg>`;
-
-export function markup(difficulty: Difficulty, campaign: boolean) {
-  return `<main id="temple" class="${difficulty}">
-    <canvas id="world"></canvas><div class="vignette"></div><canvas id="markers"></canvas>
-    <section class="stats glass">
-      <div class="score"><small>${t("debug.score")}</small><strong id="score"></strong></div>
-      <span class="count">${icon("coin")}<b id="coins"></b></span>
-      <span class="count jade">${icon("gem")}<b id="gems"></b></span>
-      <div id="relic-slot" class="relic-slot" role="img" aria-live="polite"></div>
-      <div class="life" aria-label="${t("debug.dolls")}">${icon("doll")}${icon("doll")}</div>
-    </section>
-    <header><h1 id="place">${t("scene.title")}</h1><span id="objective"></span></header>
-    <button class="glass" id="pause" aria-label="${t("debug.paused")}">${icon("pause")}</button>
-    <button id="atlas" aria-expanded="false" aria-keyshortcuts="Tab M" aria-label="${t("scene.map")}" title="${t("scene.map")} (Tab / M)">
-      <canvas id="map"></canvas><i>N</i>
-      <span class="legend">${t("scene.remaining")}
-        <span class="map-coins">${t("debug.coins")} <b id="coins-left"></b></span>
-        <span class="map-gems">${t("debug.gems")} <b id="gems-left"></b></span>
-        <span class="map-guards">${icon("guard")}${t("debug.guardians")}</span>
-      </span>
-    </button>
-    <div id="effects"></div><div id="toast" role="status"></div>
-    <nav id="pad">${(["up", "left", "down", "right"] as const).map((d, i) => `<button data-dir="${d}" aria-label="${t("scene." + d)}">${icon("move")}<kbd>${"WASD"[i]}</kbd></button>`).join("")}</nav>
-    <footer><span id="mode"></span><span id="clock"></span><span id="seed"></span></footer>
-    <section class="gear"><div id="slots"></div><button id="mallet" aria-label="${t("debug.hammer")}">${icon("hammer")}<kbd>E</kbd><span></span></button></section>
-    <div id="countdown" hidden>
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="44" opacity=".28"/>
-        <circle id="ready-arc" cx="50" cy="50" r="44" pathLength="1" stroke-dasharray="1" transform="rotate(-90 50 50)"/>
-        <path fill="currentColor" stroke="none" d="M50 0l4 6-4 6-4-6zM50 88l4 6-4 6-4-6zM0 50l6-4 6 4-6 4zM88 50l6-4 6 4-6 4z"/>
-      </svg>
-      <strong id="ready-digit" role="status" aria-atomic="true"></strong>
-    </div>
-    <section id="menu" hidden><div class="pane glass">
-      <small>${t("scene.title")}</small><h2 id="heading"></h2><p id="summary"></p>
-      <div id="breakdown"></div><p id="warning"></p>
-      <button id="resume">${t("scene.resume")}</button>
-      <button id="sound" hidden></button>
-      <button id="retry">${t(campaign ? "hub.retry" : "debug.retrySameSeed")}</button>
-      ${
-        campaign
-          ? `<button id="fresh">${t("hub.new")}</button><button id="return">${t("hub.back")}</button>`
-          : `
-      <div class="pair"><select id="level" aria-label="${t("debug.difficulty")}">${["normal", "hard", "challenge"].map((d) => `<option value="${d}" ${difficulty === d ? "selected" : ""}>${t("difficulty." + d)}</option>`).join("")}</select>
-      <button id="new">${t("debug.newRun")}</button></div>
-      <div class="pair"><button id="watch-clear">${t("debug.replayClear")}</button><button id="watch-fail">${t("debug.replayFail")}</button></div>
-      <p>${t("hub.practice")}</p><a href="?">${t("hub.back")}</a>`
-      }
-      <div class="pair"><button id="language">${getLanguage() === "en" ? "简体中文" : "English"}</button></div>
-      <p>${t("scene.controls")} ${t("hub.drop")}</p><output id="metrics"></output>
-    </div></section>
-  </main>
-  <section id="graphics-lost" hidden role="alert"><div class="pane glass"><p>${t("scene.lost")}</p><button id="reload">${t("scene.reload")}</button></div></section>`;
-}

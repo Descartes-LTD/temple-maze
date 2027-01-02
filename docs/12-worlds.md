@@ -18,7 +18,7 @@
 - 每个 P6 场景各有 18 个专用模型，覆盖道路、墙柱、装饰、灯、檐下垂饰、柱顶信标、祭坛、道具台、隐藏墙封印、出口、圣遗物和四名守卫。共用探险家、方孔金币、三档宝石、短锤及六种道具轮廓，保留快捷栏短名。装饰不参与寻路和碰撞。
 - 图鉴按关卡切换故事和守卫战术，使用[实战模型生成头像](../game/src/render/procedural/portraits.ts)，首次查看时生成并缓存。切换图鉴不改变出征地点和背包。取得圣遗物并通关后显示对应图标、名称和效果。[埃及图鉴示例](../game/docs/p6-egypt-guide.png)
 - 六套[声音](../game/src/render/procedural/audio.ts)有不同乐句、节奏、音色与混响。追击和最后疯狂会加强节奏。守卫脚步有方向和距离衰减。暂停、离开或切换后台停止声音，庇护所、出征和试炼共用静音设置。
-- 小地图保留金币、宝石、守卫面具、警戒圈和出口指示。按 Tab、M 或点击地图切换放大，透明度为 62%，游戏继续运行。图鉴故事与地图图例使用独立样式，避免竖屏下图例侵入角色区域。
+- 小地图保留金币、宝石、守卫面具、警戒圈和出口指示。按 M 或点击地图切换放大，透明度为 62%，游戏继续运行。图鉴故事与地图图例使用独立样式，避免竖屏下图例侵入角色区域。
 
 ## 资源与本地化
 
@@ -47,10 +47,10 @@
 
 - 四座神殿与试炼庭各新增主题垂饰与柱顶信标（每套 +2 个程序化模型，资产目录 296 → 306 项）；秦陵另见 [11 · 秦陵](11-qin.md)。
 - 柱顶信标沿用秦陵的“明灭光晕 + 少量上升光点”做法，按主题替换为金日盘、蓝焰铜鼎、莲灯、珊瑚珠与晶灯；垂饰在印加、埃及、吴哥、亚特兰蒂斯、试炼庭分别使用织纹、条纹幡、花串、水草与方纹造型。
-- 上述截图已在同一轮 `smoke:worlds` 中重拍；真机观感与持续帧率仍按“发布前待验”人工确认。
+- 上述截图已在同一轮 `smoke:worlds` 中重拍（该脚本依赖旧 DOM 界面，现已删除）；真机观感与持续帧率仍按“发布前待验”人工确认。
 
 ## 复测
 
-在 `game/` 执行 `pnpm test`、`pnpm whitebox:check`、`pnpm build`。运行 `pnpm dev` 后，另开终端执行 `pnpm smoke:worlds`、`pnpm smoke:campaign`、`pnpm smoke:training`、`pnpm smoke:qin`、`pnpm smoke:3d` 和 `pnpm smoke:ui`。脚本使用独立浏览器环境，可通过 `SMOKE_URL` 指向生产预览，`CHROME_PATH` 指定 Chrome 路径。
+在 `game/` 执行 `pnpm test`、`pnpm whitebox:check`、`pnpm build`。运行 `pnpm dev` 后，另开终端执行 `pnpm smoke:pixi`、`pnpm smoke:pixi-hud`、`pnpm smoke:pixi-training`。旧 DOM 界面的 `smoke:worlds`、`smoke:campaign`、`smoke:training`、`smoke:qin`、`smoke:3d` 已随界面迁移删除；五关玩法与回放由 `pnpm test` 覆盖。脚本使用独立浏览器环境，可通过 `SMOKE_URL` 指向开发服务，`CHROME_PATH` 指定 Chrome 路径。
 
 修改文案后用 `pnpm i18n:export` 更新翻译表，如引入新字则重新制作字体。修改资源后用 `pnpm art:export` 更新 P6 清单。[P5 清单](p5/assets.json)保留为历史记录。

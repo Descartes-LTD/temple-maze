@@ -5,8 +5,8 @@
  * which SDK is present. Each release branch implements the adapter in its own
  * folder, so portal SDK updates stay isolated from shared game updates.
  *
- * Only real campaign expeditions reach this layer. Training lessons, replays,
- * the 2D debugger and `?mode=lab` never call `runStart` / `runEnd`.
+ * Only real campaign expeditions reach this layer. Training lessons never call
+ * `runStart` / `runEnd`.
  */
 export interface RunContext {
   /** True for the first campaign expedition of this page session. */

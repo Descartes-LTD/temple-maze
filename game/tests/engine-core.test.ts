@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   ALL_DIRECTIONS,
+  isFloor,
   neighbor,
   OPPOSITE_DIRECTION,
   pointKey,
@@ -139,7 +140,7 @@ describe("engine movement", () => {
     const red = engine.guardians[0]!;
     red.tile = { x: 2, y: 3 };
     red.behavior = "hunt";
-    expect(engine.debugIsPlayerWalkable({ x: 3, y: 3 })).toBe(false);
+    expect(isFloor(engine.level.grid, { x: 3, y: 3 })).toBe(false);
     tickFor(engine, 0.7);
     expect(red.tile).toEqual(ruleArena.altars[0]);
     expect(red.moveDir).toBe("right");
@@ -422,7 +423,7 @@ describe("item use, targeting and hammer", () => {
     let approach: { point: { x: number; y: number }; direction: (typeof ALL_DIRECTIONS)[number] } | null = null;
     for (const direction of ALL_DIRECTIONS) {
       const point = neighbor(wall, OPPOSITE_DIRECTION[direction]);
-      if (engine.debugIsPlayerWalkable(point)) {
+      if (isFloor(engine.level.grid, point)) {
         approach = { point, direction };
         break;
       }

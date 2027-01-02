@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getCoinKeys, validateAssetManifest, validateLevel } from "../src/core/level";
 import { pointKey } from "../src/core/grid";
-import { debugArena } from "../src/data/levels/debugArena";
+import { debugArena } from "./helpers/debugArena";
 
 describe("level validation", () => {
   it("accepts the generated P0 debug arena", () => {
