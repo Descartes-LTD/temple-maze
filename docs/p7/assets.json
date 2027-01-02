@@ -134,6 +134,30 @@
       "actualTriangles": 344
     },
     {
+      "id": "env_inca_banner",
+      "kind": "environment",
+      "path": "procedural:env_inca_banner",
+      "license": "Relic Vigil original",
+      "source": "procedural",
+      "version": "6.0",
+      "theme": "inca",
+      "triangles": 2000,
+      "animations": [],
+      "actualTriangles": 208
+    },
+    {
+      "id": "env_inca_beacon",
+      "kind": "environment",
+      "path": "procedural:env_inca_beacon",
+      "license": "Relic Vigil original",
+      "source": "procedural",
+      "version": "6.0",
+      "theme": "inca",
+      "triangles": 2000,
+      "animations": [],
+      "actualTriangles": 344
+    },
+    {
       "id": "prop_inca_relic",
       "kind": "prop",
       "path": "procedural:prop_inca_relic",
@@ -364,6 +388,30 @@
       "triangles": 2000,
       "animations": [],
       "actualTriangles": 192
+    },
+    {
+      "id": "env_egypt_banner",
+      "kind": "environment",
+      "path": "procedural:env_egypt_banner",
+      "license": "Relic Vigil original",
+      "source": "procedural",
+      "version": "6.0",
+      "theme": "egypt",
+      "triangles": 2000,
+      "animations": [],
+      "actualTriangles": 228
+    },
+    {
+      "id": "env_egypt_beacon",
+      "kind": "environment",
+      "path": "procedural:env_egypt_beacon",
+      "license": "Relic Vigil original",
+      "source": "procedural",
+      "version": "6.0",
+      "theme": "egypt",
+      "triangles": 2000,
+      "animations": [],
+      "actualTriangles": 364
     },
     {
       "id": "prop_egypt_relic",
@@ -598,6 +646,30 @@
       "actualTriangles": 260
     },
     {
+      "id": "env_angkor_banner",
+      "kind": "environment",
+      "path": "procedural:env_angkor_banner",
+      "license": "Relic Vigil original",
+      "source": "procedural",
+      "version": "6.0",
+      "theme": "angkor",
+      "triangles": 2000,
+      "animations": [],
+      "actualTriangles": 160
+    },
+    {
+      "id": "env_angkor_beacon",
+      "kind": "environment",
+      "path": "procedural:env_angkor_beacon",
+      "license": "Relic Vigil original",
+      "source": "procedural",
+      "version": "6.0",
+      "theme": "angkor",
+      "triangles": 2000,
+      "animations": [],
+      "actualTriangles": 264
+    },
+    {
       "id": "prop_angkor_relic",
       "kind": "prop",
       "path": "procedural:prop_angkor_relic",
@@ -828,6 +900,30 @@
       "triangles": 2000,
       "animations": [],
       "actualTriangles": 248
+    },
+    {
+      "id": "env_atlantis_banner",
+      "kind": "environment",
+      "path": "procedural:env_atlantis_banner",
+      "license": "Relic Vigil original",
+      "source": "procedural",
+      "version": "6.0",
+      "theme": "atlantis",
+      "triangles": 2000,
+      "animations": [],
+      "actualTriangles": 172
+    },
+    {
+      "id": "env_atlantis_beacon",
+      "kind": "environment",
+      "path": "procedural:env_atlantis_beacon",
+      "license": "Relic Vigil original",
+      "source": "procedural",
+      "version": "6.0",
+      "theme": "atlantis",
+      "triangles": 2000,
+      "animations": [],
+      "actualTriangles": 324
     },
     {
       "id": "prop_atlantis_relic",
@@ -1062,6 +1158,30 @@
       "actualTriangles": 124
     },
     {
+      "id": "env_training_banner",
+      "kind": "environment",
+      "path": "procedural:env_training_banner",
+      "license": "Relic Vigil original",
+      "source": "procedural",
+      "version": "6.0",
+      "theme": "training",
+      "triangles": 2000,
+      "animations": [],
+      "actualTriangles": 136
+    },
+    {
+      "id": "env_training_beacon",
+      "kind": "environment",
+      "path": "procedural:env_training_beacon",
+      "license": "Relic Vigil original",
+      "source": "procedural",
+      "version": "6.0",
+      "theme": "training",
+      "triangles": 2000,
+      "animations": [],
+      "actualTriangles": 192
+    },
+    {
       "id": "prop_training_relic",
       "kind": "prop",
       "path": "procedural:prop_training_relic",
@@ -1252,7 +1372,7 @@
       "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
-      "theme": "shared",
+      "theme": "qin",
       "triangles": 2000,
       "animations": [],
       "actualTriangles": 220
@@ -1264,7 +1384,7 @@
       "license": "Relic Vigil original",
       "source": "procedural",
       "version": "5.0",
-      "theme": "shared",
+      "theme": "qin",
       "triangles": 2000,
       "animations": [],
       "actualTriangles": 388

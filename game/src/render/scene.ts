@@ -207,14 +207,17 @@ export class TempleScene {
   }
 
   private batch(id: Batch, g: T.BufferGeometry, mat: T.Material) {
-    const max =
-      id === this.kit.path || id === this.kit.wall
-        ? 900
-        : id === this.kit.column || id === this.kit.cornice
-          ? 240
-          : id === this.kit.relief || id === this.kit.lamp || id === this.kit.tablet
-            ? 100
-            : (capacity[id] ?? 24);
+    const max = id.endsWith("_banner")
+      ? 64
+      : id.endsWith("_beacon")
+        ? 32
+        : id === this.kit.path || id === this.kit.wall
+          ? 900
+          : id === this.kit.column || id === this.kit.cornice
+            ? 240
+            : id === this.kit.relief || id === this.kit.lamp || id === this.kit.tablet
+              ? 100
+              : (capacity[id] ?? 24);
     const mesh = new T.InstancedMesh(g, mat, max);
     mesh.frustumCulled = false;
     mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
@@ -315,10 +318,10 @@ export class TempleScene {
           }
           const column = edge && (hash < 10 || ((front || back) && x % 4 === 1));
           this.add(column ? this.kit.column : this.kit.wall, p, 0, hash < 37 ? 0xe2e9eb : white, 0, 1, h);
-          if (this.world === "qin" && column && h > 2.5) {
-            // Tall Qin pillars carry a lit bronze brazier; the flame breathes.
-            this.add("env_qin_brazier", p, h + 0.02, white, hash, 1, 1 + 0.045 * Math.sin(t * 7 + x));
-            this.add("light", p, h + 0.72, 0xff9a3d, 0, 0.86 + 0.1 * Math.sin(t * 5 + x));
+          if (this.themed && column && h > 2.5) {
+            // Tall pillars carry the theme's beacon; its glow breathes.
+            this.add(this.kit.beacon, p, h + 0.02, white, hash, 1, 1 + 0.045 * Math.sin(t * 7 + x));
+            this.add("light", p, h + 0.72, this.style.lamp, 0, 0.86 + 0.1 * Math.sin(t * 5 + x));
             if (!this.compact)
               for (let e = 0; e < 2; e++) {
                 const rise = (t * 0.5 + e * 0.5 + (hash % 17) / 17) % 1;
@@ -326,7 +329,7 @@ export class TempleScene {
                   "vfx_qin_shard",
                   { x: x - 0.12 + e * 0.26 + 0.06 * Math.sin(t * 2 + e), y: y + 0.05 + rise * 0.2 },
                   h + 1.02 + rise * 0.85,
-                  e ? 0xffd36b : 0xff9f45,
+                  e ? (this.world === "qin" ? 0xffd36b : 0xffffff) : this.style.lamp,
                   t + e,
                   0.3 * (1 - rise),
                 );
@@ -368,9 +371,9 @@ export class TempleScene {
                 this.torch.position.set(x * U, ly + 0.33, y * U + 1.84);
                 this.torch.intensity = 27 + Math.sin(t * 6) * 2;
               }
-            } else if (this.world === "qin" && hash % 4 === 1)
+            } else if (hash % 4 === 1)
               this.add(
-                "env_qin_banner",
+                this.kit.banner,
                 { x, y: y + 0.615 },
                 h - 0.02,
                 white,
