@@ -1,10 +1,9 @@
 /**
  * PixiJS-rendered Sanctuary hub.
  *
- * Mirrors the original DOM hub: route selection, modes, departure, trial
- * court, workshop/crafting, codex, challenge history and settings. It exposes
- * the same external surface as the DOM Sanctuary so TempleApp can switch
- * between the two during the migration.
+ * Route selection, modes, departure, trial court, workshop/crafting, codex,
+ * challenge history and settings are all drawn here and driven by callbacks
+ * injected by TempleApp. No hub DOM or CSS exists.
  */
 import { Application, Container, Graphics, Rectangle, Sprite, Text, Texture } from "pixi.js";
 import { Slider } from "@pixi/ui";

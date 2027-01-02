@@ -50,4 +50,4 @@ pnpm dev
 | `game/src/debug2d/`、`game/src/i18n/` | 2D 画面与键盘操作、中英文文案 |
 | `game/tests/`、`game/scripts/` | 自动化测试和浏览器验证脚本 |
 
-在 `game/` 下运行 `pnpm whitebox:check` 可校验冻结地图、翻译表与 15 条三星金边通关回放。运行 `pnpm test` 可执行测试，`pnpm build` 可检查类型并打包到 `dist/`。开发服务运行时，`pnpm smoke:training` 会在独立浏览器环境中按键或模拟触控，验证八项试炼、重试和存档隔离。`pnpm smoke:worlds` 会验证各关渲染、声音、图鉴和 15 组结算。更多命令见 [游戏工程说明](../game/README.md)。
+在 `game/` 下运行 `pnpm whitebox:check` 可校验冻结地图、翻译表与 15 条三星金边通关回放。运行 `pnpm test` 可执行测试，`pnpm build` 可检查类型并打包到 `dist/`。开发服务运行时，`pnpm smoke:pixi`、`pnpm smoke:pixi-hud`、`pnpm smoke:pixi-training` 会在独立浏览器环境中验证 Pixi 庇护所页面、真实指针暂停/继续、方向键移动和试炼教学。旧 DOM 界面的 `smoke:training`、`smoke:worlds` 等脚本已随界面迁移删除；更多命令见 [游戏工程说明](../game/README.md)。

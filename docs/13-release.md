@@ -50,6 +50,8 @@
 
 最后三组命令在 `game/` 下用 `pnpm` 执行。默认使用 5173 开发服务，本轮复验通过 `SMOKE_URL` 指向本机生产预览。`CHROME_PATH` 可指定 Chrome。运行 `smoke:release` 前设置 `$env:ART_SHOTS="1"` 可重拍空框、拾取、图鉴与横屏截图。
 
+> 注：上表记录的是 0.8.0 候选阶段、玩家界面仍为 DOM 时的验收结果。`baseline-pixi` 分支已删除旧 DOM/CSS 界面与 `?ui=dom` 回退，因此 `smoke:release`、`smoke:worlds`、`smoke:qin`、`smoke:campaign`、`smoke:training`、`smoke:3d` 已退役；当前浏览器门槛改为 `smoke:pixi`、`smoke:pixi-hud`、`smoke:pixi-training`（以及 2D 调试场的 `smoke:ui`），规则与回放覆盖仍由 `pnpm test` / `whitebox:check` 承担。
+
 ### 画面与包体
 
 - Chrome 模拟触屏、DPR 3，普通模式覆盖 13 种尺寸，从 320×568 到 1920×1080。844×390 增测左右各 44 像素、上 14 下 21 像素的安全区。挑战模式另测 390×844、844×390、1024×768、1680×720，均保持 16∶9。

@@ -126,7 +126,7 @@ const server = createServer((req, res) => {
 });
 await new Promise((resolveReady) => server.listen(0, "127.0.0.1", resolveReady));
 const origin = `http://127.0.0.1:${server.address().port}`;
-const url = origin + PREFIX + "?ui=dom";
+const url = origin + PREFIX;
 
 const chrome = process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe";
 if (!existsSync(chrome)) {
@@ -172,12 +172,20 @@ async function runCase({ blockSdk }) {
     });
     const started = Date.now();
     await page.goto(url, { waitUntil: "domcontentloaded" });
-    await page.waitForSelector("#depart", { state: "visible", timeout: 15000 });
+    await page.waitForFunction(() => window.__pixiHub && window.__pixiHub.keys().length > 0, null, {
+      timeout: 15000,
+    });
     const bootMs = Date.now() - started;
-    const routeTab = page.locator('[data-page="route"]');
-    if (await routeTab.count()) await routeTab.first().click();
-    await page.click("#depart");
-    await page.waitForSelector("#countdown", { state: "visible", timeout: 15000 });
+    assert.equal(
+      await page.evaluate(() => document.querySelectorAll("#atlas,#pad,#slots,#menu,#lesson,#bench,#sanctuary,.glass").length),
+      0,
+      "legacy DOM interface nodes are still in the page",
+    );
+    await page.evaluate(() => window.__pixiHub.press("page:route"));
+    await page.evaluate(() => window.__pixiHub.press("depart"));
+    await page.waitForFunction(() => window.__pixiHud?.state()?.countdown?.visible === true, null, {
+      timeout: 15000,
+    });
     await page.waitForTimeout(300);
     const calls = await page.evaluate(() => window.__portalCalls ?? []);
     return { errors, external, localFailures, calls, bootMs };

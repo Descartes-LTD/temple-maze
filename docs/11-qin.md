@@ -35,4 +35,4 @@
 
 以上是浏览器抽样。恢复后未满一个采样周期的暂停面板可能显示 0 FPS，模拟低帧率的数值也不计入实际帧率。手机真机持续帧率、发热和耳机听感仍需人工验证。其余四个主题与试炼庭最终美术按 P6 规划处理。
 
-在 `game/` 下执行 `pnpm test`、`pnpm whitebox:check`、`pnpm build`。构建会校验资产许可、命名、几何、纹理、字体、清单一致性和包体预算。修改资源后用 `pnpm art:export` 更新清单。开发服务运行时用 `pnpm smoke:qin` 验证画面和声音，PowerShell 设置 `$env:ART_SHOTS="1"` 可同步更新入场、追逐和出口截图。另有 `smoke:campaign`、`smoke:training`、`smoke:3d`、`smoke:ui` 四组回归。
+在 `game/` 下执行 `pnpm test`、`pnpm whitebox:check`、`pnpm build`。构建会校验资产许可、命名、几何、纹理、字体、清单一致性和包体预算。修改资源后用 `pnpm art:export` 更新清单。秦陵的画面、声音、暂停/恢复、文字拉长、降级与三星金边规则覆盖在 `pnpm test` 和资源检查中；旧的 DOM 界面 `smoke:qin` 已删除。当前玩家界面浏览器回归为 `smoke:pixi`、`smoke:pixi-hud`、`smoke:pixi-training`，2D 调试场仍用 `smoke:ui`。

@@ -47,10 +47,10 @@
 
 - 四座神殿与试炼庭各新增主题垂饰与柱顶信标（每套 +2 个程序化模型，资产目录 296 → 306 项）；秦陵另见 [11 · 秦陵](11-qin.md)。
 - 柱顶信标沿用秦陵的“明灭光晕 + 少量上升光点”做法，按主题替换为金日盘、蓝焰铜鼎、莲灯、珊瑚珠与晶灯；垂饰在印加、埃及、吴哥、亚特兰蒂斯、试炼庭分别使用织纹、条纹幡、花串、水草与方纹造型。
-- 上述截图已在同一轮 `smoke:worlds` 中重拍；真机观感与持续帧率仍按“发布前待验”人工确认。
+- 上述截图已在同一轮 `smoke:worlds` 中重拍（该脚本依赖旧 DOM 界面，现已删除）；真机观感与持续帧率仍按“发布前待验”人工确认。
 
 ## 复测
 
-在 `game/` 执行 `pnpm test`、`pnpm whitebox:check`、`pnpm build`。运行 `pnpm dev` 后，另开终端执行 `pnpm smoke:worlds`、`pnpm smoke:campaign`、`pnpm smoke:training`、`pnpm smoke:qin`、`pnpm smoke:3d` 和 `pnpm smoke:ui`。脚本使用独立浏览器环境，可通过 `SMOKE_URL` 指向生产预览，`CHROME_PATH` 指定 Chrome 路径。
+在 `game/` 执行 `pnpm test`、`pnpm whitebox:check`、`pnpm build`。运行 `pnpm dev` 后，另开终端执行 `pnpm smoke:pixi`、`pnpm smoke:pixi-hud`、`pnpm smoke:pixi-training`，2D 调试场用 `pnpm smoke:ui`。旧 DOM 界面的 `smoke:worlds`、`smoke:campaign`、`smoke:training`、`smoke:qin`、`smoke:3d` 已随界面迁移删除；五关玩法与回放由 `pnpm test` 覆盖。脚本使用独立浏览器环境，可通过 `SMOKE_URL` 指向生产预览，`CHROME_PATH` 指定 Chrome 路径。
 
 修改文案后用 `pnpm i18n:export` 更新翻译表，如引入新字则重新制作字体。修改资源后用 `pnpm art:export` 更新 P6 清单。[P5 清单](p5/assets.json)保留为历史记录。

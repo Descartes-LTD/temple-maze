@@ -1,11 +1,11 @@
 # Relic Vigil · Game（0.8.0 质量改进候选）
 
-Relic Vigil 的 Three.js 原型。默认进入[庇护所](docs/p6-hub.png)，首次出征从秦陵开始。玩家界面（庇护所、HUD、暂停/结算、训练教学）默认由 PixiJS 渲染，视觉说明见 [Pixi UI](docs/pixi-ui.md)；需要旧 DOM/CSS 界面时可在 URL 加 `?ui=dom`。玩家界面不再显示开发入口；在 baseline 下仍可直接访问 `?mode=lab` 自由试玩与 `?mode=2d` 调试场，二者不读写出征存档，门户构建会忽略并移除调试场。模块职责、数据流和维护约束见[代码架构说明](../docs/14-architecture.md)。
+Relic Vigil 的 Three.js 原型。默认进入[庇护所](docs/p6-hub.png)，首次出征从秦陵开始。玩家界面（庇护所、HUD、暂停/结算、训练教学）全部由 PixiJS 渲染，旧 DOM/CSS 界面与 `?ui=dom` 回退已移除，架构与验证说明见 [Pixi UI](docs/pixi-ui.md)。玩家界面不再显示开发入口；在 baseline 下仍可直接访问 `?mode=lab` 自由试玩与 `?mode=2d` 调试场，二者不读写出征存档，门户构建会忽略并移除调试场。模块职责、数据流和维护约束见[代码架构说明](../docs/14-architecture.md)。
 
 ## P7 移动端与离线验收
 
 - [空框](docs/p7-empty.png)和[拾取后](docs/p7-pickup.png)共用左上角固定槽位。五种圣遗物的模型与图标在 [relics.ts](src/render/procedural/relics.ts) 中定义，图鉴和实战显示相同图标。
-- 在本目录执行 `pnpm build`，再运行 `pnpm smoke:release`。脚本临时启动本地生产预览，用隔离的 Chrome 存储检查触控布局、图形恢复、离线、设置和五关圣遗物。`pnpm preview` 可手动体验生产版，开发服务不注册离线缓存。
+- 在本目录执行 `pnpm build` 后，可用 `pnpm preview` 手动验证生产版；开发服务不注册离线缓存。旧的 DOM 界面浏览器验收脚本已随界面迁移删除，当前浏览器回归为 `pnpm smoke:pixi`、`pnpm smoke:pixi-hud`、`pnpm smoke:pixi-training`（以及 2D 调试场的 `pnpm smoke:ui`）。
 - `node scripts/whitebox/report.mjs --release` 使用独立种子写入 [P7 采样表](../docs/p7/samples.csv)。更新运行依赖后用 `node scripts/notices.mjs` 重新生成许可声明。修改图形或文案后分别运行 `pnpm art:export` 和 `pnpm i18n:export`，新增字符需要检查字体覆盖。
 - [候选包与验收记录](../docs/13-release.md)列出当前限制、存档迁移及真机复测项目。
 
@@ -13,14 +13,14 @@ Relic Vigil 的 Three.js 原型。默认进入[庇护所](docs/p6-hub.png)，首
 
 五座神殿各有独立场景、四名守卫、圣遗物、主题音乐和音效。试炼庭使用木偶靶与独立场景。打开[图鉴](docs/p6-codex.png)按关卡查看实战模型与行为说明。查看[分关截图、资源授权和回放结果](../docs/12-worlds.md)。
 
-- `pnpm smoke:worlds` 逐关检查声音、渲染、图鉴、15 组空包回放的三星金边及分数。默认连接本地 5173 端口。PowerShell 设置 `$env:ART_SHOTS="1"` 可同步输出截图。
+- 五关规则、声音、图鉴与 15 组空包回放的三星金边覆盖在 `pnpm test` 的规则与资源单测中；旧的 DOM 界面逐关浏览器脚本 `smoke:worlds` 已删除。Pixi 界面回归见 [Pixi UI](docs/pixi-ui.md)。
 - `pnpm art:export` 导出当前[资源清单](../docs/p7/assets.json)。`pnpm build` 包含资产检查和清单比对。
 
 ## P5 秦陵美术与音频
 
 从[选关页](docs/p5-hub.png)进入秦陵。默认有声音，可在设置或暂停菜单切换。规则仍为 0.8。查看[入场](docs/p5-qin.png)、[追击](docs/p5-pursuit.png)、[出口](docs/p5-gate.png)及[技术与验收记录](../docs/11-qin.md)。
 
-- `pnpm smoke:qin` 在本地服务上验证画面、声音、暂停与恢复、文字拉长、降级和三星金边通关。
+- 秦陵的画面、声音、暂停与恢复、文字拉长、降级和三星金边通关由规则/资源单测与 Pixi 浏览器冒烟共同覆盖；旧的 DOM 界面 `smoke:qin` 已删除。
 - 标题字体使用 Noto Serif SC 的本地子集，见 [OFL](public/fonts/OFL.txt)。
 
 ## P4 五关白盒与数值
@@ -69,10 +69,10 @@ pnpm test       # Vitest，含通关与失败回放
 pnpm typecheck  # tsc --noEmit
 pnpm build      # 类型检查 + Vite 构建
 pnpm check:assets # 清单、文件与模型预算
-pnpm smoke:ui   # 已启动开发服务时检查 2D
-pnpm smoke:3d   # 检查 3D 键盘与触屏、视口、回放和绘制预算
-pnpm smoke:training # 键盘与横竖屏触控完成八项试炼，检查存档隔离
-pnpm smoke:campaign # 检查存档、真实通关与失败输入、储物合成、挑战重试
+pnpm smoke:ui            # 已启动开发服务时检查 2D 调试场
+pnpm smoke:pixi          # Pixi 庇护所页面、真实点击页签、出征交接
+pnpm smoke:pixi-hud      # Pixi HUD：真实点击暂停/继续、按住方向键移动
+pnpm smoke:pixi-training # Pixi 训练菜单、Start practice 点击、教学 HUD
 ```
 
 `smoke:ui` 默认连接 `http://127.0.0.1:5173/`，并使用本机 Chrome；可用 `SMOKE_URL`、`CHROME_PATH` 覆盖，`SMOKE_SCREENSHOT=path.png` 可保存截图。

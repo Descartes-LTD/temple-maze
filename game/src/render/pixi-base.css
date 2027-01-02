@@ -58,26 +58,3 @@ body {
 #pixi-ui {
   display: block;
 }
-#graphics-lost {
-  display: grid;
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  place-items: center;
-  background: #07151af5;
-  color: #fff3d3;
-  padding: 20px;
-  text-align: center;
-}
-#graphics-lost[hidden] {
-  display: none;
-}
-#graphics-lost button {
-  padding: 10px 18px;
-  border-radius: 6px;
-  border: 1px solid #ffd584;
-  background: #17343d;
-  color: #ffd584;
-  font: inherit;
-  cursor: pointer;
-}

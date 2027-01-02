@@ -22,22 +22,47 @@ try {
   await page.waitForFunction(() => window.__pixiHub.page() === "training");
   await page.waitForTimeout(400);
   await page.evaluate(() => window.__pixiHub.press("trial:walk"));
-  await page.waitForFunction(() => document.getElementById("lesson-menu")?.hidden === false);
+  await page.waitForFunction(() => window.__pixiHud?.state()?.trainingModal?.kind === "lesson");
   await page.waitForTimeout(700);
   // Real click on the Pixi "Start practice" primary button.
   await page.mouse.click(640, 385);
-  await page.waitForFunction(() => document.getElementById("lesson")?.hidden === false);
+  await page.waitForFunction(
+    () => window.__pixiHud?.state()?.lesson != null && window.__pixiHud?.state()?.trainingModal == null,
+  );
   await page.waitForTimeout(500);
   const state = await page.evaluate(() => ({
-    lessonDomDisplay: getComputedStyle(document.getElementById("lesson")).display,
-    menuHidden: document.getElementById("lesson-menu")?.hidden,
+    hasLesson: window.__pixiHud.state().lesson != null,
+    hasTrainingModal: window.__pixiHud.state().trainingModal != null,
     hasPixiHud: !!document.getElementById("pixi-hud"),
+    legacyNodes: document.querySelectorAll("#atlas,#pad,#slots,#menu,#lesson,#bench,#graphics-lost").length,
   }));
-  assert.equal(state.lessonDomDisplay, "none", "DOM lesson HUD should be replaced by Pixi");
-  assert.equal(state.menuHidden, true, "trial intro menu should close after Start practice");
+  assert.equal(state.hasLesson, true, "Pixi lesson HUD state missing");
+  assert.equal(state.hasTrainingModal, false, "trial intro menu should close after Start practice");
   assert.equal(state.hasPixiHud, true, "Pixi HUD canvas missing");
+  assert.equal(state.legacyNodes, 0, "legacy DOM interface nodes are still in the page");
+
+  // Escape pauses the lesson and shows the Pixi lesson menu.
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(
+    () => window.__pixiHud.state().lesson == null && window.__pixiHud.state().trainingModal?.kind === "lesson",
+  );
+  await page.evaluate(() => window.__pixiHud.action("court"));
+  await page.waitForFunction(() => window.__pixiHub.open() === true);
+
+  // Craft trial: after Start practice the Pixi practice bench takes over.
+  await page.evaluate(() => window.__pixiHub.press("trial:craft"));
+  await page.waitForFunction(() => window.__pixiHud?.state()?.trainingModal?.kind === "lesson");
+  await page.waitForTimeout(400);
+  await page.mouse.click(640, 385);
+  await page.waitForFunction(
+    () => window.__pixiHud?.state()?.trainingModal?.kind === "bench" && window.__pixiHud?.state()?.lesson == null,
+  );
+  const bench = await page.evaluate(() => window.__pixiHud.state().trainingModal);
+  assert(bench.items?.length >= 2, "practice bench items missing: " + JSON.stringify(bench));
+  assert(bench.buttons.some((b) => b.action === "practice"), "practice bench action missing");
+
   assert.deepEqual(errors, [], "console/page errors: " + JSON.stringify(errors));
-  console.log("Pixi training smoke passed: trial menu, Start practice click and lesson HUD");
+  console.log("Pixi training smoke passed: trial menu, Start practice click, lesson HUD and practice bench");
 } finally {
   await browser.close();
 }
