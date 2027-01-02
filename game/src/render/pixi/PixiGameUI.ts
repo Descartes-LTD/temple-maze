@@ -940,22 +940,26 @@ export class PixiGameUI {
       const sc = new Container();
       const cols = innerW < 360 ? 1 : 2;
       const cw = (innerW - (cols - 1) * 8) / cols;
-      let maxH = 0;
-      steps.forEach((step, i) => {
-        const chip = text(step.text, { size: 12, color: step.checked ? PALETTE.good : PALETTE.text, width: cw - 12 });
-        const bg = panel(cw, chip.height + 10, { fill: step.checked ? 0x123c3d : PALETTE.panelDark, alpha: 0.8, border: step.checked ? PALETTE.good : 0x9fbcb6, radius: 5 });
-        const c = new Container();
-        c.addChild(bg);
-        chip.x = 6;
-        chip.y = 5;
-        c.addChild(chip);
-        c.height = chip.height + 10;
-        maxH = Math.max(maxH, c.height);
-        c.x = (i % cols) * (cw + 8);
-        c.y = Math.floor(i / cols) * (c.height + 6);
-        sc.addChild(c);
-      });
-      sc.height = Math.ceil(steps.length / cols) * (maxH + 6);
+      // Lay out rows using the tallest wrapped step in that row.
+      let sy = 0;
+      for (let i = 0; i < steps.length; i += cols) {
+        const row = steps.slice(i, i + cols);
+        let rowH = 0;
+        row.forEach((step, j) => {
+          const chip = text(step.text, { size: 12, color: step.checked ? PALETTE.good : PALETTE.text, width: cw - 12 });
+          const bg = panel(cw, chip.height + 10, { fill: step.checked ? 0x123c3d : PALETTE.panelDark, alpha: 0.8, border: step.checked ? PALETTE.good : 0x9fbcb6, radius: 5 });
+          const c = new Container();
+          c.addChild(bg);
+          chip.x = 6;
+          chip.y = 5;
+          c.addChild(chip);
+          c.x = j * (cw + 8);
+          c.y = sy;
+          sc.addChild(c);
+          rowH = Math.max(rowH, chip.height + 10);
+        });
+        sy += rowH + 6;
+      }
       holder(sc, 8);
     }
     for (const line of modal.lines) {
@@ -966,7 +970,6 @@ export class PixiGameUI {
     if (limits.length) {
       const grid = new Container();
       const cw = innerW / limits.length;
-      let maxH = 0;
       limits.forEach((line, i) => {
         const tNode = text(line, { size: 12, color: PALETTE.text, width: cw - 8, align: "center" });
         const bg = panel(cw - 6, tNode.height + 12, { fill: 0x0b1d24, alpha: 0.8, border: 0x9fbcb6, radius: 5 });
@@ -975,13 +978,10 @@ export class PixiGameUI {
         tNode.x = 4;
         tNode.y = 6;
         c.addChild(tNode);
-        c.height = tNode.height + 12;
-        maxH = Math.max(maxH, c.height);
         c.x = i * cw;
         c.y = 0;
         grid.addChild(c);
       });
-      grid.height = maxH;
       holder(grid, 8);
     }
     for (const line of modal.items ?? []) {
@@ -992,7 +992,6 @@ export class PixiGameUI {
       tNode.x = 8;
       tNode.y = 7;
       box.addChild(tNode);
-      box.height = tNode.height + 14;
       holder(box, 6);
     }
     const buttons = [...modal.buttons];
@@ -1011,7 +1010,6 @@ export class PixiGameUI {
         btn.y = 0;
         row.addChild(btn);
       });
-      row.height = 38;
       holder(row, 8);
     }
     const panelH = y + pad - 8;
@@ -1063,25 +1061,37 @@ export class PixiGameUI {
     if (m.warning) holder(text(m.warning, { size: 13, color: 0xffae89, width: innerW, align: "center" }), 8);
     if (m.lines.length) {
       const grid = new Container();
-      let gy = 0;
-      let maxH = 0;
       const half = m.lines.length > 4 && innerW >= 320;
       const colW = half ? (innerW - 12) / 2 : innerW;
-      m.lines.forEach((line, i) => {
-        const tNode = text(line, { size: 13, color: PALETTE.text, width: colW, align: half ? "left" : "center" });
-        if (half) {
-          tNode.x = (i % 2) * (colW + 12);
-          tNode.y = Math.floor(i / 2) * 22;
-        } else {
+      if (half) {
+        // Two-column rows must use the tallest wrapped line, otherwise long
+        // result lines (seed/stars) overlap the next row.
+        let gy = 0;
+        for (let i = 0; i < m.lines.length; i += 2) {
+          const left = text(m.lines[i], { size: 13, color: PALETTE.text, width: colW, align: "left" });
+          left.x = 0;
+          left.y = gy;
+          grid.addChild(left);
+          let rowH = left.height;
+          if (i + 1 < m.lines.length) {
+            const right = text(m.lines[i + 1], { size: 13, color: PALETTE.text, width: colW, align: "left" });
+            right.x = colW + 12;
+            right.y = gy;
+            grid.addChild(right);
+            rowH = Math.max(rowH, right.height);
+          }
+          gy += rowH + 6;
+        }
+      } else {
+        let gy = 0;
+        for (const line of m.lines) {
+          const tNode = text(line, { size: 13, color: PALETTE.text, width: colW, align: "center" });
           tNode.x = 0;
           tNode.y = gy;
+          grid.addChild(tNode);
           gy += tNode.height + 2;
         }
-        maxH = Math.max(maxH, tNode.height);
-        grid.addChild(tNode);
-      });
-      grid.height = half ? Math.ceil(m.lines.length / 2) * 22 : gy;
-      void maxH;
+      }
       holder(grid, 10);
     }
     const primaries = m.buttons.filter((b) => b.style === "primary");
@@ -1100,7 +1110,6 @@ export class PixiGameUI {
         btn.y = 0;
         row.addChild(btn);
       });
-      row.height = 38;
       holder(row, 8);
     }
     const panelH = y + pad - 8;
