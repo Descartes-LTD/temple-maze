@@ -181,11 +181,7 @@ export class Sanctuary {
       <button id="hub-sound" aria-pressed="${this.audio.enabled}">${t(this.audio.enabled ? "scene.soundOn" : "scene.soundOff")}</button><p></p>
       ${this.preferences.markup()}
       <p><a href="${new URL("notices.txt", document.baseURI).href}" target="_blank" rel="noopener">${t("scene.notices")}</a></p>
-      <button id="reset-training">${t("training.resetMarks")}</button><p></p>${
-        __PORTAL__.platform === "none"
-          ? `<a href="?mode=lab">${h("lab")}</a> · <a href="?mode=2d">${t("scene.debug")}</a>`
-          : ""
-      }<p>${h("practice")}</p></div>`
+      <button id="reset-training">${t("training.resetMarks")}</button><p></p><p>${h("practice")}</p></div>`
       }
       </div>`;
   }
