@@ -86,6 +86,18 @@
   color: var(--gold);
   background: linear-gradient(transparent, #f7d2930e);
 }
+.sanctum.first-run .tabs button[aria-pressed="false"] {
+  opacity: 0.62;
+}
+.sanctum.first-run .tabs button[aria-pressed="false"]:hover {
+  opacity: 1;
+}
+.sanctum .welcome-goal {
+  color: #ffe4ad;
+}
+.sanctum .welcome-controls {
+  color: #cfe1da;
+}
 .head,
 .depart,
 .record {
@@ -428,5 +440,35 @@
   }
   .tabs button {
     font-size: 11px;
+  }
+}
+@media (max-height: 500px) and (min-width: 601px) {
+  .sanctum .head h2 {
+    display: none;
+  }
+  .sanctum .head {
+    margin-bottom: 6px;
+  }
+  .sanctum .tabs button {
+    padding: 7px 3px;
+  }
+  .sanctum .recommend {
+    padding: 5px 10px;
+  }
+  .sanctum .route {
+    margin: 8px 0;
+  }
+  .sanctum .site {
+    padding: 6px 3px;
+    gap: 4px;
+  }
+  .site .landmark {
+    max-width: 72px;
+  }
+  .sanctum .depart {
+    padding-block: 8px;
+  }
+  .sanctum #depart {
+    padding: 10px 18px;
   }
 }

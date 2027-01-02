@@ -248,6 +248,8 @@
     "practice": "试玩与回放不计入正式进度",
     "stage": "第 {n} 关",
     "normalGate": "普通五关全部通关后解锁困难和挑战。",
+    "welcomeGoal": "收集全部金币和宝石，找到隐藏的钥匙与圣物，在守卫抓住你之前到达开启的出口。",
+    "welcomeControls": "WASD 或方向键移动。1–5 使用道具，E 挥锤，M 放大地图，Esc 暂停。触屏设备使用屏幕上的按键。",
     "nextGate": "通关前一关解锁",
     "open": "五座神殿均已开放",
     "locked": "未解锁",
@@ -302,7 +304,8 @@
     "subtitle": "2D 调试场 · 固定步长模拟"
   },
   "scene": {
-    "volume": "音量",
+    "musicVolume": "音乐音量",
+    "sfxVolume": "音效音量",
     "motion": "减少动态效果",
     "symbols": "守卫形状标记",
     "symbolHint": "在地图和守卫头顶显示不同形状，方便区分四种守卫。",

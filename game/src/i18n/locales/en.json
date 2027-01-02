@@ -248,6 +248,8 @@
     "practice": "Practice only · progress is not saved",
     "stage": "Temple {n}",
     "normalGate": "Clear all five temples on Normal to unlock Hard and Challenge.",
+    "welcomeGoal": "Collect every coin and gem, find the hidden key and relic, then reach the open exit before the guards catch you.",
+    "welcomeControls": "Move with WASD or the arrow keys. Use items 1–5, hammer E, map M, pause Esc. On touch screens, use the on-screen controls.",
     "nextGate": "Clear the previous temple",
     "open": "All five temples available",
     "locked": "Locked",
@@ -302,7 +304,8 @@
     "subtitle": "2D debug arena · Fixed-step simulation"
   },
   "scene": {
-    "volume": "Volume",
+    "musicVolume": "Music volume",
+    "sfxVolume": "Sound effects volume",
     "motion": "Reduce motion",
     "symbols": "Guard symbols",
     "symbolHint": "Show a distinct shape for each guard on the map and above the guard.",

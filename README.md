@@ -92,7 +92,7 @@ temple-maze/
 
 ## P7 发布候选
 
-在 [本地试玩](http://127.0.0.1:5173/) 中，左上角的圣遗物框会从[空框](game/docs/p7-empty.png)切换到[本关图标](game/docs/p7-pickup.png)。[五件圣遗物](game/docs/p7-relics.png)都有独立模型和图标。设置页支持调音量、减少动态效果、开启守卫形状标记。详见[验收记录](docs/13-release.md)。
+在 [本地试玩](http://127.0.0.1:5173/) 中，左上角的圣遗物框会从[空框](game/docs/p7-empty.png)切换到[本关图标](game/docs/p7-pickup.png)。[五件圣遗物](game/docs/p7-relics.png)都有独立模型和图标。设置页支持分别调节音乐/音效音量、减少动态效果、开启守卫形状标记。详见[验收记录](docs/13-release.md)。
 
 ## P6 五关与试炼庭
 

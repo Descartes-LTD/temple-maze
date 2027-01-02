@@ -64,7 +64,10 @@ export class Sanctuary {
     this.panel.hidden = true;
     document.body.append(this.panel);
     this.panel.oninput = (e) => {
-      if (e.target instanceof HTMLInputElement) this.preferences.update(e.target);
+      if (e.target instanceof HTMLInputElement) {
+        this.preferences.update(e.target);
+        this.audio.applyVolumes();
+      }
     };
     this.panel.onclick = (e) => {
       const btn = (e.target as Element).closest<HTMLButtonElement>("button");
@@ -159,7 +162,7 @@ export class Sanctuary {
     this.panel.style.setProperty("--hue", accent.ink);
     this.panel.style.setProperty("--lit", accent.highlight);
     this.panel.scrollTop = 0;
-    this.panel.innerHTML = `<div class="sanctum">
+    this.panel.innerHTML = `<div class="sanctum${this.recommend ? " first-run" : ""}">
       <div class="mast"><div>${icon("relic")}<h1>${t("scene.title")}</h1></div>
         <span>${h("levels", { n: cleared })}</span><button id="locale">${language()}</button></div>
       <div class="tabs">${pages.map((p) => `<button data-page="${p}" aria-pressed="${p === current}">${h(p)}</button>`).join("")}</div>
@@ -169,7 +172,11 @@ export class Sanctuary {
         current === "route" || current === "workshop"
           ? `<div class="head">
         <h2>${h("home")}</h2><div class="modes">${modes.map((m) => `<button data-mode="${m}" aria-pressed="${m === mode}" ${unlocked(progress, m, temple) ? "" : "disabled"}>${modeName(m)}</button>`).join("")}</div>
-      </div>${current === "route" ? this.route() : this.workshop()}${this.departure()}`
+      </div>${
+        current === "route"
+          ? `${this.recommend ? this.departure() : ""}${this.route()}${this.recommend ? "" : this.departure()}`
+          : `${this.workshop()}${this.departure()}`
+      }`
           : current === "training"
             ? court(progress.trainingCompleted)
             : current === "history"
@@ -189,7 +196,7 @@ export class Sanctuary {
   private route() {
     const { progress, mode, temple } = this.c.data;
     return `${this.recommend ? `<button class="recommend" data-page="training">${icon("relic")} ${t("training.recommend")} ›</button>` : ""}
-      <p>${h(unlocked(progress, "hard", "qin") ? "open" : "normalGate")}</p>
+      ${this.recommend ? "" : `<p>${h(unlocked(progress, "hard", "qin") ? "open" : "normalGate")}</p>`}
       <div class="route">${temples
         .map((id) => {
           const r = getLevelRecord(progress, mode, id);
@@ -207,11 +214,14 @@ export class Sanctuary {
     const { mode, temple, progress, pack } = this.c.data;
     const r = getLevelRecord(progress, mode, temple);
     const size = mapSize(temple, mode);
-    return `<div class="depart"><div><strong>${title(temple)} · ${size} × ${size}</strong>
-      <p class="temple-info">${t("templeInfo." + temple)}</p>
+    const brief = this.recommend
+      ? `<p class="welcome-goal">${h("welcomeGoal")}</p><p class="welcome-controls">${h("welcomeControls")}</p>`
+      : `<p class="temple-info">${t("templeInfo." + temple)}</p>
       <p>${h("items", { n: pack.length, max: this.c.slots })} · ${h("max", { grade: grade(this.c.cap) })} · ${t(r.relicObtained ? "debug.relicObtained" : r.keyStored ? "debug.keyHeld" : "debug.keyNone")}</p>
-      <p>${mode === "challenge" ? h("challenge", { par: parameters(temple, mode).parTimeSeconds }) : h("best") + " · " + r.bestScore}</p>
-      </div><button id="depart">${h("go")} ›</button></div><p>${h("rule")}</p>`;
+      <p>${mode === "challenge" ? h("challenge", { par: parameters(temple, mode).parTimeSeconds }) : h("best") + " · " + r.bestScore}</p>`;
+    return `<div class="depart"><div><strong>${title(temple)} · ${size} × ${size}</strong>
+      ${brief}
+      </div><button id="depart">${h("go")} ›</button></div>${this.recommend ? "" : `<p>${h("rule")}</p>`}`;
   }
 
   private workshop() {
