@@ -22,6 +22,8 @@ import { Campaign, execute } from "../core/campaign";
 import { SaveStore, type Command } from "../core/save";
 import { Sanctuary, breakdown } from "./sanctuary";
 import type { PixiSanctuary } from "./pixi/PixiSanctuary";
+import type { PixiGameUI } from "./pixi/PixiGameUI";
+import "./pixi-hud.css";
 import { GameEngine, type GuardianRuntime } from "../core/engine";
 import { GRADE_KEYS, ITEM_DESC_KEYS, ITEM_NAME_KEYS, LOGIC_HZ, pickRunSeed } from "../core/config";
 import { createReplay, REPLAY_SEED, type ReplayEnding } from "../debug2d/replay";
@@ -73,6 +75,8 @@ export class TempleApp {
   private intro = false;
   private lessonSignature = "";
   private hub?: Sanctuary | PixiSanctuary;
+  private hud?: PixiGameUI;
+  private readonly usePixi = new URLSearchParams(location.search).get("ui") === "pixi";
   private readyMs = 0;
   private last = 0;
   private paused = false;
@@ -121,7 +125,7 @@ export class TempleApp {
         this.preferences,
         (temple: Temple, role: GuardianId) => this.scene.guardianPortrait(temple, role),
       ] as const;
-      if (new URLSearchParams(location.search).get("ui") === "pixi") {
+      if (this.usePixi) {
         const { PixiSanctuary } = await import("./pixi/PixiSanctuary");
         this.hub = new PixiSanctuary(...hubArgs);
       } else {
@@ -163,6 +167,19 @@ export class TempleApp {
     window.addEventListener("keydown", this.key);
     window.addEventListener("keyup", (e) => this.release(e.code, e.timeStamp));
     this.last = this.sampleStart = performance.now();
+    if (this.usePixi) {
+      const { PixiGameUI } = await import("./pixi/PixiGameUI");
+      this.hud = new PixiGameUI({
+        hold: (id, dir) => this.press(id, dir, performance.now()),
+        release: (id) => this.release(id, performance.now()),
+        cast: (slot) => this.cast(slot),
+        drop: (slot) => this.drop(slot),
+      });
+      await this.hud.init();
+      el("temple").classList.add("pixi-ui");
+      if (this.campaign) el("temple").classList.add("pixi-campaign");
+      this.hud.bindDom();
+    }
     this.paint(0);
     if (this.campaign?.data.active) this.pause(true);
     else if (this.hub) this.hub.show(warning);
@@ -203,7 +220,7 @@ export class TempleApp {
     this.game = s.game;
     this.readyMs = this.intro && s.trial !== "craft" ? READY_MS : 0;
     this.inputs.clear();
-    el("temple").className = "normal training " + s.trial;
+    el("temple").className = "normal training " + s.trial + this.pixiClasses();
     this.slotSignature = "";
     this.toastEnd = 0;
     this.setMap(false);
@@ -323,7 +340,7 @@ export class TempleApp {
     root.innerHTML = markup(this.game.difficulty, !!this.campaign);
     el("temple").insertAdjacentHTML("beforeend", trainingMarkup);
     this.lessonSignature = "";
-    if (this.training) el("temple").className = "normal training " + this.training.trial;
+    if (this.training) el("temple").className = "normal training " + this.training.trial + this.pixiClasses();
     for (const id of ["lesson", "lesson-menu", "bench"]) {
       el(id).onclick = (event) => {
         const action = (event.target as Element).closest<HTMLElement>("[data-action]")?.dataset.action;
@@ -402,6 +419,15 @@ export class TempleApp {
       pad.onpointercancel =
       pad.onlostpointercapture =
         (e) => this.release("touch" + e.pointerId, e.timeStamp);
+    if (this.hud) {
+      el("temple").classList.add("pixi-ui");
+      if (this.campaign) el("temple").classList.add("pixi-campaign");
+      this.hud.bindDom();
+    }
+  }
+
+  private pixiClasses() {
+    return this.hud ? " pixi-ui" + (this.campaign ? " pixi-campaign" : "") : "";
   }
 
   private newGame(difficulty: Difficulty, seed = pickRunSeed(), ending?: ReplayEnding) {
@@ -423,7 +449,7 @@ export class TempleApp {
 
   private resetScene() {
     this.readyMs = this.replay ? 0 : READY_MS;
-    el("temple").className = this.game.difficulty;
+    el("temple").className = this.game.difficulty + this.pixiClasses();
     this.setMap(false);
     this.toastEnd = 0;
     this.slotSignature = "";
