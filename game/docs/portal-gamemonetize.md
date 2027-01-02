@@ -34,6 +34,12 @@ pnpm smoke:portal    # 需要 Chrome；可用 CHROME_PATH 指定
 
 打包脚本要求工作区干净，先提交再打包。
 
+## 0.8.0 质量改进说明
+
+- 0.8.0 起门户构建使用构建期 `__DEV_ROUTES__ = false`，不再产出 `DebugApp-*` 2D 调试场 chunk；`pack-portal` 会在 `dist` 中出现 `DebugApp` 文件时直接失败。
+- 玩家界面不再显示 Lab / 2D lab 入口；`?mode=lab`、`?mode=2d` 在 GameMonetize 构建中会被忽略。
+- 打包前后请以 `portal:pack` 输出的 commit 与 SHA-256 为准。
+
 ## 上传与验收
 
 1. GameMonetize 后台确认 `gameId` 与 `game/portal.config.json` 一致。
