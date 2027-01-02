@@ -1246,6 +1246,30 @@
       "actualTriangles": 72
     },
     {
+      "id": "env_qin_banner",
+      "kind": "environment",
+      "path": "procedural:env_qin_banner",
+      "license": "Relic Vigil original",
+      "source": "procedural",
+      "version": "5.0",
+      "theme": "shared",
+      "triangles": 2000,
+      "animations": [],
+      "actualTriangles": 220
+    },
+    {
+      "id": "env_qin_brazier",
+      "kind": "environment",
+      "path": "procedural:env_qin_brazier",
+      "license": "Relic Vigil original",
+      "source": "procedural",
+      "version": "5.0",
+      "theme": "shared",
+      "triangles": 2000,
+      "animations": [],
+      "actualTriangles": 388
+    },
+    {
       "id": "prop_qin_gate",
       "kind": "prop",
       "path": "procedural:prop_qin_gate",
@@ -1487,6 +1511,27 @@
         "victory"
       ],
       "actualTriangles": 96
+    },
+    {
+      "id": "chr_qin_scarf",
+      "kind": "character",
+      "path": "procedural:chr_qin_scarf",
+      "license": "Relic Vigil original",
+      "source": "procedural",
+      "version": "5.0",
+      "theme": "shared",
+      "triangles": 12000,
+      "animations": [
+        "idle",
+        "move",
+        "stop",
+        "turn",
+        "use_item",
+        "hammer",
+        "caught",
+        "victory"
+      ],
+      "actualTriangles": 144
     },
     {
       "id": "prop_qin_hammer",

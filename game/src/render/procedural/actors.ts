@@ -39,6 +39,22 @@ export const actors = {
       p(drum(0.142, 0.097), scarlet, -0.276),
       p(drum(0.115, 0.18, 0.12), leather, -0.375),
     ),
+  // A separate scarf around the neck so it can trail and sway behind the
+  // explorer while the body still turns and steps. Local -Z is behind.
+  chr_qin_scarf: () =>
+    model(
+      p(drum(0.36, 0.07, 0.36, 12), scarlet, 0, 0, -0.02),
+      p(drum(0.366, 0.022, 0.366, 12), 0xba8146, 0.04, 0, -0.02),
+      ...[0, 1, 2, 3].map((i) =>
+        p(
+          box(0.34 - i * 0.045, 0.085, 0.24),
+          i === 3 ? gold : i % 2 ? 0xc5321c : scarlet,
+          -0.05 - i * 0.075,
+          0,
+          -0.3 - i * 0.215,
+        ),
+      ),
+    ),
   prop_qin_hammer: () =>
     model(
       p(drum(0.055, 0.73, 0.049), leather, -0.56),

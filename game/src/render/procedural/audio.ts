@@ -284,6 +284,15 @@ export class Soundscape {
     if (!this.context || !this.playing || this.game !== game) return;
     const now = this.context.currentTime,
       hero = position(game.player);
+    const qin = game.level.theme === "qin";
+    if (qin && game.player.moveDir) {
+      const nextStep = this.lastStep.get("player") ?? 0;
+      if (now >= nextStep) {
+        this.lastStep.set("player", now + 0.27);
+        this.tone(88, now, 0.075, 0.04, "triangle", undefined, 0.62);
+        this.tone(760, now + 0.012, 0.03, 0.011);
+      }
+    }
     let hunt = false;
     for (const h of game.guardians) {
       if (h.condition !== "normal") continue;
@@ -309,6 +318,15 @@ export class Soundscape {
         if (game.level.theme === "angkor") this.tone(f * 3.17, at, 1.37, 0.016);
         if (game.level.theme === "atlantis")
           this.tone(f / 2, at + 0.1, 1.65, 0.039, "sine", undefined, 1.021);
+      }
+      if (qin) {
+        // War-drum pulse and a distant bronze bell under the plucked phrase.
+        if (i % 16 === 4) this.tone(bass * 0.5, at, 0.36, 0.11, "sine", undefined, 0.7);
+        if (i % 16 === 12)
+          this.tone(bass * 0.75, at + beat * 0.25, 0.22, 0.08, "triangle", undefined, 0.58);
+        if (i % 32 === 0) this.tone(bass * 3, at, 1.6, 0.03, "sine", undefined, 0.995);
+        if (f && i % 4 === 2)
+          this.tone(f * 3.01, at + beat * 0.5, 0.38, 0.014, "triangle", undefined, 0.9);
       }
       if (hunt || game.finalFrenzy) {
         this.tone(i % 2 ? bass * 2 : bass * 1.27, at, 0.26, i % 2 ? 0.074 : 0.18, "sine", undefined, 0.45);
