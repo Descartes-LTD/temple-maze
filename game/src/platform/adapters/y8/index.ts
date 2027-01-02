@@ -14,7 +14,7 @@
  *     type "start"; later ones use type "next".
  *   - runResult: disabled (the result screen opens automatically, not by click).
  *   - abandon / restart: no ad.
- * Training, replays, `?mode=lab` and `?mode=2d` never call this adapter.
+ * Training lessons never call this adapter.
  *
  * `autoLogin: false`: the game uses no Y8 account features, so the page never
  * reloads for authentication. Rewarded ads and leaderboards are not enabled.
