@@ -2,7 +2,7 @@
 
 | 项目 | 内容 |
 |---|---|
-| 状态 | 实现已推进至 P7 发布候选（0.7.0-rc.2）；数值仍为配置项，按阶段校准 |
+| 状态 | 实现已推进至 0.8.0 质量改进候选（基于 0.7.0-rc.2）；数值仍为配置项，按阶段校准 |
 | 实现栈 | Vite + TypeScript + Three.js + Web Audio；i18next；程序化美术（几何/Shader/程序化贴图/SVG）+ 可选 CC0/授权 GLB/KTX2；不引入物理引擎 |
 | 前置文档 | [03 · 核心玩法 v0.5（规则 0.8）](03-game-design-skeleton.md) · [04 · 地图与 HUD v0.3](04-map-and-hud.md) · [05 · 试炼庭 v1.0](05-training-ground.md) · [07 · 美术资产与多语言 v1.1](07-assets-and-localization.md) · [08 · 程序化迷宫 v1.0](08-procedural-maze.md) |
 

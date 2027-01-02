@@ -1,7 +1,7 @@
 {
   "name": "temple-maze",
   "private": true,
-  "version": "0.7.0-rc.2",
+  "version": "0.8.0",
   "type": "module",
   "scripts": {
     "art:export": "node scripts/art-catalog.mjs",

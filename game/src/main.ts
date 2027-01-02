@@ -22,7 +22,7 @@ await initI18n("en");
 // Development routes exist only in the baseline/web build. Portal review
 // guidelines require development content to be absent, so portal builds
 // ignore `?mode=2d` and `?mode=lab` and boot the regular game.
-const devRoutes = portal.platform === "none";
+const devRoutes = __DEV_ROUTES__;
 if (devRoutes && new URLSearchParams(location.search).get("mode") === "2d") {
   await import("./style.css");
   const { DebugApp } = await import("./debug2d/DebugApp");
