@@ -11,7 +11,7 @@
  *   - runStart: before every campaign expedition (the ad gate in TempleApp)
  *   - runResult: on the result screen of a cleared/failed run
  *   - abandon / restart: no ad
- * Training, replays, `?mode=lab` and `?mode=2d` never call this adapter.
+ * Training lessons never call this adapter.
  * The SDK applies its own frequency cap; no extra timer is added here.
  */
 import type { PlatformAdapter, PlatformHost, RunEndReason } from "../../types";

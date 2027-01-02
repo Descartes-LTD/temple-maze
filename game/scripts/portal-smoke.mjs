@@ -196,11 +196,13 @@ async function runCase({ blockSdk }) {
       timeout: 15000,
     });
     await page.getByRole("button", { name: /^(?:Pause|暂停)$/ }).first().waitFor({ state: "attached", timeout: 15000 });
-    await page.waitForFunction(
-      () => (window.__portalCalls ?? []).some((call) => /^sdk-show/.test(call)),
-      null,
-      { timeout: 15000 },
-    );
+    if (!blockSdk) {
+      await page.waitForFunction(
+        () => (window.__portalCalls ?? []).some((call) => /^sdk-show/.test(call)),
+        null,
+        { timeout: 15000 },
+      );
+    }
     await page.waitForTimeout(300);
     const calls = await page.evaluate(() => window.__portalCalls ?? []);
     return { errors, external, localFailures, calls, bootMs };
