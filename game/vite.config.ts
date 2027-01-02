@@ -55,6 +55,8 @@ export default defineConfig({
   base: portal.base,
   define: {
     __PORTAL__: JSON.stringify(portal),
+    // Baseline keeps the 2D rule debugger; portal artifacts must not contain it.
+    __DEV_ROUTES__: JSON.stringify(!isPortal),
   },
   plugins: [portalHtml()],
 });

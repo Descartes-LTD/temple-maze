@@ -2,7 +2,7 @@
 
 | 项目 | 内容 |
 |---|---|
-| 对应构建 | 0.7.0-rc.2（规则 0.8） |
+| 对应构建 | 0.8.0（规则 0.8） |
 | 状态 | 代码结构与自动验收说明；实现以源码和测试为准 |
 | 关联文档 | [00 · 快速上手](00-quick-start.md) · [03 · 核心玩法](03-game-design-skeleton.md) · [06 · 实现阶段](06-implementation-phases.md) · [07 · 资产与本地化](07-assets-and-localization.md) · [08 · 程序化迷宫](08-procedural-maze.md) · [13 · 发布候选](13-release.md) |
 

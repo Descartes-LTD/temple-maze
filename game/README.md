@@ -1,6 +1,6 @@
-# Relic Vigil · Game（P7 · 0.7.0-rc.2）
+# Relic Vigil · Game（0.8.0 质量改进候选）
 
-Relic Vigil 的 Three.js 原型。默认进入[庇护所](docs/p6-hub.png)，首次出征从秦陵开始。设置页提供 `?mode=lab` 自由试玩与 `?mode=2d` 调试场，二者不读写出征存档。模块职责、数据流和维护约束见[代码架构说明](../docs/14-architecture.md)。
+Relic Vigil 的 Three.js 原型。默认进入[庇护所](docs/p6-hub.png)，首次出征从秦陵开始。玩家界面不再显示开发入口；在 baseline 下仍可直接访问 `?mode=lab` 自由试玩与 `?mode=2d` 调试场，二者不读写出征存档，门户构建会忽略并移除调试场。模块职责、数据流和维护约束见[代码架构说明](../docs/14-architecture.md)。
 
 ## P7 移动端与离线验收
 

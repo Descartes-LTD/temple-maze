@@ -9,4 +9,9 @@ describe("player-facing UI has no developer route entries", () => {
       expect(source, file).not.toMatch(/href=["'`]\?mode=(?:lab|2d)/);
     }
   });
+
+  it("keeps the developer routes behind the build-time portal flag", () => {
+    expect(readFileSync("src/main.ts", "utf8")).toMatch(/const devRoutes = __DEV_ROUTES__;/);
+    expect(readFileSync("vite.config.ts", "utf8")).toMatch(/__DEV_ROUTES__: JSON\.stringify\(!isPortal\)/);
+  });
 });
