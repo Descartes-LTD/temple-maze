@@ -68,6 +68,9 @@ type Batch = AssetId | "light" | "shadow";
 const capacity: Partial<Record<Batch, number>> = {
   vfx_qin_shard: 300,
   prop_qin_coin: 670,
+  env_qin_banner: 64,
+  env_qin_brazier: 32,
+  chr_qin_scarf: 1,
   vfx_ring: 64,
   env_wall: 900,
   env_path: 900,
@@ -204,14 +207,17 @@ export class TempleScene {
   }
 
   private batch(id: Batch, g: T.BufferGeometry, mat: T.Material) {
-    const max =
-      id === this.kit.path || id === this.kit.wall
-        ? 900
-        : id === this.kit.column || id === this.kit.cornice
-          ? 240
-          : id === this.kit.relief || id === this.kit.lamp || id === this.kit.tablet
-            ? 100
-            : (capacity[id] ?? 24);
+    const max = id.endsWith("_banner")
+      ? 64
+      : id.endsWith("_beacon")
+        ? 32
+        : id === this.kit.path || id === this.kit.wall
+          ? 900
+          : id === this.kit.column || id === this.kit.cornice
+            ? 240
+            : id === this.kit.relief || id === this.kit.lamp || id === this.kit.tablet
+              ? 100
+              : (capacity[id] ?? 24);
     const mesh = new T.InstancedMesh(g, mat, max);
     mesh.frustumCulled = false;
     mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
@@ -312,6 +318,23 @@ export class TempleScene {
           }
           const column = edge && (hash < 10 || ((front || back) && x % 4 === 1));
           this.add(column ? this.kit.column : this.kit.wall, p, 0, hash < 37 ? 0xe2e9eb : white, 0, 1, h);
+          if (this.themed && column && h > 2.5) {
+            // Tall pillars carry the theme's beacon; its glow breathes.
+            this.add(this.kit.beacon, p, h + 0.02, white, hash, 1, 1 + 0.045 * Math.sin(t * 7 + x));
+            this.add("light", p, h + 0.72, this.style.lamp, 0, 0.86 + 0.1 * Math.sin(t * 5 + x));
+            if (!this.compact)
+              for (let e = 0; e < 2; e++) {
+                const rise = (t * 0.5 + e * 0.5 + (hash % 17) / 17) % 1;
+                this.add(
+                  "vfx_qin_shard",
+                  { x: x - 0.12 + e * 0.26 + 0.06 * Math.sin(t * 2 + e), y: y + 0.05 + rise * 0.2 },
+                  h + 1.02 + rise * 0.85,
+                  e ? (this.world === "qin" ? 0xffd36b : 0xffffff) : this.style.lamp,
+                  t + e,
+                  0.3 * (1 - rise),
+                );
+              }
+          }
           if (
             !g.training &&
             !edge &&
@@ -349,6 +372,18 @@ export class TempleScene {
                 this.torch.intensity = 27 + Math.sin(t * 6) * 2;
               }
             } else if (hash % 4 === 1)
+              this.add(
+                this.kit.banner,
+                { x, y: y + 0.615 },
+                h - 0.02,
+                white,
+                0,
+                1,
+                1,
+                0,
+                Math.sin(2 * t + x) * 0.035,
+              );
+            else if (hash % 4 === 1)
               this.add(this.kit.tablet, { x, y: y + 0.51 }, h * 0.47, white, 0, 0.98, 0.98, 0, 0.09);
           }
           continue;
@@ -406,7 +441,7 @@ export class TempleScene {
     this.game = g;
     for (const m of Object.values(this.batches)) m.count = 0;
     this.terrain(g, t);
-    this.frameLight.position.set(hero.x * U, 3, hero.y * U + 0.5);
+    this.frameLight.position.set(hero.x * U, this.world === "qin" ? 2.55 : 3, hero.y * U + 0.5);
     const bob = Math.sin(t * 3) * 0.09;
     for (const coin of this.coins) {
       if (Math.abs(coin.y - hero.y) > 7 || Math.abs(coin.x - hero.x) > 6 * this.view.camera.aspect + 2)
@@ -535,17 +570,21 @@ export class TempleScene {
       }
     } else this.bloom?.release();
     const palette = this.style;
-    this.sun.color.setHex(world ? palette.sunlight : 0xffefd1);
-    this.sun.intensity = world ? 1.48 : 2.06;
-    this.fill.intensity = world ? 1.22 : 1.66;
-    this.rim.color.setHex(world ? palette.rim : 0x73cce1);
-    this.rim.intensity = world ? 0.86 : 1.3;
-    this.frameLight.intensity = world ? 6.5 : 10;
+    const qin = world === "qin";
+    this.sun.color.setHex(world ? (qin ? 0xffe0a8 : palette.sunlight) : 0xffefd1);
+    this.sun.intensity = world ? (qin ? 1.62 : 1.48) : 2.06;
+    this.fill.color.setHex(qin ? 0xffe9cc : 0xc2edff);
+    this.fill.groundColor.setHex(qin ? 0x1c2831 : 0x525568);
+    this.fill.intensity = world ? (qin ? 1.32 : 1.22) : 1.66;
+    this.rim.color.setHex(world ? (qin ? 0x86b9e4 : palette.rim) : 0x73cce1);
+    this.rim.intensity = world ? (qin ? 0.98 : 0.86) : 1.3;
+    this.frameLight.color.setHex(qin ? 0xffd08a : 0xffd695);
+    this.frameLight.intensity = world ? (qin ? 7.2 : 6.5) : 10;
     this.torch.color.setHex(world && world !== "qin" ? palette.lamp : 0xff8c31);
     this.slow = 0;
     this.scene.fog = new T.FogExp2(
       world ? palette.haze : P.sky,
-      world === "atlantis" ? 0.021 : world ? 0.015 : 0.019,
+      world === "atlantis" ? 0.021 : qin ? 0.0135 : world ? 0.015 : 0.019,
     );
   }
 
@@ -564,7 +603,8 @@ export class TempleScene {
     const saved = this.events.find((e) => e.cue === "doll" && t - e.time < 0.48);
     const impact = saved && !this.still ? Math.sin((Math.PI * (t - saved.time)) / 0.48) : 0;
     // Let the limbs carry the stride. Keep the head steady through footfalls.
-    const y = 0.024 + (this.still ? 0 : 0.02 * walk * walk) + impact * 0.31;
+    const breath = this.still ? 0 : Math.sin(t * 2.2) * 0.012 * (1 - this.walking);
+    const y = 0.024 + (this.still ? 0 : 0.02 * walk * walk) + impact * 0.31 + breath;
     const hammer = Math.max(0, (g.player.actionLockUntil - t) / 0.35);
     const cast = this.events.some((e) => e.cue === "cast" && t - e.time < 0.4);
     const victory = g.status === "cleared";
@@ -579,6 +619,10 @@ export class TempleScene {
       this.walking * 0.055,
       impact * 0.28,
     );
+    // The scarf is its own batch so it can trail behind the stride instead of
+    // being baked into the torso. Reduced-motion keeps it still.
+    const scarfSway = this.still ? 0 : Math.sin(t * 2.2) * 0.055 + walk * 0.12;
+    this.add("chr_qin_scarf", hero, y + 1.33, color, this.turn, 1, 1, 0, scarfSway);
     for (const s of [-1, 1]) {
       const joint = (d: number) => ({
         x: hero.x + (s * d * Math.cos(this.turn)) / U,
@@ -596,6 +640,32 @@ export class TempleScene {
   private effects(g: GameEngine) {
     const t = g.elapsedSeconds;
     this.events = this.events.filter((e) => t - e.time < 1.25);
+    // Hammer arc: three shards sweep across the front of the explorer while
+    // the hammer is locked, plus a warm ring on the floor.
+    const hammer = g.player.actionLockUntil - t;
+    if (!this.still && hammer > 0 && g.status === "playing") {
+      const phase = 1 - hammer / 0.35;
+      const ang = facing[g.player.lastDir];
+      const fx = Math.sin(ang),
+        fy = Math.cos(ang);
+      this.add("vfx_ring", this.focus, 0.09, 0xffd27a, 0, 0.5 + phase * 0.95);
+      for (let i = 0; i < 3; i++) {
+        const spread = (i - 1) * 0.5 + (phase - 0.5) * 0.7;
+        const cs = Math.cos(spread),
+          sn = Math.sin(spread);
+        const dx = fx * cs - fy * sn,
+          dy = fx * sn + fy * cs;
+        const r = 0.56 + 0.12 * phase;
+        this.add(
+          "vfx_qin_shard",
+          { x: this.focus.x + dx * r, y: this.focus.y + dy * r },
+          0.98 + phase * 0.12,
+          0xffe6a0,
+          ang + spread * 2.4,
+          0.5 + 0.22 * phase,
+        );
+      }
+    }
     for (const e of this.events) {
       const age = t - e.time;
       if (e.cue === "relic") {
@@ -608,6 +678,20 @@ export class TempleScene {
           1.32,
         );
         this.add("light", this.focus, 2.2 + age, this.style.glow, 0, 1.7);
+      }
+      if (
+        !this.still &&
+        age <= 0.62 &&
+        (e.cue === "coin" || e.cue === "gem" || e.cue === "supply" || e.cue === "key")
+      ) {
+        this.add(
+          "vfx_ring",
+          e.at,
+          0.07 + age * 0.22,
+          e.cue === "gem" ? 0x8affe0 : 0xffd36b,
+          0,
+          0.2 + age * 1.15,
+        );
       }
       if (this.still || age > 0.62) continue;
       const large = e.cue === "break" || e.cue === "revive" || e.cue === "doll" || e.cue === "relic";
@@ -632,8 +716,9 @@ export class TempleScene {
         );
       }
     }
-    if (!this.compact && !this.still)
-      for (let i = 0; i < 52; i++) {
+    if (!this.compact && !this.still) {
+      const motes = this.world === "qin" ? 68 : 52;
+      for (let i = 0; i < motes; i++) {
         const x = ((i * 17.3) % 18) - 9,
           y = ((i * 7.77) % 12) - 6;
         this.add(
@@ -646,11 +731,12 @@ export class TempleScene {
             y: Math.floor((this.focus.y - y) / 12 + 0.5) * 12 + y,
           },
           (i * 1.43 + t * (this.world === "atlantis" ? 0.88 : 0.36)) % 4.6,
-          this.world === "qin" ? 0xffcd77 : this.style.glow,
+          this.world === "qin" ? (i % 5 === 0 ? 0xfff0c2 : 0xffc85c) : this.style.glow,
           0,
-          0.119 + 0.068 * Math.sin(i + t * 2),
+          (this.world === "qin" ? 0.108 : 0.119) + 0.068 * Math.sin(i + t * 2),
         );
       }
+    }
   }
 
   private guard(g: GuardianRuntime, t: number, training: boolean) {

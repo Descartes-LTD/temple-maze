@@ -104,10 +104,12 @@ try {
   await page.click('[data-page="settings"]');
   await page.check('[data-option="symbols"]');
   await page.check('[data-option="motion"]');
-  await page.locator('[data-option="volume"]').fill("35");
+  await page.locator('[data-option="musicVolume"]').fill("35");
+  await page.locator('[data-option="sfxVolume"]').fill("65");
   await page.reload();
   await page.click('[data-page="settings"]');
-  assert.equal(await page.inputValue('[data-option="volume"]'), "35");
+  assert.equal(await page.inputValue('[data-option="musicVolume"]'), "35");
+  assert.equal(await page.inputValue('[data-option="sfxVolume"]'), "65");
   assert(await page.isChecked('[data-option="motion"]'));
   assert(await page.isChecked('[data-option="symbols"]'));
   await page.click('[data-page="route"]');

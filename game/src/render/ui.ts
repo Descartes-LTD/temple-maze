@@ -81,7 +81,7 @@ export function markup(difficulty: Difficulty, campaign: boolean) {
       <div class="pair"><button id="watch-clear">${t("debug.replayClear")}</button><button id="watch-fail">${t("debug.replayFail")}</button></div>
       <p>${t("hub.practice")}</p><a href="?">${t("hub.back")}</a>`
       }
-      <div class="pair"><button id="language">${getLanguage() === "en" ? "简体中文" : "English"}</button><a href="?mode=2d">${t("scene.debug")}</a></div>
+      <div class="pair"><button id="language">${getLanguage() === "en" ? "简体中文" : "English"}</button></div>
       <p>${t("scene.controls")} ${t("hub.drop")}</p><output id="metrics"></output>
     </div></section>
   </main>

@@ -9,6 +9,7 @@ import type { GameEngine } from "../../core/engine";
 import type { Point } from "../../core/types";
 import { position } from "../view";
 import type { Cue, Signal } from "./signals";
+import { busGain } from "../audioSettings";
 
 export const audioKey = "temple-maze.audio";
 export const sounds: Record<Cue, number[]> = {
@@ -118,11 +119,13 @@ export function readAudio() {
 }
 
 export class Soundscape {
-  constructor(private preferences: { volume: number }) {}
+  constructor(private preferences: { musicVolume: number; sfxVolume: number }) {}
   enabled = readAudio();
   private score = scores.qin;
   private context?: AudioContext;
   private bus?: GainNode;
+  private musicBus?: GainNode;
+  private sfxBus?: GainNode;
   private echo?: GainNode;
   private nextBeat = 0;
   private beat = 0;
@@ -136,9 +139,17 @@ export class Soundscape {
     if (ctx.state === "suspended") void ctx.resume().catch(() => {});
     if (this.bus) return;
     const out = ctx.createGain();
-    out.gain.value = (0.54 * this.preferences.volume) / 80;
+    out.gain.value = 0.54;
     out.connect(ctx.destination);
     this.bus = out;
+    const music = ctx.createGain(),
+      sfx = ctx.createGain();
+    music.gain.value = busGain(this.preferences.musicVolume);
+    sfx.gain.value = busGain(this.preferences.sfxVolume);
+    music.connect(out);
+    sfx.connect(out);
+    this.musicBus = music;
+    this.sfxBus = sfx;
     const echo = ctx.createGain(),
       delay = ctx.createDelay();
     echo.gain.value = 0.18;
@@ -161,12 +172,20 @@ export class Soundscape {
     wind.loop = true;
     low.frequency.value = this.score.wind;
     gain.gain.value = 0.11;
-    wind.connect(low).connect(gain).connect(out);
+    wind.connect(low).connect(gain).connect(music);
     wind.start();
     // Footstep deadlines are relative to this context's clock, which
     // restarts at zero on every resume.
     this.lastStep.clear();
     this.nextBeat = ctx.currentTime;
+  }
+
+  /** Apply changed preference levels to an already running context. */
+  applyVolumes() {
+    const ctx = this.context;
+    if (!ctx) return;
+    this.musicBus?.gain.setTargetAtTime(busGain(this.preferences.musicVolume), ctx.currentTime, 0.02);
+    this.sfxBus?.gain.setTargetAtTime(busGain(this.preferences.sfxVolume), ctx.currentTime, 0.02);
   }
 
   toggle() {
@@ -208,6 +227,8 @@ export class Soundscape {
     bus?.gain.setTargetAtTime(0, ctx.currentTime, 0.014);
     this.context = undefined;
     this.bus = undefined;
+    this.musicBus = undefined;
+    this.sfxBus = undefined;
     this.echo = undefined;
     window.setTimeout(() => void ctx.close().catch(() => {}), 85);
   }
@@ -220,8 +241,10 @@ export class Soundscape {
     type: OscillatorType = "sine",
     offset?: Point,
     fall = 1,
+    channel: "music" | "sfx" = "sfx",
   ) {
     const ctx = this.context!;
+    const bus = channel === "music" ? this.musicBus! : this.sfxBus!;
     const oscillator = ctx.createOscillator(),
       envelope = ctx.createGain();
     oscillator.frequency.setValueAtTime(frequency, at);
@@ -240,10 +263,15 @@ export class Soundscape {
       pan.positionX.value = offset.x * 2;
       pan.positionY.value = -0.5;
       pan.positionZ.value = offset.y * 2;
-      envelope.connect(pan).connect(this.bus!);
+      envelope.connect(pan).connect(bus);
     } else {
-      envelope.connect(this.bus!);
-      envelope.connect(this.echo!);
+      envelope.connect(bus);
+      // The shared echo send sits after the channel's volume, so muting a
+      // channel also keeps its echoes silent.
+      const send = ctx.createGain();
+      send.gain.value =
+        channel === "music" ? busGain(this.preferences.musicVolume) : busGain(this.preferences.sfxVolume);
+      envelope.connect(send).connect(this.echo!);
     }
     oscillator.start(at);
     oscillator.stop(at + duration + 0.01);
@@ -284,6 +312,15 @@ export class Soundscape {
     if (!this.context || !this.playing || this.game !== game) return;
     const now = this.context.currentTime,
       hero = position(game.player);
+    const qin = game.level.theme === "qin";
+    if (qin && game.player.moveDir) {
+      const nextStep = this.lastStep.get("player") ?? 0;
+      if (now >= nextStep) {
+        this.lastStep.set("player", now + 0.27);
+        this.tone(88, now, 0.075, 0.04, "triangle", undefined, 0.62);
+        this.tone(760, now + 0.012, 0.03, 0.011);
+      }
+    }
     let hunt = false;
     for (const h of game.guardians) {
       if (h.condition !== "normal") continue;
@@ -302,17 +339,38 @@ export class Soundscape {
         at = this.nextBeat;
       const { melody, bass, voice, length, beat } = this.score;
       const f = melody[i % melody.length];
-      if (i % 8 === 0) this.tone(i % 16 ? (bass * 4) / 3 : bass, at, beat * 8, 0.092);
+      if (i % 8 === 0)
+        this.tone(i % 16 ? (bass * 4) / 3 : bass, at, beat * 8, 0.092, "sine", undefined, 1, "music");
       if (f) {
-        this.tone(f, at, length, 0.052, voice);
-        this.tone(f * 2.003, at, 0.48, 0.02);
-        if (game.level.theme === "angkor") this.tone(f * 3.17, at, 1.37, 0.016);
+        this.tone(f, at, length, 0.052, voice, undefined, 1, "music");
+        this.tone(f * 2.003, at, 0.48, 0.02, "sine", undefined, 1, "music");
+        if (game.level.theme === "angkor")
+          this.tone(f * 3.17, at, 1.37, 0.016, "sine", undefined, 1, "music");
         if (game.level.theme === "atlantis")
-          this.tone(f / 2, at + 0.1, 1.65, 0.039, "sine", undefined, 1.021);
+          this.tone(f / 2, at + 0.1, 1.65, 0.039, "sine", undefined, 1.021, "music");
+      }
+      if (qin) {
+        // War-drum pulse and a distant bronze bell under the plucked phrase.
+        if (i % 16 === 4) this.tone(bass * 0.5, at, 0.36, 0.11, "sine", undefined, 0.7, "music");
+        if (i % 16 === 12)
+          this.tone(bass * 0.75, at + beat * 0.25, 0.22, 0.08, "triangle", undefined, 0.58, "music");
+        if (i % 32 === 0) this.tone(bass * 3, at, 1.6, 0.03, "sine", undefined, 0.995, "music");
+        if (f && i % 4 === 2)
+          this.tone(f * 3.01, at + beat * 0.5, 0.38, 0.014, "triangle", undefined, 0.9, "music");
       }
       if (hunt || game.finalFrenzy) {
-        this.tone(i % 2 ? bass * 2 : bass * 1.27, at, 0.26, i % 2 ? 0.074 : 0.18, "sine", undefined, 0.45);
-        if (game.finalFrenzy) this.tone(bass * (i % 4 ? 6 : 8), at + beat * 0.28, 0.18, 0.052, "triangle");
+        this.tone(
+          i % 2 ? bass * 2 : bass * 1.27,
+          at,
+          0.26,
+          i % 2 ? 0.074 : 0.18,
+          "sine",
+          undefined,
+          0.45,
+          "music",
+        );
+        if (game.finalFrenzy)
+          this.tone(bass * (i % 4 ? 6 : 8), at + beat * 0.28, 0.18, 0.052, "triangle", undefined, 1, "music");
       }
       this.nextBeat += beat * (game.finalFrenzy ? 0.59 : hunt ? 0.77 : 1);
     }

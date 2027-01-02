@@ -313,6 +313,119 @@ function build<W extends NewWorld>(w: W) {
         );
     }
   };
+  const banner = () => {
+    const rod = [
+      p(box(0.9, 0.075, 0.13), trim, 0.015, 0, 0.02),
+      ...pair((s) => [
+        p(drum(0.07, 0.15, 0.07, 6).rotateZ(Math.PI / 2), trim, 0.015, s * 0.47, 0.02),
+        p(drum(0.045, 0.16, 0.04, 5), trim, -1.13, s * 0.22, 0.02),
+      ]),
+    ];
+    switch (w) {
+      case "inca":
+        return model(
+          ...rod,
+          p(box(0.8, 1.02, 0.035), edge, -0.52, 0, 0.01),
+          p(box(0.68, 0.9, 0.04), shade, -0.52, 0, 0.018),
+          ...pair((s) => [
+            p(box(0.075, 1.02, 0.045), trim, -0.52, s * 0.31, 0.02),
+            p(box(0.075, 1.02, 0.045), trim, -0.52, s * 0.16, 0.02),
+          ]),
+          p(box(0.26, 0.26, 0.05).rotateZ(Math.PI / 4), trim, -0.45, 0, 0.045),
+          p(box(0.15, 0.15, 0.055).rotateZ(Math.PI / 4), glow, -0.45, 0, 0.05),
+          p(box(0.36, 0.05, 0.05), trim, -0.84, 0, 0.045),
+        );
+      case "egypt":
+        return model(
+          ...rod,
+          p(box(0.8, 1.02, 0.035), ivory, -0.52, 0, 0.01),
+          ...pair((s) => [
+            p(box(0.085, 1.02, 0.045), edge, -0.52, s * 0.315, 0.02),
+            p(box(0.045, 1.02, 0.045), trim, -0.52, s * 0.195, 0.022),
+          ]),
+          p(drum(0.15, 0.055, 0.15, 12).rotateX(Math.PI / 2), trim, -0.38, 0, 0.045),
+          p(gem(0.085), glow, -0.38, 0, 0.075),
+          p(box(0.42, 0.05, 0.05), trim, -0.82, 0, 0.045),
+        );
+      case "angkor":
+        return model(
+          ...rod,
+          p(box(0.8, 0.16, 0.035), trim, -0.1, 0, 0.01),
+          ...[0, 1, 2, 3, 4].map((i) =>
+            p(gem(0.14).scale(1.05, 1, 0.4), i % 2 ? 0xff8a9b : 0xd9b56d, -0.32 - i * 0.17, 0, 0.02),
+          ),
+          p(gem(0.1), ivory, -0.3, 0, 0.07),
+        );
+      case "atlantis":
+        return model(
+          ...rod,
+          ...pair((s) => [
+            p(gem(0.26).scale(0.42, 2.2, 0.42).rotateZ(s * 0.16), edge, -0.55, s * 0.16, 0.01),
+            p(gem(0.09), glow, s > 0 ? -1.07 : -1.02, s * 0.2, 0.03),
+          ]),
+          p(gem(0.17), glow, -0.45, 0, 0.03),
+          p(drum(0.09, 0.05, 0.09, 8), trim, -0.72, 0, 0.03),
+        );
+      case "training":
+        return model(
+          ...rod,
+          p(box(0.8, 0.7, 0.035), edge, -0.36, 0, 0.01),
+          p(box(0.3, 0.3, 0.05).rotateZ(Math.PI / 4), glow, -0.36, 0, 0.04),
+          p(box(0.4, 0.05, 0.05), trim, -0.72, 0, 0.04),
+        );
+    }
+  };
+  const beacon = () => {
+    switch (w) {
+      case "inca":
+        return model(
+          p(drum(0.3, 0.06, 0.3, 8), shade, 0.03),
+          p(drum(0.22, 0.28, 0.16, 8), trim, 0.2),
+          p(drum(0.36, 0.06, 0.4, 12), trim, 0.39),
+          p(ring(0.37, 0.035, 16).rotateX(Math.PI / 2), glow, 0.43),
+          ...wheel(8, (i) =>
+            p(gem(0.16).scale(0.5, 1.2, 0.7), i % 2 ? trim : glow, 0.62, 0, 0.25),
+          ),
+          p(gem(0.17), glow, 0.62),
+        );
+      case "egypt":
+        return model(
+          p(drum(0.3, 0.055, 0.3, 8), trim, 0.028),
+          ...[-1, 0, 1].map((s) =>
+            p(box(0.075, 0.4, 0.075).rotateZ(s * 0.24), shade, 0.2, s * 0.16, s === 0 ? 0.05 : -0.02),
+          ),
+          p(drum(0.26, 0.24, 0.4, 10), 0x4a3a2c, 0.5),
+          p(drum(0.33, 0.085, 0.42, 10), trim, 0.6),
+          p(ring(0.365, 0.034, 16).rotateX(Math.PI / 2), trim, 0.655),
+          p(drum(0.31, 0.06, 0.34, 10), edge, 0.665),
+          p(gem(0.21).scale(0.82, 1.75, 0.82), glow, 0.86),
+          p(gem(0.1), ivory, 1.02),
+        );
+      case "angkor":
+        return model(
+          p(drum(0.34, 0.06, 0.34, 10), shade, 0.03),
+          p(drum(0.22, 0.34, 0.16, 8), stone, 0.21),
+          p(drum(0.38, 0.08, 0.42, 12), trim, 0.4),
+          ...flower(0.45, 0xff738b),
+          p(gem(0.15), glow, 0.66),
+        );
+      case "atlantis":
+        return model(
+          p(drum(0.34, 0.08, 0.4, 10), shade, 0.04),
+          p(drum(0.26, 0.26, 0.2, 10), stone, 0.2),
+          ...coral(0.75),
+          p(gem(0.2), glow, 0.7),
+          p(ring(0.3, 0.04, 14).rotateX(Math.PI / 2), trim, 0.44),
+        );
+      case "training":
+        return model(
+          p(drum(0.3, 0.06, 0.3, 8), shade, 0.03),
+          p(box(0.34, 0.34, 0.34).rotateY(0.785), edge, 0.25),
+          p(gem(0.24), glow, 0.56),
+          p(ring(0.33, 0.04, 14).rotateX(Math.PI / 2), trim, 0.44),
+        );
+    }
+  };
   const relic = () => relicModel(w);
   const sides = { inca: 4, egypt: 6, angkor: 8, atlantis: 10, training: 12 }[w];
   const parts = {
@@ -344,6 +457,8 @@ function build<W extends NewWorld>(w: W) {
         p(drum(0.536, 0.068, 0.512, sides), shade, 0.393),
       ),
     gate,
+    banner,
+    beacon,
     relic,
     red: () => costume(w, "red"),
     pink: () => costume(w, "pink"),
@@ -399,6 +514,8 @@ export const kits = {
     lamp: "env_qin_lamp",
     tablet: "env_qin_tablet",
     relief: "env_qin_relief",
+    banner: "env_qin_banner",
+    beacon: "env_qin_brazier",
     gate: "prop_qin_gate",
     seal: "prop_qin_seal",
     stand: "prop_qin_stand",

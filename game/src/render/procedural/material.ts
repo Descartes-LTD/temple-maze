@@ -121,6 +121,19 @@ export function masonry(floor: boolean, world: World) {
         stroke("#94bdbe44", 4, [x + 3, y + 124, x + 3, y + 3, x + 252, y + 3]);
         stroke("#11212d99", 5, [x + 253, y, x + 253, y + 126, x + 3, y + 126]);
       }
+    // Carved bronze-and-jade lozenges, worn into every other brick.
+    for (let j = 0; j < 4; j++)
+      for (let i = -1; i < 2; i++) {
+        if ((i + j) % 2 !== 0) continue;
+        const cx = i * 256 + (j % 2) * 128 + 128,
+          cy = j * 128 + 64;
+        stroke("#d7a55c2b", 4, [cx - 34, cy, cx, cy - 21, cx + 34, cy, cx, cy + 21, cx - 34, cy]);
+        stroke("#06121c55", 4, [cx - 34, cy + 4, cx, cy + 25, cx + 34, cy + 4]);
+        c.fillStyle = "#7de3c529";
+        c.beginPath();
+        c.arc(cx, cy, 5.5, 0, Math.PI * 2);
+        c.fill();
+      }
   }
   for (let i = 0; i < 5600; i++) {
     c.fillStyle = i % 2 ? "#00142112" : "#fff0cb14";
@@ -144,6 +157,11 @@ export function masonry(floor: boolean, world: World) {
       c.rotate(Math.PI / 2);
     }
     stroke("#6357444d", 4, [256, 201, 311, 256, 256, 311, 201, 256, 256, 201]);
+    stroke("#e9bf7a3a", 5, [256, 207, 305, 256, 256, 305, 207, 256, 256, 207]);
+    c.beginPath();
+    c.arc(256, 256, 7, 0, Math.PI * 2);
+    c.fillStyle = "#76e5c340";
+    c.fill();
   }
   const shade = c.createRadialGradient(256, 256, 89, 256, 256, 362);
   shade.addColorStop(0, "#0d152000");

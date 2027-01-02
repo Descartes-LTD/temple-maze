@@ -9,7 +9,7 @@
 | 类型 | 全 3D H5 迷宫探索 / 追逐 × 收集 |
 | 实现栈 | Vite + TypeScript + Three.js + Web Audio；i18next；程序化美术（几何/Shader/程序化贴图/SVG）+ 可选 CC0/授权 GLB/KTX2 |
 | 语言 | English（默认、源文案）+ 简体中文（内置可选）；架构支持扩展 |
-| 当前阶段 | [P7 发布候选 0.7.0-rc.2](docs/13-release.md)，已修正移动抖动，真机待验 |
+| 当前阶段 | [P7+ 质量改进候选 0.8.0](docs/13-release.md)（基于 0.7.0-rc.2），秦陵/全主题/音频与首屏打磨完成，真机与人工听感待验 |
 | 目标平台 | H5 浏览器（桌面 + 移动端横屏优先）；微信小游戏后置 |
 
 ## 一句话定位
@@ -92,7 +92,7 @@ temple-maze/
 
 ## P7 发布候选
 
-在 [本地试玩](http://127.0.0.1:5173/) 中，左上角的圣遗物框会从[空框](game/docs/p7-empty.png)切换到[本关图标](game/docs/p7-pickup.png)。[五件圣遗物](game/docs/p7-relics.png)都有独立模型和图标。设置页支持调音量、减少动态效果、开启守卫形状标记。详见[验收记录](docs/13-release.md)。
+在 [本地试玩](http://127.0.0.1:5173/) 中，左上角的圣遗物框会从[空框](game/docs/p7-empty.png)切换到[本关图标](game/docs/p7-pickup.png)。[五件圣遗物](game/docs/p7-relics.png)都有独立模型和图标。设置页支持分别调节音乐/音效音量、减少动态效果、开启守卫形状标记。详见[验收记录](docs/13-release.md)。
 
 ## P6 五关与试炼庭
 

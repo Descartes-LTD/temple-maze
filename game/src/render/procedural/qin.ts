@@ -111,6 +111,40 @@ export const qinShapes = {
       p(box(0.22, 0.19, 0.093).rotateZ(Math.PI / 4), cinnabar, -0.09),
       p(box(0.09, 0.09, 0.1).rotateZ(Math.PI / 4), cream, -0.09),
     ),
+  // A hanging cinnabar banner with bronze rod, gold trim and a jade seal.
+  // Anchored at its top so it can sway from the eaves.
+  env_qin_banner: () =>
+    model(
+      p(box(0.9, 0.075, 0.13), bronze, 0.015, 0, 0.02),
+      ...pair((s) => [
+        p(drum(0.075, 0.15, 0.075, 6).rotateZ(Math.PI / 2), gold, 0.015, s * 0.47, 0.02),
+        p(drum(0.045, 0.16, 0.04, 5), cinnabar, -1.13, s * 0.22, 0.02),
+      ]),
+      p(box(0.8, 1.02, 0.035), cinnabar, -0.52, 0, 0.01),
+      p(box(0.68, 0.9, 0.04), lacquer, -0.52, 0, 0.018),
+      ...pair((s) => [p(box(0.035, 1.02, 0.045), gold, -0.52, s * 0.382, 0.02)]),
+      p(box(0.82, 0.06, 0.05), gold, 0, 0, 0.02),
+      p(box(0.82, 0.055, 0.05), bronze, -1.03, 0, 0.02),
+      p(box(0.29, 0.29, 0.05).rotateZ(Math.PI / 4), gold, -0.47, 0, 0.045),
+      p(box(0.2, 0.2, 0.055).rotateZ(Math.PI / 4), ink, -0.47, 0, 0.05),
+      p(box(0.09, 0.09, 0.06).rotateZ(Math.PI / 4), jade, -0.47, 0, 0.055),
+      p(box(0.3, 0.035, 0.05), gold, -0.86, 0, 0.045),
+    ),
+  // A bronze tripod brazier with embers and a flame, used on tall Qin pillars.
+  env_qin_brazier: () =>
+    model(
+      p(drum(0.3, 0.055, 0.3, 8), bronze, 0.028),
+      ...[-1, 0, 1].map((s) =>
+        p(box(0.075, 0.4, 0.075).rotateZ(s * 0.24), bronze, 0.2, s * 0.16, s === 0 ? 0.05 : -0.02),
+      ),
+      p(drum(0.26, 0.24, 0.4, 10), 0x4a2f1c, 0.5),
+      p(drum(0.33, 0.085, 0.42, 10), bronze, 0.6),
+      p(ring(0.365, 0.034, 16).rotateX(Math.PI / 2), gold, 0.655),
+      p(drum(0.31, 0.06, 0.34, 10), 0xff6d1c, 0.665),
+      p(gem(0.21).scale(0.82, 1.75, 0.82), 0xffa63a, 0.86),
+      p(gem(0.1), 0xfff1b8, 1.02),
+      ...pair((s) => [p(box(0.06, 0.22, 0.06).rotateZ(s * 0.42), gold, 0.68, s * 0.33)]),
+    ),
   prop_qin_gate: () =>
     model(
       ...pair((s) => [
