@@ -81,13 +81,9 @@ function walk(dir) {
 walk(dist);
 files.sort((a, b) => a.name.localeCompare(b.name));
 
-// Portal review requires a release build without developer tools. The 2D
-// debugger is code-split, so a stray DebugApp chunk means the portal build
-// was not compiled with the developer routes disabled.
-if (files.some((f) => /(^|\/)DebugApp[-.]/.test(f.name))) {
-  fail("portal build contains the 2D debug arena chunk (DebugApp); rebuild with the portal config");
-}
-
+// Portal review requires a release build without developer tools. `pnpm build`
+// runs scripts/check-dist.mjs, which rejects test hooks, debug routes and
+// debug/test chunks in every baseline and portal artifact.
 const text = files
   .filter((f) => TEXT_EXT.has(extname(f.name)))
   .map((f) => f.data.toString("utf8"))

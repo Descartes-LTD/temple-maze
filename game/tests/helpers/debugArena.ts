@@ -1,10 +1,10 @@
-import { generateLevel, type LevelGeneratorSpec } from "../../core/levelGenerator";
-import type { LevelDefinition } from "../../core/types";
+import { generateLevel, type LevelGeneratorSpec } from "../../src/core/levelGenerator";
+import type { LevelDefinition } from "../../src/core/types";
 
 /**
- * P0 debug arena. It is generated once from a fixed seed, so the layout is
- * deterministic and reviewable, but its structure comes from the same loopy
- * maze generator used to bake the fixed campaign layouts.
+ * Test-only P0 arena fixture. It is generated once from a fixed seed, so the
+ * layout is deterministic and reviewable, but its structure comes from the
+ * same loopy maze generator used to bake the fixed campaign layouts.
  */
 export const DEBUG_ARENA_SPEC: LevelGeneratorSpec = {
   seed: 20260731,
@@ -29,10 +29,8 @@ export const DEBUG_ARENA_SPEC: LevelGeneratorSpec = {
 export const debugArena: LevelDefinition = generateLevel(DEBUG_ARENA_SPEC);
 
 /**
- * P0 challenge profile: every run generates a large 43x43 maze from the run
- * seed. The same function with the same seed reproduces the whole run
- * (layout, gems, item stands, key and hidden wall). This sandbox stays
- * separate from the five campaign Challenge profiles in balance.ts.
+ * Test-only large 43x43 maze fixture. The same seed reproduces the whole run
+ * (layout, gems, item stands, key and hidden wall).
  */
 export function createChallengeLevel(seed: number): LevelDefinition {
   return generateLevel({

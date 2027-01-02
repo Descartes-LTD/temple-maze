@@ -14,12 +14,11 @@
     "whitebox:check": "node scripts/whitebox/freeze.mjs --check && node scripts/export-locales.mjs --check && vitest run tests/whitebox.test.ts tests/levelGenerator.test.ts",
     "check:assets": "vitest run tests/assets.test.ts",
     "dev": "vite",
-    "build": "tsc --noEmit && pnpm check:assets && node scripts/notices.mjs --check && node scripts/export-locales.mjs --check && vite build && node scripts/offline-build.mjs && node scripts/art-catalog.mjs --check --build",
+    "build": "tsc --noEmit && pnpm check:assets && node scripts/notices.mjs --check && node scripts/export-locales.mjs --check && vite build && node scripts/offline-build.mjs && node scripts/art-catalog.mjs --check --build && node scripts/check-dist.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "smoke:ui": "node scripts/ui-smoke.mjs",
     "smoke:pixi": "node scripts/pixi-hub-smoke.mjs",
     "smoke:pixi-hud": "node scripts/pixi-hud-smoke.mjs",
     "smoke:pixi-training": "node scripts/pixi-training-smoke.mjs"

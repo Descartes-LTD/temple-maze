@@ -110,7 +110,7 @@
       "review": [
         "Walk over coins and gems to collect them. Gems add points.",
         "Release or meet a wall to stop. Reverse at any time.",
-        "Collect every coin and gem to open a gate. Tap the map or press Tab or M to enlarge it."
+        "Collect every coin and gem to open a gate. Tap the map or press M to enlarge it."
       ]
     },
     "quiet": {
@@ -244,7 +244,6 @@
     "confirm": "Leave this run? All items in your pack will be lost. A spent key cannot be recovered.",
     "retry": "Retry with an empty pack",
     "new": "New seed · empty pack",
-    "lab": "Free play & replays",
     "practice": "Practice only · progress is not saved",
     "stage": "Temple {n}",
     "normalGate": "Clear all five temples on Normal to unlock Hard and Challenge.",
@@ -299,10 +298,6 @@
     "guardians": "Guard tactics",
     "guardianHint": "These tactics apply during pursuit. In the final frenzy, all four guards chase you directly."
   },
-  "app": {
-    "title": "Relic Vigil · P0.5 Rule Debug",
-    "subtitle": "2D debug arena · Fixed-step simulation"
-  },
   "scene": {
     "musicVolume": "Music volume",
     "sfxVolume": "Sound effects volume",
@@ -322,57 +317,39 @@
     "saved": "Decoy used",
     "noHammer": "No breakable guardian nearby",
     "resume": "Resume",
-    "debug": "2D lab",
-    "replay": "Replay",
     "up": "Up",
     "left": "Left",
     "down": "Down",
     "right": "Right",
-    "controls": "Hold WASD, arrows or the pad to move. Use 1–5 for items, E for the hammer, Tab or M for the map and Esc to pause.",
-    "metrics": "{fps} FPS · {calls} draws · {triangles} triangles",
-    "fallback": "3D could not start. Open the 2D arena"
+    "controls": "Hold WASD, arrows or the pad to move. Use 1–5 for items, E for the hammer, M for the map and Esc to pause.",
+    "fallback": "The 3D scene could not start. Reload the page.",
+    "confirmYes": "Confirm",
+    "confirmNo": "Cancel",
+    "pause": "Pause",
+    "hammer": "Hammer",
+    "volumeDown": "Volume down",
+    "volumeUp": "Volume up"
   },
-  "debug": {
-    "difficulty": "Difficulty",
+  "hud": {
     "language": "Language",
-    "newRun": "New run",
     "retrySameSeed": "Retry same seed",
-    "replayClear": "Watch clear ×8",
-    "replayFail": "Watch failure ×8",
-    "replaying": "Replay ×8",
     "paused": "Paused",
-    "controls": "Hold WASD / arrows to move · 1–5 use item · E hammer · R exit replay and start a new run",
     "seedValue": "Seed {seed}",
     "coins": "Coins",
     "gems": "Gems",
     "score": "Score",
-    "time": "Time",
     "dolls": "Decoy dolls",
-    "items": "Items",
-    "noItems": "No items — find an item stand",
-    "hammer": "Hammer",
-    "hammerHint": "[E]",
     "hammerCooldown": "Hammer cooling down",
-    "key": "Key",
     "keyHeld": "Key held",
     "keyNone": "No key",
     "relic": "Relic",
     "relicObtained": "Relic obtained",
-    "relicNotObtained": "No relic",
-    "frenzy": "Final Frenzy",
     "frenzyActive": "FINAL FRENZY · exit open",
-    "status": "Status",
-    "stars": "Stars",
-    "border": "Border",
     "guardians": "Guardians",
-    "player": "Player",
     "noTarget": "No visible target",
     "inventoryFull": "Inventory full — cannot pick up",
     "itemUsed": "Used {item}",
-    "resultSummary": "{status} · {stars}★ · {border} · {score} pts",
-    "restartHint": "Press R or New run to restart",
-    "visibilityNote": "The 2D lab treats all guardians as visible. In 3D, item lock requires an on-screen target and a clear line of sight.",
-    "playerTile": "Player tile {tile}"
+    "resultSummary": "{status} · {stars}★ · {border} · {score} pts"
   },
   "runStatus": {
     "playing": "Playing",
@@ -459,14 +436,7 @@
     "hunt": "Hunt",
     "frenzy": "Frenzy"
   },
-  "level": {
-    "debug": {
-      "name": "Debug Arena"
-    },
-    "challengeRandom": {
-      "name": "Uncharted Temple"
-    }
-  },
+  "level": {},
   "border": {
     "none": "No border",
     "silver": "Silver border",

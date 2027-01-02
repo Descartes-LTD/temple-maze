@@ -10,12 +10,12 @@
 
 ## 1. 入口与运行分层
 
-- `game/src/main.ts` 是唯一入口：先初始化 i18n；生产构建在离线启用时注册 `/sw.js`（门户构建 `portal.offline === false` 时不注册）；`?mode=2d` 加载 Canvas 2D `DebugApp`，默认加载 Three.js `TempleApp`。3D 路径先 `platform.init(app.platformHost)` 再 `app.start()`；3D 初始化失败时提供 `?mode=2d` 降级链接。
-- `game/src/platform/` 是平台接口层：`portal.ts`/`env.d.ts` 读取构建期 `__PORTAL__`，`types.ts` 定义适配器契约，`index.ts` 用 `import.meta.glob` 选中 `adapters/<platform>/index.ts` 并在缺失时回退 `none`。baseline 只有 `none` 适配器；`release/gamemonetize`、`release/y8` 分支各自新增适配器目录与 `game/portal.config.json`，不改 baseline 文件。训练、回放、`?mode=lab` 与 `?mode=2d` 不触发平台生命周期。
-- `game/src/render/TempleApp.ts` 负责浏览器壳层：驱动 `requestAnimationFrame`、连接存档/出征、音频、场景和小地图，并把纯状态快照交给 Pixi。玩家界面全部由 `render/pixi/` 渲染（`PixiSanctuary` 庇护所、`PixiGameUI` HUD/暂停/结算/训练）；旧 DOM/CSS 界面与 `?ui=dom` 回退已删除，DOM 只保留 `#temple` 容器和 `#world` 画布。规则逻辑不在这里。详见 [Pixi UI](../game/docs/pixi-ui.md)。
-- `game/src/core/` 是纯 TypeScript 规则与数据层，不依赖 Three.js；同一份核心同时服务 3D 正式流程和 2D 调试场。
+- `game/src/main.ts` 是唯一入口：先初始化 i18n；生产构建在离线启用时注册 `/sw.js`（门户构建 `portal.offline === false` 时不注册）；随后加载 `TempleApp`。正式流程先 `platform.init(app.platformHost)` 再 `app.start()`；3D 初始化失败时显示刷新提示。项目不包含开发或测试路由。
+- `game/src/platform/` 是平台接口层：`portal.ts`/`env.d.ts` 读取构建期 `__PORTAL__`，`types.ts` 定义适配器契约，`index.ts` 用 `import.meta.glob` 选中 `adapters/<platform>/index.ts` 并在缺失时回退 `none`。baseline 只有 `none` 适配器；`release/gamemonetize`、`release/y8` 分支各自新增适配器目录与 `game/portal.config.json`，不改 baseline 文件。训练不触发平台生命周期。
+- `game/src/render/TempleApp.ts` 负责浏览器壳层：驱动 `requestAnimationFrame`、连接存档/出征、音频、场景和小地图，并把纯状态快照交给 Pixi。玩家界面全部由 `render/pixi/` 渲染（`PixiSanctuary` 庇护所、`PixiGameUI` HUD/暂停/结算/训练），并通过 Pixi 的 AccessibilitySystem 提供原生按钮语义；旧 DOM/CSS 界面、调试/测试入口与 `?ui=dom` 回退已删除，DOM 只保留 `#temple` 容器和 `#world` 画布。规则逻辑不在这里。详见 [Pixi UI](../game/docs/pixi-ui.md)。
+- `game/src/core/` 是纯 TypeScript 规则与数据层，不依赖 Three.js；同一份核心同时服务正式流程和单元测试。
 - `game/src/render/` 负责 Three.js 场景、相机、视野判定、程序化资源、音频、小地图/标记、Pixi 玩家界面和程序化插图。
-- `game/src/data/levels/` 保存关卡参数、固定种子布局、试炼房间和调试场配置；`src/i18n/` 保存 en / zh-CN 文案。
+- `game/src/data/levels/` 保存关卡参数、固定种子布局、试炼房间和挑战配置；`src/i18n/` 保存 en / zh-CN 文案。
 
 ## 2. 核心规则模块
 
@@ -40,7 +40,7 @@
 - 每个运行种子派生独立 RNG 流：`dolls`（替身传送）、`exit`（出口选择）、`wall`（隐藏墙候选）、`key`（钥匙候选）、`stands`（道具台及奖励支路）。不要把一个流的结果复用于另一个用途。
 - `previousPlayerPose`、`logicStep`、`stepFraction` 只供表现层做移动插值；碰撞、拾取、控制和胜负都以逻辑步为准。
 - `lockTarget(isVisible)` 是 HUD 高亮与实际施法的共同锁定入口：先按疯狂/追踪/巡逻优先级，再按玩家到目标的 BFS 距离排序；它不消耗道具。
-- `useItem` 的 `isVisible(tile, guardian)` 由调用方注入：3D 使用 `TempleView.visible`，2D 调试场使用全可见 stub。不要在两个地方复制可见性判断。
+- `useItem` 的 `isVisible(tile, guardian)` 由调用方注入：正式流程使用 `TempleView.visible`，单元测试可以传入全可见 stub。不要在两个地方复制可见性判断。
 
 ## 3. 关卡数据流
 
@@ -49,7 +49,7 @@
   - 普通/困难读取 `data/levels/frozen/*.json` 的冻结布局；
   - 挑战按 `layoutSpec` 和本次运行种子调用生成器；
   - 最后叠加该神殿/难度的 `baseParams`。
-- `data/levels/debugArena.ts` 提供 31×31 固定种子调试场和 43×43 自由试炼挑战配置，供 `?mode=lab` 与 `?mode=2d` 使用。
+- 31×31 生成器固定测试图与回放输入只位于 `game/tests/helpers/`，不进入生产依赖图。
 - 修改关卡规则或生成器时先跑 `pnpm whitebox:check`；冻结布局与生成器/路线不一致会失败。不要直接修改生成后的 JSON 而不更新来源种子与测试。
 
 ## 4. 存档与出征
@@ -87,7 +87,6 @@
 | `pnpm smoke:portal` | 仅发布分支：子路径托管 + 模拟 SDK 冒烟（启动、出征广告闸门、SDK 拦截降级） |
 | `pnpm portal:pack` | 仅发布分支：校验 `dist` 并打包 `releases/<platform>/` ZIP（零依赖） |
 | `pnpm smoke:pixi` / `smoke:pixi-hud` / `smoke:pixi-training` | Pixi 庇护所、游戏内 HUD、训练界面的浏览器回归 |
-| `pnpm smoke:ui` | baseline 的 `?mode=2d` 2D 调试场回归（不属于玩家界面） |
 
 开发服务不注册离线缓存；`pnpm build` 后可自行运行 `pnpm preview` 验证生产构建。依赖旧 DOM 界面的 `smoke:release` / `smoke:3d` / `smoke:worlds` / `smoke:qin` / `smoke:campaign` / `smoke:training` 已随 DOM 界面删除，玩法覆盖由 `pnpm test` 与三组 Pixi 浏览器冒烟承担。Headless Chrome 使用软件渲染，因此性能数字不等于手机真机数据。
 

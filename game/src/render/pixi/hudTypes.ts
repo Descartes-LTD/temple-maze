@@ -39,6 +39,7 @@ export type HudSlotState = {
   gradeNum: number;
   disabled: boolean;
 };
+export type HudConfirmState = { text: string; yes: string; no: string };
 export type HudState = {
   score: string;
   coins: string;
@@ -65,5 +66,6 @@ export type HudState = {
   menu: HudMenuState | null;
   lesson: LessonHudState | null;
   trainingModal: TrainingModalState | null;
+  confirm: HudConfirmState | null;
   graphicsLost: boolean;
 };

@@ -20,11 +20,9 @@ import type { PixiGameUI } from "./pixi/PixiGameUI";
 import type { HudMenuItem, HudMenuState, HudState } from "./pixi/hudTypes";
 import { lessonHudState, lessonMenuState, practiceBenchState } from "./trainingView";
 import { GameEngine, type GuardianRuntime } from "../core/engine";
-import { GRADE_KEYS, ITEM_NAME_KEYS, LOGIC_HZ, pickRunSeed } from "../core/config";
-import { createReplay, REPLAY_SEED, type ReplayEnding } from "../debug2d/replay";
-import type { Difficulty, Direction, GuardianId, Point, RunResult } from "../core/types";
-import type { Temple } from "../data/levels/campaign";
-import { debugArena, createChallengeLevel } from "../data/levels/debugArena";
+import { GRADE_KEYS, ITEM_NAME_KEYS, pickRunSeed } from "../core/config";
+import type { Direction, GuardianId, Point, RunResult } from "../core/types";
+import { campaignLevel, type Temple } from "../data/levels/campaign";
 import { getLanguage, setLanguage, t } from "../i18n";
 import { loadAssets } from "./assets";
 import { TempleScene } from "./scene";
@@ -81,7 +79,7 @@ export class TempleApp {
   private readyMs = 0;
   private last = 0;
   private paused = false;
-  private replay?: (step: number) => void;
+  private pendingConfirm?: () => void;
   private toastEnd = 0;
   private toastMessage = "";
   private sampleStart = 0;
@@ -110,32 +108,30 @@ export class TempleApp {
     // player sees is drawn by PixiJS.
     await import("./pixi-base.css");
     let warning = "";
-    this.game = new GameEngine(debugArena, { difficulty: "normal", seed: pickRunSeed() });
-    // `?mode=lab` is a developer route; portal builds always boot the campaign.
-    if (__PORTAL__.platform !== "none" || new URLSearchParams(location.search).get("mode") !== "lab") {
-      const c = (this.campaign = new Campaign(new SaveStore()));
-      await setLanguage(c.data.language);
-      if (c.data.active) {
-        try {
-          this.game = c.restore();
-          if (!c.data.active.step && !c.data.active.commands.length) this.readyMs = READY_MS;
-        } catch {
-          c.cancelInvalidCheckpoint();
-          warning = t("hub.invalid");
-        }
+    const c = (this.campaign = new Campaign(new SaveStore()));
+    await setLanguage(c.data.language);
+    this.game = this.previewGame();
+    if (c.data.active) {
+      try {
+        this.game = c.restore();
+        if (!c.data.active.step && !c.data.active.commands.length) this.readyMs = READY_MS;
+      } catch {
+        c.cancelInvalidCheckpoint();
+        warning = t("hub.invalid");
+        this.game = this.previewGame();
       }
-      const { PixiSanctuary } = await import("./pixi/PixiSanctuary");
-      this.hub = new PixiSanctuary(
-        c,
-        (seed?: number) => this.depart(seed),
-        () => this.changeLanguage(),
-        (id: Trial) => this.beginTrial(id),
-        this.audio,
-        this.preferences,
-        (temple: Temple, role: GuardianId) => this.scene.guardianPortrait(temple, role),
-      );
-      this.paused = true;
     }
+    const { PixiSanctuary } = await import("./pixi/PixiSanctuary");
+    this.hub = new PixiSanctuary(
+      c,
+      (seed?: number) => this.depart(seed),
+      () => this.changeLanguage(),
+      (id: Trial) => this.beginTrial(id),
+      this.audio,
+      this.preferences,
+      (temple: Temple, role: GuardianId) => this.scene.guardianPortrait(temple, role),
+    );
+    this.paused = true;
     // A restored active expedition has already begun; it still owes one runEnd.
     this.runActive = !!this.campaign?.data.active;
     this.layout(root);
@@ -180,21 +176,28 @@ export class TempleApp {
     );
     await this.hud.init();
     this.hud.bind(el("temple"), this.markersCanvas, this.mapCanvas);
-    // Read-only hooks for browser smoke tests (the player interface itself is
-    // the Pixi canvas; no hidden HUD DOM is created).
-    (window as unknown as Record<string, unknown>).__temple = {
-      tile: () => this.game.player.tile.x + "," + this.game.player.tile.y,
-    };
-    this.paint(0);
-    if (this.campaign?.data.active) this.pause(true);
-    else if (this.hub) this.hub.show(warning);
-    else {
-      this.readyMs = READY_MS;
-      this.pause(false);
+    // Development-only hooks for browser smoke tests. Production builds strip
+    // this block; the player interface itself is the Pixi canvas.
+    if (import.meta.env.DEV) {
+      (window as unknown as Record<string, unknown>).__temple = {
+        tile: () => this.game.player.tile.x + "," + this.game.player.tile.y,
+      };
     }
-    // Only the real campaign shell talks to portal SDKs; `?mode=lab` is internal.
-    if (this.hub) platform.ready();
+    this.paint(0);
+    if (c.data.active) this.pause(true);
+    else this.hub.show(warning);
+    platform.ready();
     requestAnimationFrame(this.frame);
+  }
+
+  /** A static level behind the hub while no expedition is loaded. */
+  private previewGame() {
+    const c = this.campaign!;
+    const seed = pickRunSeed();
+    return new GameEngine(campaignLevel(c.data.temple, c.data.mode, seed), {
+      difficulty: c.data.mode,
+      seed,
+    });
   }
 
   private async changeLanguage() {
@@ -297,7 +300,6 @@ export class TempleApp {
   private leave() {
     if (this.departing) return false;
     if (!this.campaign?.data.active) return true;
-    if (!window.confirm(t("hub.confirm"))) return false;
     this.endRun("abandon");
     return true;
   }
@@ -305,9 +307,38 @@ export class TempleApp {
   /** Like `leave`, but an active run abandoned only to restart reports "restart". */
   private leaveForRestart() {
     if (!this.campaign?.data.active) return true;
-    if (!window.confirm(t("hub.confirm"))) return false;
     this.endRun("restart");
     return true;
+  }
+
+  /** Show a Pixi confirmation above the pause menu; no native browser dialog. */
+  private askConfirm(action: () => void) {
+    this.pendingConfirm = action;
+    this.pause(true);
+  }
+
+  private answerConfirm(yes: boolean) {
+    const action = this.pendingConfirm;
+    this.pendingConfirm = undefined;
+    if (yes) action?.();
+  }
+
+  private requestDeparture(seed?: number) {
+    if (!this.campaign!.data.active) {
+      void this.depart(seed);
+      return;
+    }
+    this.askConfirm(() => void this.depart(seed));
+  }
+
+  private requestReturn() {
+    const go = () => {
+      if (!this.leave()) return;
+      this.audio.stop();
+      this.hub!.show();
+    };
+    if (!this.campaign!.data.active) go();
+    else this.askConfirm(go);
   }
 
   private async depart(seed?: number) {
@@ -343,24 +374,8 @@ export class TempleApp {
     this.toastMessage = "";
   }
 
-  private newGame(difficulty: Difficulty, seed = pickRunSeed(), ending?: ReplayEnding) {
-    this.game = new GameEngine(difficulty === "challenge" ? createChallengeLevel(seed) : debugArena, {
-      difficulty,
-      seed,
-    });
-    this.replay = undefined;
-    if (ending) {
-      const apply = createReplay(this.game, ending, this.visible);
-      this.replay = (step) => {
-        this.scene.view.follow(position(this.game.player), 1 / LOGIC_HZ);
-        apply(step);
-      };
-    }
-    this.resetScene();
-  }
-
   private resetScene() {
-    this.readyMs = this.replay ? 0 : READY_MS;
+    this.readyMs = READY_MS;
     el("temple").className = this.game.difficulty;
     this.setMap(false);
     this.toastEnd = 0;
@@ -406,7 +421,7 @@ export class TempleApp {
     if (paused) {
       this.audio.stop();
       this.inputs.clear();
-      if (g && !this.replay && g.player.heldDirection) this.command(["release", g.player.heldDirection]);
+      if (g && g.player.heldDirection) this.command(["release", g.player.heldDirection]);
     } else {
       this.last = performance.now();
       if (g && !this.paused) this.audio.start(g);
@@ -422,7 +437,7 @@ export class TempleApp {
     const s = this.training;
     this.paused = value || !!g.result || (!!s && s.state !== "playing");
     this.inputs.clear();
-    if (!this.replay && g.player.heldDirection) this.command(["release", g.player.heldDirection]);
+    if (g.player.heldDirection) this.command(["release", g.player.heldDirection]);
     if (!this.paused && !this.adPaused) this.audio.start(g);
     else if (s || !g.result || document.hidden || this.adPaused) this.audio.stop();
     if (this.paused && !s) this.campaign?.checkpoint(g, true);
@@ -434,7 +449,7 @@ export class TempleApp {
   }
 
   private press(id: string, dir: Direction, time: number) {
-    if (this.replay || this.paused || this.adPaused || this.departing || this.inputs.get(id) === dir)
+    if (this.paused || this.adPaused || this.departing || this.inputs.get(id) === dir)
       return;
     this.advance(time);
     if (this.paused || this.adPaused) return;
@@ -458,6 +473,10 @@ export class TempleApp {
   private key = (e: KeyboardEvent) => {
     if (this.hub?.open || this.lost || this.adPaused || this.departing) return;
     const k = e.key.toLowerCase();
+    if (this.pendingConfirm) {
+      if (k === "escape") this.answerConfirm(false);
+      return;
+    }
     if (this.training && k === "r" && !e.repeat) {
       if (this.training.state === "playing") {
         this.training.reset();
@@ -467,10 +486,8 @@ export class TempleApp {
       return;
     }
     if (this.training?.trial === "craft" && k !== "escape") return;
-    const mapKey = k === "m" || (k === "tab" && !e.shiftKey);
+    const mapKey = k === "m";
     if (mapKey && !this.paused && !e.altKey && !e.ctrlKey && !e.metaKey) {
-      // Consume repeated Tab events too, so holding the key cannot move focus.
-      e.preventDefault();
       if (!e.repeat) this.setMap(!this.mapExpanded);
       return;
     }
@@ -481,10 +498,7 @@ export class TempleApp {
       return;
     }
     if (k === "r") {
-      if (this.campaign) {
-        this.pause(true);
-        this.depart();
-      } else this.newGame(this.game.difficulty);
+      this.requestDeparture();
       return;
     }
     if (this.paused) return;
@@ -514,7 +528,7 @@ export class TempleApp {
   }
 
   private drop(i: number) {
-    if (this.paused || this.adPaused || this.departing || this.replay || this.readyMs) return;
+    if (this.paused || this.adPaused || this.departing || this.readyMs) return;
     this.advance(performance.now());
     if (this.paused || this.adPaused) return;
     const item = this.game.inventory[i];
@@ -523,23 +537,23 @@ export class TempleApp {
   }
 
   private cast(i: number) {
-    if (this.paused || this.adPaused || this.departing || this.replay || this.readyMs) return;
+    if (this.paused || this.adPaused || this.departing || this.readyMs) return;
     this.advance(performance.now());
     if (this.paused || this.adPaused) return;
     const item = this.game.inventory[i];
     if (!item) return;
     this.toast(
       this.command(["cast", i, this.game.lockTarget(this.visible)?.id ?? null])
-        ? t("debug.itemUsed", { item: t(ITEM_NAME_KEYS[item.type]) })
-        : t("debug.noTarget"),
+        ? t("hud.itemUsed", { item: t(ITEM_NAME_KEYS[item.type]) })
+        : t("hud.noTarget"),
     );
   }
   private hammer() {
-    if (this.paused || this.adPaused || this.departing || this.replay || this.readyMs) return;
+    if (this.paused || this.adPaused || this.departing || this.readyMs) return;
     this.advance(performance.now());
     if (this.paused || this.adPaused) return;
     if (!this.command(["hammer"]))
-      this.toast(t(this.game.hammerCooldownRemaining ? "debug.hammerCooldown" : "scene.noHammer"));
+      this.toast(t(this.game.hammerCooldownRemaining ? "hud.hammerCooldown" : "scene.noHammer"));
   }
 
   private advance(now: number) {
@@ -570,12 +584,12 @@ export class TempleApp {
       else if (g.player.dolls < dolls) this.toast(t("training.saved"));
       return;
     }
-    g.tick(((now - this.last) / 1000) * (this.replay ? 8 : 1), this.replay);
+    g.tick((now - this.last) / 1000);
     this.last = now;
     this.campaign?.checkpoint(g, spent !== g.keyConsumed);
     if (g.player.dolls < dolls) this.toast(t("scene.saved"));
     else if (g.blockedPickups !== blocked) {
-      this.toast(t("debug.inventoryFull"));
+      this.toast(t("hud.inventoryFull"));
     } else if (stands > g.itemStands.size) {
       const held = g.lastPickup;
       if (held) this.toast(t(GRADE_KEYS[held.grade]) + " · " + t(ITEM_NAME_KEYS[held.type]));
@@ -583,6 +597,7 @@ export class TempleApp {
   }
   private previous = 0;
   private frame = (now: number) => {
+    this.syncAccessibility();
     if (!this.paused && !this.adPaused) {
       this.advance(now);
       this.paint(Math.min(0.1, (now - this.previous) / 1000));
@@ -602,6 +617,12 @@ export class TempleApp {
     requestAnimationFrame(this.frame);
   };
 
+  private syncAccessibility() {
+    const hubOpen = !!this.hub?.open;
+    this.hub?.setAccessibility(hubOpen);
+    this.hud?.setAccessibility(!hubOpen);
+  }
+
   private paint(dt: number) {
     const g = this.game;
     const world = worldFor(g.level.theme);
@@ -609,7 +630,7 @@ export class TempleApp {
       for (const event of this.signals.poll(g)) this.feedback(event);
       this.audio.update(g);
     }
-    this.scene.draw(g, this.replay ? 0 : dt);
+    this.scene.draw(g, dt);
     const canLock = g.inventory.some((s) => s.type === "phase" || s.type === "petrify");
     const target = canLock ? g.lockTarget(this.visible) : null;
     this.overlay.draw(g, this.scene.view, target, this.mapExpanded, this.preferences);
@@ -623,7 +644,7 @@ export class TempleApp {
     const training = this.training;
     const owned = g.relicAcquiredThisRun || g.relicAlreadyObtained;
     const relicWorld = owned ? (world ?? "training") : "";
-    const buffs = [g.keyHeld ? t("debug.keyHeld") : ""];
+    const buffs = [g.keyHeld ? t("hud.keyHeld") : ""];
     for (const [key, end] of [
       ["speed", g.player.speedBuffUntil],
       ["lightFoot", g.player.lightFootUntil],
@@ -655,37 +676,24 @@ export class TempleApp {
     if (this.paused && !training && !this.hub?.open) {
       const result = g.result;
       const buttons: HudMenuItem[] = [];
-      if (this.campaign) {
-        if (!result) buttons.push({ id: "resume", label: t("scene.resume"), style: "primary" });
-        buttons.push({ id: "retry", label: t("hub.retry") });
-        if (g.difficulty === "challenge") buttons.push({ id: "fresh", label: t("hub.new") });
-        buttons.push({ id: "return", label: t(result ? "hub.back" : "hub.abandon") });
-        if (world) buttons.push({ id: "sound", label: t(this.audio.enabled ? "scene.soundOn" : "scene.soundOff") });
-      } else {
-        if (!result) buttons.push({ id: "resume", label: t("scene.resume"), style: "primary" });
-        buttons.push({ id: "retry", label: t("debug.retrySameSeed") });
-        for (const d of ["normal", "hard", "challenge"] as const) {
-          buttons.push({ id: "new:" + d, label: t("debug.newRun") + " · " + t("difficulty." + d) });
-        }
-        buttons.push({ id: "watch-clear", label: t("debug.replayClear") });
-        buttons.push({ id: "watch-fail", label: t("debug.replayFail") });
-        buttons.push({ id: "language", label: getLanguage() === "en" ? "简体中文" : "English" });
-        if (world) buttons.push({ id: "sound", label: t(this.audio.enabled ? "scene.soundOn" : "scene.soundOff") });
-        buttons.push({ id: "back", label: t("hub.back") });
-      }
+      if (!result) buttons.push({ id: "resume", label: t("scene.resume"), style: "primary" });
+      buttons.push({ id: "retry", label: t("hub.retry") });
+      if (g.difficulty === "challenge") buttons.push({ id: "fresh", label: t("hub.new") });
+      buttons.push({ id: "return", label: t(result ? "hub.back" : "hub.abandon") });
+      if (world) buttons.push({ id: "sound", label: t(this.audio.enabled ? "scene.soundOn" : "scene.soundOff") });
       menu = {
         caption: t("scene.title"),
-        heading: result ? t("runStatus." + g.status) : t("debug.paused"),
+        heading: result ? t("runStatus." + g.status) : t("hud.paused"),
         summary: result
-          ? t("debug.resultSummary", {
+          ? t("hud.resultSummary", {
               status: t("difficulty." + g.difficulty),
               stars: result.stars,
               score: Math.round(result.score),
               border: t("border." + result.border),
             })
-          : t("debug.seedValue", { seed: g.seed }),
-        warning: this.campaign?.store.warning ? t("hub." + this.campaign.store.warning) : "",
-        lines: result && this.campaign ? this.breakdownLines(result, this.campaign) : [],
+          : t("hud.seedValue", { seed: g.seed }),
+        warning: this.campaign!.store.warning ? t("hub." + this.campaign!.store.warning) : "",
+        lines: result ? this.breakdownLines(result, this.campaign!) : [],
         buttons,
       };
     }
@@ -712,13 +720,13 @@ export class TempleApp {
       dolls: g.finalFrenzy ? 0 : g.player.dolls,
       totalDolls: 2,
       place: t(expedition ? "temple." + world : "scene.title"),
-      objective: t(g.finalFrenzy ? "debug.frenzyActive" : g.keyHeld ? "scene.wall" : "scene.collect"),
+      objective: t(g.finalFrenzy ? "hud.frenzyActive" : g.keyHeld ? "scene.wall" : "scene.collect"),
       effects: buffs.filter(Boolean).join("  ·  "),
-      mode: this.replay ? t("debug.replaying") : t("difficulty." + g.difficulty),
+      mode: t("difficulty." + g.difficulty),
       clock:
         String(Math.floor(seconds / 60)).padStart(2, "0") + ":" + String(seconds % 60).padStart(2, "0"),
-      seed: t("debug.seedValue", { seed: g.seed }),
-      mapLegend: `${t("scene.remaining")} · ${t("debug.coins")} ${g.coins.size} · ${t("debug.gems")} ${g.remainingGems} · ${t("debug.guardians")}`,
+      seed: t("hud.seedValue", { seed: g.seed }),
+      mapLegend: `${t("scene.remaining")} · ${t("hud.coins")} ${g.coins.size} · ${t("hud.gems")} ${g.remainingGems} · ${t("hud.guardians")}`,
       trainingMode: !!training,
       trainingTrial: training?.trial ?? "",
       mapExpanded: this.mapExpanded,
@@ -739,6 +747,9 @@ export class TempleApp {
       menu,
       lesson,
       trainingModal,
+      confirm: this.pendingConfirm
+        ? { text: t("hub.confirm"), yes: t("scene.confirmYes"), no: t("scene.confirmNo") }
+        : null,
       graphicsLost: this.lost,
     };
   }
@@ -750,16 +761,16 @@ export class TempleApp {
         ? getChallengeBestScore(c.data.progress, r.levelId, r.seed)
         : getLevelRecord(c.data.progress, r.difficulty, r.levelId).bestScore;
     const lines = [
-      `${t("debug.coins")} ${Math.round(r.coinScore)}`,
-      `${t("debug.gems")} ${Math.round(r.gemScore)}`,
+      `${t("hud.coins")} ${Math.round(r.coinScore)}`,
+      `${t("hud.gems")} ${Math.round(r.gemScore)}`,
       `${t("hub.shatter")} ${Math.round(r.shatterScore)}`,
-      `${t("debug.relic")} ${Math.round(r.relicScore)}`,
+      `${t("hud.relic")} ${Math.round(r.relicScore)}`,
     ];
     if (r.difficulty === "challenge") {
       lines.push(`${t("hub.time")} ${Math.round(r.timeBonus)}`, `${t("hub.safe")} ${Math.round(r.noDamageBonus)}`);
     }
     const header =
-      `${t("debug.seedValue", { seed: r.seed })} · ${r.elapsedSeconds.toFixed(2)}s` +
+      `${t("hud.seedValue", { seed: r.seed })} · ${r.elapsedSeconds.toFixed(2)}s` +
       (best ? ` · ${t("hub.best")} ${Math.round(best)}` : "");
     const stars = [
       ["clear", won],
@@ -776,6 +787,7 @@ export class TempleApp {
 
   /** Routes Pixi button/action ids back into the campaign/training logic. */
   private hudAction(action: string) {
+    if (this.pendingConfirm && action !== "confirm-yes" && action !== "confirm-no") return;
     if (this.training && TRAINING_ACTIONS.includes(action)) {
       this.lessonAction(action);
       return;
@@ -794,37 +806,19 @@ export class TempleApp {
         this.setMap(!this.mapExpanded);
         break;
       case "retry":
-        if (this.campaign) this.depart(this.game.seed);
-        else this.newGame(this.game.difficulty, this.game.seed);
+        this.requestDeparture(this.game.seed);
         break;
       case "fresh":
-        if (this.campaign) this.depart();
-        break;
-      case "new":
-        this.newGame(this.game.difficulty);
-        break;
-      case "new:normal":
-      case "new:hard":
-      case "new:challenge":
-        this.newGame(action.slice(4) as Difficulty);
-        break;
-      case "watch-clear":
-        this.newGame("normal", REPLAY_SEED, "cleared");
-        break;
-      case "watch-fail":
-        this.newGame("normal", REPLAY_SEED, "failed");
+        this.requestDeparture();
         break;
       case "return":
-        if (!this.campaign || this.departing) break;
-        if (!this.leave()) break;
-        this.audio.stop();
-        this.hub!.show();
+        this.requestReturn();
         break;
-      case "back":
-        location.href = location.pathname;
+      case "confirm-yes":
+        this.answerConfirm(true);
         break;
-      case "language":
-        void this.changeLanguage();
+      case "confirm-no":
+        this.answerConfirm(false);
         break;
       case "sound":
         this.audio.toggle();

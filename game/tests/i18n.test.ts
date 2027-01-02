@@ -33,13 +33,13 @@ describe("i18n base", () => {
     expect(t("grade.perfect")).toBe("完美");
 
     await setLanguage("en");
-    expect(t("app.title")).toBe("Relic Vigil · P0.5 Rule Debug");
+    expect(t("scene.title")).toBe("Relic Vigil");
   });
 
   it("interpolates values without relying on string concatenation", async () => {
     await setLanguage("en");
-    expect(t("debug.seedValue", { seed: 42 })).toBe("Seed 42");
+    expect(t("hud.seedValue", { seed: 42 })).toBe("Seed 42");
     await setLanguage("zh-CN");
-    expect(t("debug.seedValue", { seed: 42 })).toBe("种子 42");
+    expect(t("hud.seedValue", { seed: 42 })).toBe("种子 42");
   });
 });

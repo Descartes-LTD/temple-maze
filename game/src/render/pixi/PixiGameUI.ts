@@ -7,7 +7,7 @@
  * container and two offscreen Canvas2D maps are referenced.
  */
 import { Application, Container, Graphics, Rectangle, Sprite, Text, Texture } from "pixi.js";
-import { PALETTE, button, panel, sprite, svgTexture, text } from "./kit";
+import { PALETTE, button, panel, setAccessibleLabel, sprite, svgTexture, text } from "./kit";
 import { icon } from "../ui";
 import { relicArt } from "../procedural/relics";
 import { styles } from "../procedural/themes";
@@ -53,6 +53,7 @@ export class PixiGameUI {
   private theme = "";
   private layoutKey = "";
   private ready = false;
+  private lastPointerAt = 0;
 
   // Static widgets (rebuilt on layout).
   private stats = new Container();
@@ -118,6 +119,8 @@ export class PixiGameUI {
   private lessonSig = "";
   private trainingMenu: Container = new Container();
   private trainingMenuSig = "";
+  private confirmLayer: Container = new Container();
+  private confirmSig = "";
   private lost = new Container();
   private lostBg = new Graphics();
   private lostText?: Text;
@@ -146,6 +149,11 @@ export class PixiGameUI {
       autoDensity: true,
       resolution: Math.min(window.devicePixelRatio || 1, 2),
       resizeTo: window,
+      accessibilityOptions: {
+        enabledByDefault: true,
+        activateOnTab: false,
+        deactivateOnMouseMove: false,
+      },
     });
     this.app = app;
     this.canvas = app.canvas as HTMLCanvasElement;
@@ -158,12 +166,18 @@ export class PixiGameUI {
       touchAction: "none",
     });
     this.canvas.id = "pixi-hud";
+    this.canvas.setAttribute("aria-label", t("scene.title"));
     document.body.appendChild(this.canvas);
     app.stage.addChild(this.root);
     this.buildWidgets();
     app.ticker.add(() => this.sync());
     app.ticker.start();
     this.ready = true;
+  }
+
+  /** Screen-reader layer is active only while the HUD (not the hub) owns the screen. */
+  setAccessibility(enabled: boolean) {
+    this.app?.renderer.accessibility?.setAccessibilityEnabled(enabled);
   }
 
   /** Bind only the layout container and the two offscreen Canvas2D sources. */
@@ -193,11 +207,13 @@ export class PixiGameUI {
     this.trainingMenuSig = "";
     this.state = this.getState();
     this.layout();
-    // State-only hook for browser smoke tests; no HUD DOM nodes are created.
-    (window as unknown as Record<string, unknown>).__pixiHud = {
-      state: () => this.state,
-      action: (id: string) => this.actions.onAction(id),
-    };
+    // Development-only state hook for browser smoke tests.
+    if (import.meta.env.DEV) {
+      (window as unknown as Record<string, unknown>).__pixiHud = {
+        state: () => this.state,
+        action: (id: string) => this.actions.onAction(id),
+      };
+    }
   }
 
   private async ensureIcons() {
@@ -233,6 +249,7 @@ export class PixiGameUI {
       this.lessonPanel,
       this.menu,
       this.trainingMenu,
+      this.confirmLayer,
       this.lost,
     );
     this.buildStats();
@@ -265,7 +282,7 @@ export class PixiGameUI {
 
   private buildStats() {
     this.stats.addChild(this.statsBg);
-    this.scoreLabel = text(t("debug.score"), { size: 11, color: PALETTE.textDim, bold: true });
+    this.scoreLabel = text(t("hud.score"), { size: 11, color: PALETTE.textDim, bold: true });
     this.scoreText = text("00000", { size: 23, title: true, color: PALETTE.gold, bold: true });
     this.coinIcon = sprite(this.icons.get("coin")!, 16, 16);
     this.coinIcon.tint = PALETTE.gold;
@@ -300,6 +317,7 @@ export class PixiGameUI {
     this.pauseBtn.eventMode = "static";
     this.pauseBtn.cursor = "pointer";
     this.pauseBtn.on("pointertap", () => this.click("pause"));
+    setAccessibleLabel(this.pauseBtn, t("scene.pause"));
   }
 
   private buildMap() {
@@ -307,6 +325,7 @@ export class PixiGameUI {
     this.mapBg.eventMode = "static";
     this.mapBg.cursor = "pointer";
     this.mapBg.on("pointertap", () => this.click("atlas"));
+    setAccessibleLabel(this.mapBg, t("scene.map"));
     this.mapSprite = new Sprite(Texture.EMPTY);
     this.mapPanel.addChild(this.mapSprite);
     this.mapNorth = text("N", { size: 11, title: true, color: PALETTE.cream, bold: true });
@@ -328,7 +347,9 @@ export class PixiGameUI {
       root.addChild(bg, iconSprite, key);
       root.eventMode = "static";
       root.cursor = "pointer";
+      setAccessibleLabel(root, t("scene." + dir));
       root.on("pointerdown", (e) => {
+        this.lastPointerAt = performance.now();
         const id = "touch" + e.pointerId;
         this.actions.hold(id, dir);
         (root as unknown as { _pointer?: number })._pointer = e.pointerId;
@@ -339,6 +360,7 @@ export class PixiGameUI {
         this.actions.hold("touch" + e.pointerId, dir);
       });
       const end = (e: { pointerId: number }) => {
+        this.lastPointerAt = performance.now();
         const active = (root as unknown as { _pointer?: number })._pointer;
         if (active !== e.pointerId) return;
         (root as unknown as { _pointer?: number })._pointer = undefined;
@@ -347,6 +369,13 @@ export class PixiGameUI {
       root.on("pointerup", end);
       root.on("pointerupoutside", end);
       root.on("pointercancel", end);
+      root.on("pointertap", () => {
+        // Native accessibility buttons fire pointertap without pointer events.
+        if (performance.now() - this.lastPointerAt < 200) return;
+        const id = "a11y-" + dir;
+        this.actions.hold(id, dir);
+        window.setTimeout(() => this.actions.release(id), 260);
+      });
       this.pad.addChild(root);
       this.padButtons.set(dir, { root, bg, icon: iconSprite, key });
     }
@@ -375,9 +404,11 @@ export class PixiGameUI {
       root.addChild(bg, iconSprite, key, label, count, grade);
       root.eventMode = "static";
       root.cursor = "pointer";
+      root.accessiblePointerEvents = "none";
       let timer = 0;
       let dropped = false;
       root.on("pointerdown", () => {
+        this.lastPointerAt = performance.now();
         window.clearTimeout(timer);
         dropped = false;
         const w = this.slotWidgets[i];
@@ -388,6 +419,7 @@ export class PixiGameUI {
         }, 600);
       });
       root.on("pointerup", () => {
+        this.lastPointerAt = performance.now();
         window.clearTimeout(timer);
         if (!dropped) this.actions.cast(i);
         dropped = false;
@@ -395,6 +427,11 @@ export class PixiGameUI {
       root.on("pointerupoutside", () => window.clearTimeout(timer));
       root.on("pointercancel", () => window.clearTimeout(timer));
       root.on("pointerleave", () => window.clearTimeout(timer));
+      root.on("pointertap", () => {
+        if (performance.now() - this.lastPointerAt < 200) return;
+        if (this.slotWidgets[i]?.disabled) return;
+        this.actions.cast(i);
+      });
       this.gear.addChild(root);
       this.slotWidgets.push({ root, bg, icon: iconSprite, key, label, count, grade, disabled: true });
     }
@@ -407,6 +444,7 @@ export class PixiGameUI {
     this.hammer.eventMode = "static";
     this.hammer.cursor = "pointer";
     this.hammer.on("pointertap", () => this.click("mallet"));
+    setAccessibleLabel(this.hammer, t("scene.hammer"));
     this.gear.addChild(this.hammer);
   }
 
@@ -702,6 +740,10 @@ export class PixiGameUI {
     this.gear.visible =
       !s.trainingMode || ["tools", "quiet", "hammer", "relic"].includes(s.trainingTrial);
     this.hammer.visible = !(s.trainingMode && (s.trainingTrial === "tools" || s.trainingTrial === "quiet"));
+    setAccessibleLabel(this.pauseBtn, t("scene.pause"));
+    setAccessibleLabel(this.mapBg, t("scene.map"));
+    setAccessibleLabel(this.hammer, t("scene.hammer"));
+    for (const dir of DIRS) setAccessibleLabel(this.padButtons.get(dir)!.root, t("scene." + dir));
     const rect = this.temple.getBoundingClientRect();
     const key = `${Math.round(rect.width)}x${Math.round(rect.height)}-${s.trainingMode}-${s.mapExpanded}-${s.theme}`;
     if (key !== this.layoutKey) this.layout();
@@ -709,7 +751,7 @@ export class PixiGameUI {
     if (this.mapTex) this.mapTex.source.update();
 
     this.set(this.scoreText, s.score);
-    this.set(this.scoreLabel, t("debug.score"));
+    this.set(this.scoreLabel, t("hud.score"));
     this.set(this.coinText, s.coins);
     this.set(this.gemText, s.gems);
     if (this.relicSprite) {
@@ -744,11 +786,13 @@ export class PixiGameUI {
     const showSlots = !(s.trainingMode && s.trainingTrial === "relic");
     this.slotWidgets.forEach((w, i) => {
       const slot = s.slots[i];
-      if (!slot || !showSlots) {
+      if (!slot || slot.disabled || !showSlots) {
         w.root.visible = false;
+        w.root.accessible = false;
         return;
       }
       w.root.visible = true;
+      setAccessibleLabel(w.root, `${slot.grade} ${slot.label} ×${slot.count}`);
       w.disabled = slot.disabled;
       const tex = this.icons.get(slot.icon);
       w.icon.visible = !!tex;
@@ -823,6 +867,66 @@ export class PixiGameUI {
     this.set(this.lostReloadLabel, t("scene.reload"));
     this.syncMenu();
     this.syncTraining();
+    this.syncConfirm();
+  }
+
+  private syncConfirm() {
+    const c = this.state?.confirm;
+    if (!c) {
+      this.confirmLayer.visible = false;
+      this.confirmSig = "";
+      return;
+    }
+    const sig = JSON.stringify(c) + this.W + this.H;
+    if (sig === this.confirmSig) return;
+    this.confirmSig = sig;
+    this.confirmLayer.removeChildren().forEach((child) => child.destroy({ children: true }));
+    this.confirmLayer.visible = true;
+    const dim = new Graphics();
+    dim.rect(this.rect.x, this.rect.y, this.W, this.H).fill({ color: 0x02090d, alpha: 0.8 });
+    dim.eventMode = "static";
+    dim.cursor = "default";
+    this.confirmLayer.addChild(dim);
+    const panelW = Math.min(460, this.W - 32);
+    const pad = 20;
+    const innerW = panelW - pad * 2;
+    const content = new Container();
+    let y = pad;
+    const message = text(c.text, { size: 15, color: PALETTE.cream, width: innerW, align: "center" });
+    message.x = pad;
+    message.y = y;
+    content.addChild(message);
+    y += message.height + 16;
+    const twoCol = innerW >= 290;
+    const btnW = twoCol ? (innerW - 10) / 2 : innerW;
+    const yes = button(c.yes, { style: "primary", width: btnW, height: 44, size: 15 }, () =>
+      this.actions.onAction("confirm-yes"),
+    );
+    const no = button(c.no, { style: "secondary", width: btnW, height: 44, size: 15 }, () =>
+      this.actions.onAction("confirm-no"),
+    );
+    if (twoCol) {
+      yes.x = pad;
+      yes.y = y;
+      no.x = pad + btnW + 10;
+      no.y = y;
+      content.addChild(yes, no);
+      y += 44;
+    } else {
+      yes.x = pad;
+      yes.y = y;
+      no.x = pad;
+      no.y = y + 44 + 10;
+      content.addChild(yes, no);
+      y += 44 * 2 + 10;
+    }
+    const panelH = y + pad;
+    const bg = panel(panelW, panelH, { fill: PALETTE.panelDark, alpha: 0.98, border: PALETTE.gold, radius: 10 });
+    const panelRoot = new Container();
+    panelRoot.addChild(bg, content);
+    this.confirmLayer.addChild(panelRoot);
+    panelRoot.x = this.rect.x + (this.W - panelW) / 2;
+    panelRoot.y = this.rect.y + Math.max(12, (this.H - panelH) / 2);
   }
   private syncTraining() {
     const s = this.state;

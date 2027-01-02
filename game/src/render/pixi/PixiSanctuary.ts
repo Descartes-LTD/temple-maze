@@ -17,6 +17,7 @@ import {
   imageTexture,
   mix,
   panel,
+  setAccessibleLabel,
   sprite,
   svgTexture,
   text,
@@ -79,6 +80,7 @@ export class PixiSanctuary {
   private monuments = new Map<Temple, Texture>();
   private ready: Promise<void>;
   private resizeTimer = 0;
+  private confirm?: { text: string; run: () => void };
 
   get open() {
     return this.visible;
@@ -95,14 +97,25 @@ export class PixiSanctuary {
   ) {
     this.recommend = c.store.firstLaunch;
     this.ready = this.init();
-    (window as unknown as Record<string, unknown>).__pixiHub = {
-      press: (key: string) => this.actions.get(key)?.(),
-      has: (key: string) => this.actions.has(key),
-      keys: () => [...this.actions.keys()],
-      page: () => this.page,
-      open: () => this.visible,
-      texts: () => this.collectTexts(),
-    };
+    if (import.meta.env.DEV) {
+      const collectTexts = () => {
+        const out: string[] = [];
+        const walk = (node: Container) => {
+          if (node instanceof Text) out.push(node.text);
+          for (const child of node.children) walk(child);
+        };
+        walk(this.root);
+        return out;
+      };
+      (window as unknown as Record<string, unknown>).__pixiHub = {
+        press: (key: string) => this.actions.get(key)?.(),
+        has: (key: string) => this.actions.has(key),
+        keys: () => [...this.actions.keys()],
+        page: () => this.page,
+        open: () => this.visible,
+        texts: collectTexts,
+      };
+    }
   }
 
   private async init() {
@@ -117,6 +130,11 @@ export class PixiSanctuary {
       autoDensity: true,
       resolution: Math.min(window.devicePixelRatio || 1, 2),
       resizeTo: window,
+      accessibilityOptions: {
+        enabledByDefault: true,
+        activateOnTab: false,
+        deactivateOnMouseMove: false,
+      },
     });
     this.app = app;
     this.canvas = app.canvas as HTMLCanvasElement;
@@ -130,7 +148,7 @@ export class PixiSanctuary {
       touchAction: "none",
     });
     this.canvas.id = "pixi-ui";
-    this.canvas.setAttribute("aria-label", "Relic Vigil interface");
+    this.canvas.setAttribute("aria-label", t("scene.title"));
     document.body.appendChild(this.canvas);
     app.stage.addChild(this.root);
     app.stage.eventMode = "static";
@@ -138,7 +156,7 @@ export class PixiSanctuary {
     this.canvas.addEventListener(
       "wheel",
       (ev) => {
-        if (!this.scroll?.scrollable) return;
+        if (!this.scroll?.scrollable || this.confirm) return;
         ev.preventDefault();
         this.scroll.scrollBy(ev.deltaY);
       },
@@ -166,6 +184,11 @@ export class PixiSanctuary {
       this.icons.set(name, await svgTexture(icon(name), { width: 64, color: 0xffffff }));
     }
   }
+
+  /** Screen-reader layer is active only while the hub owns the screen. */
+  setAccessibility(enabled: boolean) {
+    this.app?.renderer.accessibility?.setAccessibilityEnabled(enabled);
+  }
   private async ensureArt() {
     for (const id of temples) {
       if (!this.relics.has(id)) this.relics.set(id, await svgTexture(relicArt(id), { width: 128 }));
@@ -191,6 +214,7 @@ export class PixiSanctuary {
 
   hide() {
     this.visible = false;
+    this.confirm = undefined;
     this.page = "route";
     this.recommend = false;
     this.pendingShow = undefined;
@@ -208,6 +232,7 @@ export class PixiSanctuary {
 
   show(note = "") {
     this.visible = true;
+    this.confirm = undefined;
     this.note = note;
     if (!this.app || !this.canvas) {
       this.pendingShow = note;
@@ -226,6 +251,7 @@ export class PixiSanctuary {
   }
 
   private press(key: string) {
+    if (this.confirm && key !== "confirm-yes" && key !== "confirm-no") return;
     const fn = this.actions.get(key);
     if (fn) fn();
   }
@@ -244,16 +270,6 @@ export class PixiSanctuary {
     this.bind(key, fn);
     const trailing = undefined;
     return button(label, opts, () => this.press(key), { leading, trailing });
-  }
-
-  private collectTexts(): string[] {
-    const out: string[] = [];
-    const walk = (node: Container) => {
-      if (node instanceof Text) out.push(node.text);
-      for (const child of node.children) walk(child);
-    };
-    walk(this.root);
-    return out;
   }
 
   private async render() {
@@ -403,8 +419,74 @@ export class PixiSanctuary {
     }
     if (gen !== this.generation || !this.visible) return;
     scroll.setContent(content.node, content.height);
+    if (this.confirm) {
+      root.addChild(this.confirmOverlay(w, hgt));
+    }
     if (!this.app.ticker.started) this.app.ticker.start();
     this.app.render();
+  }
+
+  private confirmOverlay(w: number, hgt: number) {
+    const layer = new Container();
+    const dim = new Graphics();
+    dim.rect(0, 0, w, hgt).fill({ color: 0x02090d, alpha: 0.74 });
+    dim.eventMode = "static";
+    dim.cursor = "default";
+    layer.addChild(dim);
+    const panelW = Math.min(460, w - 32);
+    const pad = 20;
+    const innerW = panelW - pad * 2;
+    const content = new Container();
+    let y = pad;
+    const message = text(this.confirm!.text, { size: 15, color: PALETTE.cream, width: innerW, align: "center" });
+    message.x = pad;
+    message.y = y;
+    content.addChild(message);
+    y += message.height + 16;
+    const twoCol = innerW >= 290;
+    const btnW = twoCol ? (innerW - 10) / 2 : innerW;
+    const yes = this.button(
+      "confirm-yes",
+      t("scene.confirmYes"),
+      { style: "primary", width: btnW, height: 44, size: 15 },
+      () => {
+        const run = this.confirm?.run;
+        this.confirm = undefined;
+        run?.();
+      },
+    );
+    const no = this.button(
+      "confirm-no",
+      t("scene.confirmNo"),
+      { style: "secondary", width: btnW, height: 44, size: 15 },
+      () => {
+        this.confirm = undefined;
+        void this.render();
+      },
+    );
+    if (twoCol) {
+      yes.x = pad;
+      yes.y = y;
+      no.x = pad + btnW + 10;
+      no.y = y;
+      content.addChild(yes, no);
+      y += 44;
+    } else {
+      yes.x = pad;
+      yes.y = y;
+      no.x = pad;
+      no.y = y + 44 + 10;
+      content.addChild(yes, no);
+      y += 44 * 2 + 10;
+    }
+    const panelH = y + pad;
+    const bg = panel(panelW, panelH, { fill: PALETTE.panelDark, alpha: 0.98, border: PALETTE.gold, radius: 10 });
+    const panelRoot = new Container();
+    panelRoot.addChild(bg, content);
+    panelRoot.x = (w - panelW) / 2;
+    panelRoot.y = Math.max(12, (hgt - panelH) / 2);
+    layer.addChild(panelRoot);
+    return layer;
   }
 
   /* ----------------------------- helpers ----------------------------- */
@@ -599,6 +681,8 @@ export class PixiSanctuary {
       card.eventMode = "static";
       card.cursor = "pointer";
       card.hitArea = new Rectangle(0, 0, w, cardH);
+      const label = `${stageText.text} · ${name.text} · ${status.text}`;
+      setAccessibleLabel(card, label);
       card.on("pointertap", () => {
         this.c.select(mode, id);
         this.show();
@@ -623,7 +707,7 @@ export class PixiSanctuary {
       lines.push(t("templeInfo." + temple));
       lines.push(
         `${h("items", { n: pack.length, max: this.c.slots })} · ${h("max", { grade: grade(this.c.cap) })} · ${t(
-          r.relicObtained ? "debug.relicObtained" : r.keyStored ? "debug.keyHeld" : "debug.keyNone",
+          r.relicObtained ? "hud.relicObtained" : r.keyStored ? "hud.keyHeld" : "hud.keyNone",
         )}`,
       );
       lines.push(
@@ -1070,10 +1154,10 @@ export class PixiSanctuary {
             gear.items.map(itemLabel).join(", ") || h("empty"),
             t(
               gear.relicAlreadyObtained
-                ? "debug.relicObtained"
+                ? "hud.relicObtained"
                 : gear.carriedKey
-                  ? "debug.keyHeld"
-                  : "debug.keyNone",
+                  ? "hud.keyHeld"
+                  : "hud.keyNone",
             ),
           ].join(" · ")
         : "";
@@ -1083,7 +1167,7 @@ export class PixiSanctuary {
         version === CHALLENGE_RULES_VERSION && unlocked(progress, "challenge", temple)
           ? this.button(
               "seed:" + id + ":" + num,
-              t("debug.retrySameSeed"),
+              t("hud.retrySameSeed"),
               { style: "secondary", size: 13, height: 34 },
               () => {
                 this.c.select("challenge", temple);
@@ -1092,7 +1176,7 @@ export class PixiSanctuary {
             )
           : undefined;
       const textW = w - pad * 2 - (retry ? retry.width + 12 : 0) - 100;
-      const titleT = text(`${title(temple)} · ${t("debug.seedValue", { seed: num })}`, {
+      const titleT = text(`${title(temple)} · ${t("hud.seedValue", { seed: num })}`, {
         size: 15,
         title: true,
         color: PALETTE.cream,
@@ -1166,16 +1250,47 @@ export class PixiSanctuary {
       width: trackW,
       height: 8,
     });
+    let current = value;
+    let volumeDown: Container | undefined;
+    let volumeUp: Container | undefined;
+    const refreshLabels = () => {
+      if (volumeDown) setAccessibleLabel(volumeDown, `${t("scene.volumeDown")} · ${label} ${current}%`);
+      if (volumeUp) setAccessibleLabel(volumeUp, `${t("scene.volumeUp")} · ${label} ${current}%`);
+    };
+    const step = (delta: number) => {
+      const next = Math.max(0, Math.min(100, Math.round(current + delta)));
+      if (next === current) return;
+      current = next;
+      slider.value = next;
+      valueT.text = next + "%";
+      onInput(next);
+      refreshLabels();
+    };
     slider.onChange.connect((v) => {
-      valueT.text = Math.round(v) + "%";
+      current = Math.round(v);
+      valueT.text = current + "%";
       onInput(v);
+      refreshLabels();
     });
     slider.onUpdate.connect((v) => {
-      valueT.text = Math.round(v) + "%";
+      current = Math.round(v);
+      valueT.text = current + "%";
+      refreshLabels();
     });
     slider.x = trackX;
     slider.y = labelRoom ? 0 : 24;
     node.addChild(slider);
+    volumeDown = new Container();
+    volumeDown.hitArea = new Rectangle(-100, -100, 1, 1);
+    volumeDown.eventMode = "static";
+    volumeDown.on("pointertap", () => step(-5));
+    volumeUp = new Container();
+    volumeUp.hitArea = new Rectangle(-100, -100, 1, 1);
+    volumeUp.eventMode = "static";
+    volumeUp.on("pointertap", () => step(5));
+    setAccessibleLabel(volumeDown, `${t("scene.volumeDown")} · ${label} ${current}%`);
+    setAccessibleLabel(volumeUp, `${t("scene.volumeUp")} · ${label} ${current}%`);
+    node.addChild(volumeDown, volumeUp);
     node.height = labelRoom ? 28 : 24 + 28;
     return node;
   }
@@ -1183,7 +1298,7 @@ export class PixiSanctuary {
   private async settingsContent(w: number) {
     const col = this.column(w);
     col.add(text(h("settings"), { size: 25, title: true, color: PALETTE.gold }), 0, 6);
-    col.add(text(`${t("debug.language")} · ${getLanguage() === "en" ? "English" : "简体中文"}`, { size: 14, color: PALETTE.text, width: w }), 0, 4);
+    col.add(text(`${t("hud.language")} · ${getLanguage() === "en" ? "English" : "简体中文"}`, { size: 14, color: PALETTE.text, width: w }), 0, 4);
     col.add(text(`${t("scene.controls")} ${h("drop")}`, { size: 14, color: PALETTE.text, width: w }), 0, 4);
     col.add(text(h("local"), { size: 14, color: PALETTE.text, width: w }), 0, 10);
 
@@ -1237,9 +1352,11 @@ export class PixiSanctuary {
       node.eventMode = "static";
       node.cursor = "pointer";
       node.hitArea = new Rectangle(0, 0, w - pad * 2, Math.max(28, labelT.height + 6));
+      setAccessibleLabel(node, `${label}${value ? " · ✓" : ""}`);
       node.on("pointertap", () => {
         v = !v;
         paint(v);
+        setAccessibleLabel(node, `${label}${v ? " · ✓" : ""}`);
         this.preferences.set(key, v);
         if (hint) hintNode.text = hint;
       });
@@ -1267,9 +1384,14 @@ export class PixiSanctuary {
       t("training.resetMarks"),
       { style: "secondary", size: 14 },
       () => {
-        if (!window.confirm(t("training.confirm"))) return;
-        this.c.resetTraining();
-        this.show(t("training.resetDone"));
+        this.confirm = {
+          text: t("training.confirm"),
+          run: () => {
+            this.c.resetTraining();
+            this.show(t("training.resetDone"));
+          },
+        };
+        void this.render();
       },
     );
     add(reset);

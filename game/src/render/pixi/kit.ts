@@ -27,6 +27,26 @@ export const BODY_FONT = ["system-ui", "Microsoft YaHei", "PingFang SC", "sans-s
 export const TITLE_FONT = ["TempleSerif", "Georgia", "Songti SC", "serif"];
 
 export const hex = (color: number) => "#" + color.toString(16).padStart(6, "0");
+
+/**
+ * Expose a Pixi container through Pixi's accessibility layer as a real button.
+ * Pointer events stay on the canvas (holds/drags remain unchanged); keyboard and
+ * screen-reader users get a focusable native button with an accessible name.
+ */
+export function setAccessibleLabel(node: Container, label: string) {
+  if (node.accessible && node.accessibleTitle === label && node.accessibleHint === label) return;
+  node.accessible = true;
+  node.accessibleType = "button";
+  node.accessiblePointerEvents = "none";
+  node.accessibleTitle = label;
+  node.accessibleHint = label;
+  const div = (node as unknown as { _accessibleDiv?: HTMLElement | null })._accessibleDiv;
+  if (div) {
+    div.title = label;
+    div.setAttribute("aria-label", label);
+  }
+}
+
 export function mix(a: number, b: number, t: number) {
   const ar = (a >> 16) & 255,
     ag = (a >> 8) & 255,
@@ -131,6 +151,9 @@ export function button(
   root.eventMode = "static";
   root.cursor = opts.disabled ? "default" : "pointer";
   root.hitArea = new Rectangle(0, 0, w, h);
+  // Pixi's AccessibilitySystem mirrors this container as a real <button>.
+  // Pointer events stay on the canvas so sliders, holds and drags are unchanged.
+  setAccessibleLabel(root, label);
   const bg = new Graphics();
   root.addChild(bg);
   const draw = (state: "idle" | "hover" | "active" | "disabled") => {

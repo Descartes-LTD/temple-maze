@@ -38,9 +38,9 @@ export function lessonHudState(s: TrainingSession): LessonHudState {
     relicSlot = true;
     relicOwned = g.relicAcquiredThisRun;
   } else if (s.trial === "walk") {
-    detail = `${t("debug.coins")} ${g.totalCoins - g.coins.size}/${g.totalCoins} · ${t("debug.gems")} ${g.level.gemSpawns.length - g.remainingGems}/${g.level.gemSpawns.length}`;
+    detail = `${t("hud.coins")} ${g.totalCoins - g.coins.size}/${g.totalCoins} · ${t("hud.gems")} ${g.level.gemSpawns.length - g.remainingGems}/${g.level.gemSpawns.length}`;
   } else if (s.trial === "doll") {
-    detail = `${t("debug.dolls")} × ${g.player.dolls}${g.player.invulnerableUntil > g.elapsedSeconds ? " · " + tr("immune") : ""}`;
+    detail = `${t("hud.dolls")} × ${g.player.dolls}${g.player.invulnerableUntil > g.elapsedSeconds ? " · " + tr("immune") : ""}`;
   } else if (s.trial === "quiet") {
     detail = tr("noise", { n: +g.playerNoiseRadius.toFixed(1) });
   }
@@ -68,7 +68,7 @@ export function lessonMenuState(s: TrainingSession, intro: boolean, audio: boole
       ? tr("passed")
       : intro
         ? tr("unranked")
-        : t("debug.paused");
+        : t("hud.paused");
   const lines = finished
     ? [0, 1, 2].map((i) => tr(id + ".review." + i))
     : [
