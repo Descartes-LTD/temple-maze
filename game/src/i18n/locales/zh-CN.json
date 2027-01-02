@@ -110,7 +110,7 @@
       "review": [
         "走过金币和宝石就会自动拾取。宝石只加分。",
         "松开方向键或撞墙会停下，反向移动可随时掉头。",
-        "收齐金币和宝石才开门。点小地图或按 Tab、M 可放大。"
+        "收齐金币和宝石才开门。点小地图或按 M 可放大。"
       ]
     },
     "quiet": {
@@ -244,7 +244,6 @@
     "confirm": "确定放弃本局？出征栏道具将全部丢失，已消耗的钥匙不会返还。",
     "retry": "空栏重试同一种子",
     "new": "换种子空栏出征",
-    "lab": "自由试玩与回放",
     "practice": "试玩与回放不计入正式进度",
     "stage": "第 {n} 关",
     "normalGate": "普通五关全部通关后解锁困难和挑战。",
@@ -299,10 +298,6 @@
     "guardians": "守卫行动规律",
     "guardianHint": "以下是追踪时的行动规律。最后疯狂时，四名守卫都会直接追向你。"
   },
-  "app": {
-    "title": "Relic Vigil · P0.5 规则调试",
-    "subtitle": "2D 调试场 · 固定步长模拟"
-  },
   "scene": {
     "musicVolume": "音乐音量",
     "sfxVolume": "音效音量",
@@ -322,57 +317,39 @@
     "saved": "已使用替身人偶",
     "noHammer": "附近没有可击碎的守卫",
     "resume": "继续游戏",
-    "debug": "2D 调试场",
-    "replay": "回放",
     "up": "向上",
     "left": "向左",
     "down": "向下",
     "right": "向右",
-    "controls": "按住 WASD、方向键或屏幕十字键移动。数字键 1–5 使用道具，E 挥锤，Tab 或 M 放大或收起地图，Esc 暂停。",
-    "metrics": "{fps} 帧/秒 · {calls} 次绘制 · {triangles} 个三角面",
-    "fallback": "3D 场景未能启动，点击进入 2D 调试场"
+    "controls": "按住 WASD、方向键或屏幕十字键移动。数字键 1–5 使用道具，E 挥锤，M 放大或收起地图，Esc 暂停。",
+    "fallback": "3D 场景未能启动，请刷新页面。",
+    "confirmYes": "确定",
+    "confirmNo": "取消",
+    "pause": "暂停",
+    "hammer": "短锤",
+    "volumeDown": "降低音量",
+    "volumeUp": "提高音量"
   },
-  "debug": {
-    "difficulty": "难度",
+  "hud": {
     "language": "语言",
-    "newRun": "重新开始",
     "retrySameSeed": "同种子重试",
-    "replayClear": "通关回放 ×8",
-    "replayFail": "失败回放 ×8",
-    "replaying": "回放中 ×8",
     "paused": "已暂停",
-    "controls": "按住 WASD / 方向键移动 · 1–5 使用道具 · E 锤击 · R 退出回放并新开一局",
     "seedValue": "种子 {seed}",
     "coins": "金币",
     "gems": "宝石",
     "score": "分数",
-    "time": "时间",
     "dolls": "替身人偶",
-    "items": "道具",
-    "noItems": "没有道具——去拾取道具台",
-    "hammer": "短锤",
-    "hammerHint": "[E]",
     "hammerCooldown": "短锤冷却中",
-    "key": "钥匙",
     "keyHeld": "已持有钥匙",
     "keyNone": "没有钥匙",
     "relic": "圣遗物",
     "relicObtained": "已获得圣遗物",
-    "relicNotObtained": "未获得圣遗物",
-    "frenzy": "最后疯狂",
     "frenzyActive": "最后疯狂 · 出口已开启",
-    "status": "状态",
-    "stars": "星级",
-    "border": "边色",
     "guardians": "守护者",
-    "player": "玩家",
     "noTarget": "没有可见目标",
     "inventoryFull": "道具栏已满——无法拾取",
     "itemUsed": "使用了{item}",
-    "resultSummary": "{status} · {stars}★ · {border} · {score} 分",
-    "restartHint": "按 R 或点击“重新开始”",
-    "visibilityNote": "2D 调试场默认所有守卫可见。3D 中只能锁定屏幕内且未被墙挡住的守卫。",
-    "playerTile": "玩家格 {tile}"
+    "resultSummary": "{status} · {stars}★ · {border} · {score} 分"
   },
   "runStatus": {
     "playing": "进行中",
@@ -459,14 +436,7 @@
     "hunt": "追踪",
     "frenzy": "疯狂"
   },
-  "level": {
-    "debug": {
-      "name": "调试竞技场"
-    },
-    "challengeRandom": {
-      "name": "未知神殿"
-    }
-  },
+  "level": {},
   "border": {
     "none": "无边",
     "silver": "银边",

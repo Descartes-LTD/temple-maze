@@ -32,14 +32,14 @@ SDK 以脚本方式动态加载（GameMonetize 为 `https://api.gamemonetize.com
 | `game/src/platform/types.ts` | `PlatformAdapter` / `PlatformHost` / `RunContext` / `RunEndReason` |
 | `game/src/platform/index.ts` | 用 `import.meta.glob` 按平台 id 选适配器，找不到回退 `none`；所有调用隔离异常，SDK 故障不会阻断游戏 |
 | `game/src/platform/adapters/none/index.ts` | baseline 的空实现 |
-| `game/src/main.ts` | 3D 路径先 `platform.init(host)` 再 `start`；`?mode=2d` 不初始化平台；门户构建不注册 service worker |
+| `game/src/main.ts` | 正式流程先 `platform.init(host)` 再 `start`；门户构建不注册 service worker |
 | `game/src/render/TempleApp.ts` | `ready()`：主界面可交互后；`runStart()`：`depart()` 内先等平台广告闸门再开始倒计时；`runEnd()`：结算 `result`、放弃 `abandon`、重开前放弃 `restart`；`setAdPaused` 只冻结输入/模拟/音频，不改变玩家暂停和结算状态 |
 | `game/scripts/offline-build.mjs` | `offline: false` 时跳过生成 `sw.js` |
 | `game/scripts/pack-portal.mjs` | 校验 dist 并打包 `releases/<platform>/temple-maze-<platform>-<version>.zip`（零依赖 ZIP，根目录直接含 `index.html`） |
 | `game/scripts/portal-smoke.mjs` | 子路径托管 + 模拟 SDK 冒烟：启动、首次出征广告闸门、SDK 被拦截时的降级 |
 | `.github/workflows/build.yml` | baseline / PR：typecheck + test + build；`release/**` 且存在 `portal.config.json` 时额外打包 ZIP 并上传 artifact |
 
-触发约束：训练、回放、`?mode=lab`、`?mode=2d` 不触发 `runStart` / `runEnd`；恢复存档继续的征程不触发 `runStart`（页面加载不弹广告），但结束时会补一次 `runEnd`。广告只应放在自然断点（开始出征前、结算页、放弃回主界面时）。
+触发约束：训练不触发 `runStart` / `runEnd`；恢复存档继续的征程不触发 `runStart`（页面加载不弹广告），但结束时会补一次 `runEnd`。广告只应放在自然断点（开始出征前、结算页、放弃回主界面时）。
 
 ## 3. `portal.config.json` 与门户构建
 
@@ -109,5 +109,5 @@ git push origin release/gamemonetize --tags
 
 - ZIP 输出到 `releases/<platform>/`（根 `.gitignore` 已忽略 `releases/*/`），ZIP 根直接包含 `index.html` 与所有文件；版本、commit、sha256 由脚本打印。
 - `portal-smoke` 覆盖：`/portal/` 子路径下无 404、无未预期外链、SDK 脚本与 init 调用、点击「出征」经过 `runStart` 广告闸门后进入倒计时、SDK 被拦截时仍能启动并出征。
-- `smoke:release` 以离线 SW 和根路径为前提，是 baseline / web 构建的门槛；门户分支关闭了 SW 且使用相对路径，不适用，门户分支以 `portal-smoke` + 门户后台验证为准。
+- `smoke:release`（依赖旧 DOM 界面）已随 `baseline-pixi` 的界面迁移删除；baseline / web 构建的浏览器门槛改为 `smoke:pixi`、`smoke:pixi-hud`、`smoke:pixi-training`，规则与构建仍由 `typecheck`、`test`、`build` 把关。门户分支关闭了 SW 且使用相对路径，以 `portal-smoke` + 门户后台验证为准。
 - 门槛：`typecheck`、`test`、`build`、`pack-portal`、`portal-smoke` 全过，再做门户后台验证：GameMonetize 上传 ZIP → Verify Game → Request Activation；Y8 先建游戏拿到 appId/gameId 写入配置后再构建上传，并在门户页面实测广告时机与静音。

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { GameEngine } from "../src/core/engine";
 import { pointKey } from "../src/core/grid";
-import { debugArena } from "../src/data/levels/debugArena";
-import { createReplay, REPLAY_SEED, type ReplayEnding } from "../src/debug2d/replay";
+import { debugArena } from "./helpers/debugArena";
+import { createReplay, REPLAY_SEED, type ReplayEnding } from "./helpers/replay";
 
 function play(ending: ReplayEnding, fps: number) {
   const game = new GameEngine(debugArena, { difficulty: "normal", seed: REPLAY_SEED });
@@ -28,7 +28,7 @@ function play(ending: ReplayEnding, fps: number) {
   return { trace, catches, result: game.result, exit: game.exitGate, tile: game.player.tile };
 }
 
-describe("full debug arena runs with recorded input only", () => {
+describe("full arena runs with recorded input only", () => {
   for (const ending of ["cleared", "failed"] as const) {
     it(`matches the complete ${ending} route at 30, 60 and 120 fps`, () => {
       const reference = play(ending, 60);
