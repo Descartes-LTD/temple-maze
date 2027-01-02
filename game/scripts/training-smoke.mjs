@@ -62,7 +62,9 @@ async function exercise(touch, landscape = false) {
 
   try {
     await page.clock.install({ time: new Date("2026-02-01T10:00:00Z") });
-    await page.goto(process.env.SMOKE_URL ?? "http://127.0.0.1:5173/", { waitUntil: "networkidle" });
+    const domUrl = new URL(process.env.SMOKE_URL ?? "http://127.0.0.1:5173/");
+    domUrl.searchParams.set("ui", "dom");
+    await page.goto(domUrl.href, { waitUntil: "networkidle" });
     await page.clock.pauseAt(new Date("2026-02-01T10:01:00Z"));
     assert(await page.isVisible(".recommend"));
     if (touch) await click("#locale");

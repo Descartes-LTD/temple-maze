@@ -55,8 +55,9 @@ async function sample(realTime = false) {
 }
 try {
   // Only measure FPS with the real clock. Virtual time exercises long runs.
-  const url = new URL(process.env.SMOKE_URL ?? "http://127.0.0.1:5173/");
-  url.searchParams.set("mode", "lab");
+const url = new URL(process.env.SMOKE_URL ?? "http://127.0.0.1:5173/");
+url.searchParams.set("mode", "lab");
+url.searchParams.set("ui", "dom");
   await page.goto(url.href, { waitUntil: "networkidle" });
   await page.waitForSelector("#temple[data-tile]", { timeout: 6000 });
   await page.waitForSelector("#countdown[hidden]", { state:"attached" });

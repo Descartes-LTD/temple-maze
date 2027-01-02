@@ -7,9 +7,6 @@
  * TempleScene/Overlay to paint the current state. Gameplay rules and
  * persistence invariants live in `src/core`.
  */
-import "./temple.css";
-import "./qin.css";
-import "./mobile.css";
 import { Preferences } from "./preferences";
 import { relicArt } from "./procedural/relics";
 import { worldFor, styles } from "./procedural/themes";
@@ -76,7 +73,7 @@ export class TempleApp {
   private lessonSignature = "";
   private hub?: Sanctuary | PixiSanctuary;
   private hud?: PixiGameUI;
-  private readonly usePixi = new URLSearchParams(location.search).get("ui") === "pixi";
+  private readonly usePixi = new URLSearchParams(location.search).get("ui") !== "dom";
   private readyMs = 0;
   private last = 0;
   private paused = false;
@@ -101,6 +98,17 @@ export class TempleApp {
   };
 
   async start(root: HTMLElement) {
+    if (this.usePixi) {
+      await import("./pixi-base.css");
+    } else {
+      await Promise.all([
+        import("./temple.css"),
+        import("./qin.css"),
+        import("./mobile.css"),
+        import("./sanctuary.css"),
+        import("./training.css"),
+      ]);
+    }
     let warning = "";
     this.game = new GameEngine(debugArena, { difficulty: "normal", seed: pickRunSeed() });
     // `?mode=lab` is a developer route; portal builds always boot the campaign.

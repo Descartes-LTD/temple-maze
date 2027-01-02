@@ -16,7 +16,7 @@ page.on("console", (m) => {
   if (m.type() === "error") errors.push(m.text());
 });
 const base = process.env.SMOKE_URL ?? "http://127.0.0.1:5173/";
-const url = base + (base.includes("?") ? "&" : "?") + "ui=pixi";
+const url = base;
 try {
   await page.goto(url, { waitUntil: "networkidle" });
   await page.waitForFunction(() => window.__pixiHub && window.__pixiHub.keys().length > 0);

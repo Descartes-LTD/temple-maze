@@ -12,7 +12,8 @@ const {
 const {
   module: { temples, modes },
 } = await runnerImport("./src/data/levels/campaign.ts");
-const url = process.env.SMOKE_URL ?? "http://127.0.0.1:5173/";
+const url = new URL(process.env.SMOKE_URL ?? "http://127.0.0.1:5173/");
+url.searchParams.set("ui", "dom");
 const base = freshSave();
 base.language = "zh-CN";
 for (const id of temples)
@@ -52,7 +53,7 @@ try {
       }
     };
   });
-  await page.goto(url);
+  await page.goto(url.href);
   await page.waitForSelector("#depart");
   await load(base);
   await page.waitForSelector("#depart");

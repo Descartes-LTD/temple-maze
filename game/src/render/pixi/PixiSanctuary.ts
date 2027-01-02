@@ -7,6 +7,7 @@
  * between the two during the migration.
  */
 import { Application, Container, Graphics, Rectangle, Sprite, Text, Texture } from "pixi.js";
+import { Slider } from "@pixi/ui";
 import {
   BODY_FONT,
   PALETTE,
@@ -1149,49 +1150,33 @@ export class PixiSanctuary {
     valueT.x = trackX + trackW + 10;
     valueT.y = 4;
     node.addChild(labelT, valueT);
-    const track = new Container();
-    track.eventMode = "static";
-    track.cursor = "pointer";
-    track.hitArea = new Rectangle(-8, 0, trackW + 16, 28);
     const bg = new Graphics();
     const fill = new Graphics();
     const knob = new Graphics();
-    bg.roundRect(0, 10, trackW, 8, 4).fill({ color: 0x1a3b43, alpha: 0.95 }).stroke({ color: 0x9fbcb6, width: 1, alpha: 0.3 });
-    fill.roundRect(0, 10, trackW, 8, 4).fill({ color: PALETTE.gold, alpha: 0.9 });
-    knob.circle(0, 0, 9).fill({ color: PALETTE.goldBright, alpha: 1 }).stroke({ color: 0x4a3a1c, width: 1.5, alpha: 0.8 });
-    track.addChild(bg, fill, knob);
-    let current = value;
-    const paint = (v: number) => {
-      current = Math.max(0, Math.min(100, Math.round(v)));
-      const px = (current / 100) * trackW;
-      fill.width = Math.max(0.01, px);
-      knob.x = px;
-      knob.y = 14;
-      valueT.text = current + "%";
-      onInput(current);
-    };
-    const fromEvent = (globalX: number) => {
-      const local = track.toLocal({ x: globalX, y: 0 }).x;
-      paint((local / trackW) * 100);
-    };
-    let dragging = false;
-    track.on("pointerdown", (e) => {
-      dragging = true;
-      fromEvent(e.global.x);
+    bg.roundRect(0, 0, trackW, 8, 4).fill({ color: 0x1a3b43, alpha: 0.95 }).stroke({ color: 0x9fbcb6, width: 1, alpha: 0.3 });
+    fill.roundRect(0, 0, trackW, 8, 4).fill({ color: PALETTE.gold, alpha: 0.9 });
+    knob.circle(9, 9, 9).fill({ color: PALETTE.goldBright, alpha: 1 }).stroke({ color: 0x4a3a1c, width: 1.5, alpha: 0.8 });
+    const slider = new Slider({
+      bg,
+      fill,
+      slider: knob,
+      min: 0,
+      max: 100,
+      value,
+      step: 1,
+      width: trackW,
+      height: 8,
     });
-    track.on("pointermove", (e) => {
-      if (dragging) fromEvent(e.global.x);
+    slider.onChange.connect((v) => {
+      valueT.text = Math.round(v) + "%";
+      onInput(v);
     });
-    track.on("pointerup", () => {
-      dragging = false;
+    slider.onUpdate.connect((v) => {
+      valueT.text = Math.round(v) + "%";
     });
-    track.on("pointerupoutside", () => {
-      dragging = false;
-    });
-    paint(value);
-    track.x = trackX;
-    track.y = labelRoom ? 0 : 24;
-    node.addChild(track);
+    slider.x = trackX;
+    slider.y = labelRoom ? 0 : 24;
+    node.addChild(slider);
     node.height = labelRoom ? 28 : 24 + 28;
     return node;
   }

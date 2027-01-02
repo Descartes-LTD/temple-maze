@@ -41,7 +41,9 @@ for (const ch of route) {
 active.step -= 3;
 try {
   await page.clock.install();
-  await page.goto(process.env.SMOKE_URL ?? "http://127.0.0.1:5173/", { waitUntil: "networkidle" });
+  const domUrl = new URL(process.env.SMOKE_URL ?? "http://127.0.0.1:5173/");
+  domUrl.searchParams.set("ui", "dom");
+  await page.goto(domUrl.href, { waitUntil: "networkidle" });
   await page.waitForSelector("#depart");
   assert.equal(await page.innerText("#depart"), "Depart ›");
   assert.equal(await page.locator(".site:disabled").count(), 4);

@@ -25,12 +25,10 @@
 #temple.pixi-ui:not(.pixi-campaign) > #menu {
   z-index: 12 !important;
 }
-#temple.pixi-ui > #lesson {
-  z-index: 24 !important;
-}
+#temple.pixi-ui > #lesson,
 #temple.pixi-ui > #lesson-menu,
 #temple.pixi-ui > #bench {
-  z-index: 25 !important;
+  display: none !important;
 }
 #temple.pixi-ui > #graphics-lost {
   z-index: 30 !important;

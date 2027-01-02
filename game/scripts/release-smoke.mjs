@@ -26,7 +26,8 @@ const browser = await chromium.launch({
   args: ["--enable-unsafe-swiftshader"],
 });
 const server = await preview({ preview: { port: 4176, host: "127.0.0.1", open: false }, logLevel: "error" });
-const url = server.resolvedUrls.local[0];
+const url = new URL(server.resolvedUrls.local[0]);
+url.searchParams.set("ui", "dom");
 const context = await browser.newContext({
   viewport: { width: 844, height: 390 },
   deviceScaleFactor: 3,
@@ -91,7 +92,7 @@ async function layout(width, height, challenge = false) {
   if (challenge) assert(Math.abs(result.aspect - 16 / 9) < 0.005);
 }
 try {
-  await page.goto(url);
+  await page.goto(url.href);
   await page.waitForSelector("#depart");
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
   await context.setOffline(true);

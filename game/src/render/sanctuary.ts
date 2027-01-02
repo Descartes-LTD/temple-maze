@@ -3,7 +3,6 @@
  * challenge history, settings and Trial Court entry. It reads and writes only
  * through Campaign/SaveStore callbacks; it does not run the rules engine.
  */
-import "./sanctuary.css";
 import { Preferences, guardSymbols } from "./preferences";
 import { relicArt } from "./procedural/relics";
 import { monument } from "./procedural/illustrations";

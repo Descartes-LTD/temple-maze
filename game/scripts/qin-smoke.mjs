@@ -17,7 +17,8 @@ page.on("console", (m) => {
   if (m.type() === "error") errors.push(m.text());
 });
 const saveKey = "temple-maze.save";
-const url = process.env.SMOKE_URL ?? "http://127.0.0.1:5173/";
+const url = new URL(process.env.SMOKE_URL ?? "http://127.0.0.1:5173/");
+url.searchParams.set("ui", "dom");
 const photo = async (name) => {
   if (process.env.ART_SHOTS) await page.screenshot({ path: "docs/p5-" + name + ".png" });
 };
@@ -55,7 +56,7 @@ try {
       }
     };
   });
-  await page.goto(url, { waitUntil: "networkidle" });
+  await page.goto(url.href, { waitUntil: "networkidle" });
   await page.click('[data-page="settings"]');
   await page.click("#hub-sound");
   assert.equal(await page.getAttribute("#hub-sound", "aria-pressed"), "false");

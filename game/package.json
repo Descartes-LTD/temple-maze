@@ -27,7 +27,8 @@
     "test:watch": "vitest",
     "smoke:ui": "node scripts/ui-smoke.mjs",
     "smoke:pixi": "node scripts/pixi-hub-smoke.mjs",
-    "smoke:pixi-hud": "node scripts/pixi-hud-smoke.mjs"
+    "smoke:pixi-hud": "node scripts/pixi-hud-smoke.mjs",
+    "smoke:pixi-training": "node scripts/pixi-training-smoke.mjs"
   },
   "dependencies": {
     "@pixi/ui": "2.4.1",

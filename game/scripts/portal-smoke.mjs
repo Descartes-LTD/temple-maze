@@ -126,7 +126,7 @@ const server = createServer((req, res) => {
 });
 await new Promise((resolveReady) => server.listen(0, "127.0.0.1", resolveReady));
 const origin = `http://127.0.0.1:${server.address().port}`;
-const url = origin + PREFIX;
+const url = origin + PREFIX + "?ui=dom";
 
 const chrome = process.env.CHROME_PATH ?? "C:/Program Files/Google/Chrome/Application/chrome.exe";
 if (!existsSync(chrome)) {

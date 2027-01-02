@@ -3,7 +3,6 @@
  * practice bench. All text goes through i18n keys; state lives in
  * TrainingSession / TempleApp.
  */
-import "./training.css";
 import { relicArt } from "./procedural/relics";
 import { GRADE_KEYS, GRADE_STACK_LIMITS } from "../core/config";
 import type { TrainingSession } from "../core/training";

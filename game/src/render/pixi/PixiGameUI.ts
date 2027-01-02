@@ -122,6 +122,10 @@ export class PixiGameUI {
   private cdKey = "";
   private menu: Container = new Container();
   private menuSignature = "";
+  private lessonPanel: Container = new Container();
+  private lessonSig = "";
+  private trainingMenu: Container = new Container();
+  private trainingMenuSig = "";
   private toastHeight = 0;
   private toastWidth = 0;
 
@@ -190,6 +194,8 @@ export class PixiGameUI {
     }
     this.layoutKey = "";
     this.menuSignature = "";
+    this.lessonSig = "";
+    this.trainingMenuSig = "";
     this.layout();
   }
 
@@ -212,7 +218,21 @@ export class PixiGameUI {
   /* ------------------------- widget construction ------------------------- */
 
   private buildWidgets() {
-    this.root.addChild(this.stats, this.header, this.pauseBtn, this.mapPanel, this.pad, this.footer, this.effects, this.gear, this.toast, this.countdown, this.menu);
+    this.root.addChild(
+      this.stats,
+      this.header,
+      this.pauseBtn,
+      this.mapPanel,
+      this.pad,
+      this.footer,
+      this.effects,
+      this.gear,
+      this.toast,
+      this.countdown,
+      this.lessonPanel,
+      this.menu,
+      this.trainingMenu,
+    );
     this.buildStats();
     this.buildHeader();
     this.buildPause();
@@ -789,9 +809,250 @@ export class PixiGameUI {
     }
 
     this.syncMenu();
+    this.syncTraining();
   }
 
   private slotsEl?: HTMLElement;
+
+  private syncTraining() {
+    const temple = this.temple;
+    if (!temple) return;
+    const edge = Math.max(12, Math.min(34, this.W * 0.02));
+    const lesson = $("lesson");
+    const menuEl = $("lesson-menu");
+    const benchEl = $("bench");
+    const lessonVisible = !!lesson && !lesson.hidden;
+    if (!lessonVisible) {
+      this.lessonPanel.visible = false;
+      this.lessonSig = "";
+    } else if (lesson) {
+      const caption = lesson.querySelector("small")?.textContent ?? "";
+      const title = lesson.querySelector("strong")?.textContent ?? "";
+      const goal = lesson.querySelector("span")?.textContent ?? "";
+      const detailEl = lesson.querySelector<HTMLElement>(".detail");
+      const relicSlot = detailEl?.querySelector(".relic-slot");
+      const relicOwned = !!relicSlot?.querySelector("svg");
+      const detail = (detailEl?.textContent ?? "").replace(/\s+/g, " ").trim();
+      const buttons = [...lesson.querySelectorAll<HTMLButtonElement>("button[data-action]")].map((b) => ({
+        action: b.dataset.action ?? "",
+        label: b.textContent ?? "",
+        el: b,
+      }));
+      const sig = [caption, title, goal, detail, relicOwned, buttons.map((b) => b.label).join(","), this.W, this.H].join("#");
+      if (sig !== this.lessonSig) {
+        this.lessonSig = sig;
+        this.lessonPanel.removeChildren().forEach((c) => c.destroy({ children: true }));
+        this.lessonPanel.visible = true;
+        const small = this.W < 700;
+        const panelW = small ? this.W - edge * 2 : Math.min(348, this.W * 0.33);
+        const pad = 14;
+        const innerW = panelW - pad * 2;
+        const content = new Container();
+        let y = pad;
+        const capT = text(caption, { size: 11, color: PALETTE.textDim, width: innerW });
+        capT.x = pad;
+        capT.y = y;
+        content.addChild(capT);
+        y += capT.height + 2;
+        const titleT = text(title, { size: 18, title: true, color: PALETTE.goldBright, bold: true, width: innerW });
+        titleT.x = pad;
+        titleT.y = y;
+        content.addChild(titleT);
+        y += titleT.height + 4;
+        const goalT = text(goal, { size: 13, color: PALETTE.cream, width: innerW });
+        goalT.x = pad;
+        goalT.y = y;
+        content.addChild(goalT);
+        y += goalT.height + 6;
+        if (relicSlot) {
+          const rs = 44;
+          const box = new Graphics();
+          box.roundRect(pad, y, rs, rs, 6).fill({ color: 0x0b222a, alpha: 0.9 }).stroke({ color: 0xc99d5e, width: 1, alpha: 0.8 });
+          content.addChild(box);
+          if (relicOwned) {
+            const tex = this.relics.get("training");
+            if (tex) {
+              const s = new Sprite(tex);
+              s.width = s.height = rs - 8;
+              s.x = pad + 4;
+              s.y = y + 4;
+              content.addChild(s);
+            }
+          }
+          y += rs + 6;
+        } else if (detail) {
+          const detailT = text(detail, { size: 13, color: PALETTE.aqua, width: innerW, bold: true });
+          detailT.x = pad;
+          detailT.y = y;
+          content.addChild(detailT);
+          y += detailT.height + 6;
+        }
+        let bx = pad;
+        const btnW = buttons.length > 1 ? Math.max(96, (innerW - (buttons.length - 1) * 8) / buttons.length) : innerW;
+        for (const b of buttons) {
+          const btn = button(b.label, { style: "secondary", width: btnW, height: 34, size: 13 }, () => b.el.click());
+          btn.x = bx;
+          btn.y = y;
+          content.addChild(btn);
+          bx += btnW + 8;
+        }
+        y += 34 + pad;
+        const bg = new Graphics();
+        bg.roundRect(0, 0, panelW, y, 8).fill({ color: 0x07161d, alpha: 0.9 }).stroke({ color: PALETTE.gold, width: 1.5, alpha: 0.7 });
+        this.lessonPanel.addChild(bg, content);
+        const mapSize = this.expanded ? (small ? 150 : 215) : small ? 104 : 138;
+        this.lessonPanel.x = this.rect.x + edge;
+        this.lessonPanel.y = this.rect.y + (small ? edge + mapSize + 12 : edge);
+      }
+    }
+
+    const lessonMenuVisible = !!menuEl && !menuEl.hidden;
+    const benchVisible = !!benchEl && !benchEl.hidden;
+    if (!lessonMenuVisible && !benchVisible) {
+      this.trainingMenu.visible = false;
+      this.trainingMenuSig = "";
+      return;
+    }
+    const rootEl = lessonMenuVisible ? menuEl! : benchEl!;
+    const pane = rootEl.querySelector<HTMLElement>(".pane, .sheet") ?? rootEl;
+    const caption = pane.querySelector("small")?.textContent ?? "";
+    const title = pane.querySelector("h2")?.textContent ?? "";
+    const steps = [...pane.querySelectorAll<HTMLElement>(".steps span")].map((s) => ({
+      text: s.textContent ?? "",
+      checked: s.classList.contains("checked"),
+    }));
+    const lines = [...pane.querySelectorAll<HTMLElement>("p")].map((p) => p.textContent ?? "");
+    const limits = [...pane.querySelectorAll<HTMLElement>(".limits > div")].map((d) => d.textContent ?? "");
+    const items = [...pane.querySelectorAll<HTMLElement>(".bench-items")].map((d) => d.textContent ?? "");
+    const buttons = [...pane.querySelectorAll<HTMLButtonElement>("button[data-action]")].map((b) => ({
+      label: b.textContent ?? "",
+      el: b,
+    }));
+    const sig = [
+      lessonMenuVisible ? "menu" : "bench",
+      caption,
+      title,
+      steps.map((s) => s.text + s.checked).join("|"),
+      lines.join("|"),
+      limits.join("|"),
+      items.join("|"),
+      buttons.map((b) => b.label).join("|"),
+      this.W,
+      this.H,
+    ].join("#");
+    if (sig === this.trainingMenuSig) return;
+    this.trainingMenuSig = sig;
+    this.trainingMenu.removeChildren().forEach((c) => c.destroy({ children: true }));
+    this.trainingMenu.visible = true;
+    const dim = new Graphics();
+    dim.rect(this.rect.x, this.rect.y, this.W, this.H).fill({ color: 0x02090d, alpha: 0.55 });
+    this.trainingMenu.addChild(dim);
+    const panelW = Math.min(lessonMenuVisible ? 500 : 460, this.W - 28);
+    const pad = 20;
+    const innerW = panelW - pad * 2;
+    const content = new Container();
+    let y = pad;
+    const addNode = (node: Container, gap = 8) => {
+      node.x = 0;
+      node.y = y;
+      content.addChild(node);
+      y += node.height + gap;
+    };
+    const holder = (child: Container, gap = 8) => {
+      const h = new Container();
+      h.addChild(child);
+      h.height = child.height;
+      addNode(h, gap);
+    };
+    if (caption) holder(text(caption, { size: 12, color: PALETTE.gold, bold: true, width: innerW, align: "center" }), 6);
+    holder(text(title, { size: 25, title: true, color: PALETTE.cream, bold: true, width: innerW, align: "center" }), 8);
+    if (steps.length) {
+      const sc = new Container();
+      const cols = innerW < 360 ? 1 : 2;
+      const cw = (innerW - (cols - 1) * 8) / cols;
+      let maxH = 0;
+      steps.forEach((s, i) => {
+        const chip = text(s.text, { size: 12, color: s.checked ? PALETTE.good : PALETTE.text, width: cw - 12 });
+        const bg = panel(cw, chip.height + 10, { fill: s.checked ? 0x123c3d : PALETTE.panelDark, alpha: 0.8, border: s.checked ? PALETTE.good : 0x9fbcb6, radius: 5 });
+        const c = new Container();
+        c.addChild(bg);
+        chip.x = 6;
+        chip.y = 5;
+        c.addChild(chip);
+        c.height = chip.height + 10;
+        maxH = Math.max(maxH, c.height);
+        c.x = (i % cols) * (cw + 8);
+        c.y = Math.floor(i / cols) * (c.height + 6);
+        sc.addChild(c);
+      });
+      sc.height = Math.ceil(steps.length / cols) * (maxH + 6);
+      holder(sc, 8);
+    }
+    for (const line of lines) {
+      if (!line.trim()) continue;
+      holder(text(line, { size: 14, color: PALETTE.text, width: innerW, align: "center" }), 6);
+    }
+    if (limits.length) {
+      const grid = new Container();
+      const cw = innerW / limits.length;
+      let maxH = 0;
+      limits.forEach((line, i) => {
+        const tNode = text(line, { size: 12, color: PALETTE.text, width: cw - 8, align: "center" });
+        const bg = panel(cw - 6, tNode.height + 12, { fill: 0x0b1d24, alpha: 0.8, border: 0x9fbcb6, radius: 5 });
+        const c = new Container();
+        c.addChild(bg);
+        tNode.x = 4;
+        tNode.y = 6;
+        c.addChild(tNode);
+        c.height = tNode.height + 12;
+        maxH = Math.max(maxH, c.height);
+        c.x = i * cw;
+        c.y = 0;
+        grid.addChild(c);
+      });
+      grid.height = maxH;
+      holder(grid, 8);
+    }
+    for (const line of items) {
+      const box = new Container();
+      const tNode = text(line, { size: 13, color: PALETTE.text, width: innerW - 16 });
+      const bg = panel(innerW, tNode.height + 14, { fill: 0x0b1d24, alpha: 0.8, border: 0x9fbcb6, radius: 6 });
+      box.addChild(bg);
+      tNode.x = 8;
+      tNode.y = 7;
+      box.addChild(tNode);
+      box.height = tNode.height + 14;
+      holder(box, 6);
+    }
+    const primary = buttons.shift();
+    if (primary) {
+      const b = button(primary.label, { style: "primary", width: innerW, height: 44, size: 16 }, () => primary.el.click());
+      holder(b, 10);
+    }
+    const twoCol = innerW >= 320 && buttons.length > 1;
+    const colW = twoCol ? (innerW - 10) / 2 : innerW;
+    for (let i = 0; i < buttons.length; i += twoCol ? 2 : 1) {
+      const row = new Container();
+      const slice = buttons.slice(i, i + (twoCol ? 2 : 1));
+      slice.forEach((b, j) => {
+        const btn = button(b.label, { style: "secondary", width: colW, height: 38, size: 14 }, () => b.el.click());
+        btn.x = j * (colW + 10);
+        btn.y = 0;
+        row.addChild(btn);
+      });
+      row.height = 38;
+      holder(row, 8);
+    }
+    const panelH = y + pad - 8;
+    const bg = panel(panelW, panelH, { fill: PALETTE.panelDark, alpha: 0.97, border: PALETTE.gold, radius: 10 });
+    const panelRoot = new Container();
+    panelRoot.addChild(bg, content);
+    content.x = pad;
+    content.y = 0;
+    this.trainingMenu.addChild(panelRoot);
+    panelRoot.x = this.rect.x + (this.W - panelW) / 2;
+    panelRoot.y = this.rect.y + Math.max(10, (this.H - panelH) / 2);
+  }
 
   private syncMenu() {
     const menuEl = $("menu");

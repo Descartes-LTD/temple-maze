@@ -17,7 +17,7 @@ page.on("console", (m) => {
   if (m.type() === "error") errors.push(m.text());
 });
 const base = process.env.SMOKE_URL ?? "http://127.0.0.1:5173/";
-const url = base + (base.includes("?") ? "&" : "?") + "ui=pixi";
+const url = base;
 try {
   await page.goto(url, { waitUntil: "networkidle" });
   await page.waitForFunction(() => window.__pixiHub && window.__pixiHub.keys().length > 0);
@@ -45,7 +45,7 @@ try {
 
   await page.evaluate(() => window.__pixiHub.press("depart"));
   await page.waitForFunction(() => window.__pixiHub.open() === false);
-  await page.waitForSelector("#countdown", { state: "visible" });
+  await page.waitForFunction(() => document.getElementById("countdown")?.hidden === false);
   assert.deepEqual(errors, [], "console/page errors: " + JSON.stringify(errors));
   console.log("Pixi hub smoke passed: pages, pointer tab click and departure hand-off");
 } finally {

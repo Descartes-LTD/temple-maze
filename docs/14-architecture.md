@@ -12,7 +12,7 @@
 
 - `game/src/main.ts` 是唯一入口：先初始化 i18n；生产构建在离线启用时注册 `/sw.js`（门户构建 `portal.offline === false` 时不注册）；`?mode=2d` 加载 Canvas 2D `DebugApp`，默认加载 Three.js `TempleApp`。3D 路径先 `platform.init(app.platformHost)` 再 `app.start()`；3D 初始化失败时提供 `?mode=2d` 降级链接。
 - `game/src/platform/` 是平台接口层：`portal.ts`/`env.d.ts` 读取构建期 `__PORTAL__`，`types.ts` 定义适配器契约，`index.ts` 用 `import.meta.glob` 选中 `adapters/<platform>/index.ts` 并在缺失时回退 `none`。baseline 只有 `none` 适配器；`release/gamemonetize`、`release/y8` 分支各自新增适配器目录与 `game/portal.config.json`，不改 baseline 文件。训练、回放、`?mode=lab` 与 `?mode=2d` 不触发平台生命周期。
-- `game/src/render/TempleApp.ts` 负责浏览器壳层：生成 DOM/HUD、处理键盘和 Pointer 输入、驱动 `requestAnimationFrame`、连接存档/出征、音频、场景和小地图。规则逻辑不在这里。
+- `game/src/render/TempleApp.ts` 负责浏览器壳层：驱动 `requestAnimationFrame`、连接存档/出征、音频、场景和小地图。玩家界面默认由 `render/pixi/` 渲染（`PixiSanctuary` 庇护所、`PixiGameUI` HUD/暂停/结算/训练），旧 DOM/CSS 壳层保留为 `?ui=dom` 回退与状态/测试桥。规则逻辑不在这里。详见 [Pixi UI](../game/docs/pixi-ui.md)。
 - `game/src/core/` 是纯 TypeScript 规则与数据层，不依赖 Three.js；同一份核心同时服务 3D 正式流程和 2D 调试场。
 - `game/src/render/` 负责 Three.js 场景、相机、视野判定、程序化资源、音频、HUD/小地图和程序化插图。
 - `game/src/data/levels/` 保存关卡参数、固定种子布局、试炼房间和调试场配置；`src/i18n/` 保存 en / zh-CN 文案。

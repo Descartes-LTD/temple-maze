@@ -23,6 +23,7 @@ page.on("console", (message) => {
 
 const debugUrl = new URL(url);
 debugUrl.searchParams.set("mode", "2d");
+debugUrl.searchParams.set("ui", "dom");
 await page.goto(debugUrl.href, { waitUntil: "networkidle" });
 await page.waitForSelector("#tm-canvas");
 await page.waitForTimeout(300);
