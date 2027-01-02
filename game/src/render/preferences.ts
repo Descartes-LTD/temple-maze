@@ -39,21 +39,35 @@ export class Preferences {
       <p>${t("scene.symbolHint")}</p>
     </div>`;
   }
-  update(input: HTMLInputElement) {
-    const option = input.dataset.option;
+  set(option: "musicVolume" | "sfxVolume", value: number): void;
+  set(option: "motion" | "symbols", value: boolean): void;
+  set(
+    option: "musicVolume" | "sfxVolume" | "motion" | "symbols",
+    value: number | boolean,
+  ) {
     if (option === "musicVolume" || option === "sfxVolume") {
+      if (typeof value !== "number") return;
       const volumes: VolumeSettings = { musicVolume: this.musicVolume, sfxVolume: this.sfxVolume };
-      volumes[option] = input.valueAsNumber;
+      volumes[option] = Math.max(0, Math.min(100, Math.round(value)));
       this.musicVolume = volumes.musicVolume;
       this.sfxVolume = volumes.sfxVolume;
-      input.parentElement!.querySelector("output")!.textContent = input.valueAsNumber + "%";
-    } else if (option === "motion" || option === "symbols") this[option] = input.checked;
-    else return;
+    } else if (option === "motion" || option === "symbols") {
+      if (typeof value !== "boolean") return;
+      this[option] = value;
+    } else return;
     this.apply();
     try {
       localStorage.setItem(key, JSON.stringify(this));
     } catch {
       /* Session only. */
     }
+  }
+  update(input: HTMLInputElement) {
+    const option = input.dataset.option;
+    if (option === "musicVolume" || option === "sfxVolume") {
+      this.set(option, input.valueAsNumber);
+      input.parentElement!.querySelector("output")!.textContent = input.valueAsNumber + "%";
+    } else if (option === "motion" || option === "symbols") this.set(option, input.checked);
+    else return;
   }
 }

@@ -21,10 +21,12 @@ import { lessonHud, lessonMenu, practiceBench, trainingMarkup } from "./training
 import { Campaign, execute } from "../core/campaign";
 import { SaveStore, type Command } from "../core/save";
 import { Sanctuary, breakdown } from "./sanctuary";
+import type { PixiSanctuary } from "./pixi/PixiSanctuary";
 import { GameEngine, type GuardianRuntime } from "../core/engine";
 import { GRADE_KEYS, ITEM_DESC_KEYS, ITEM_NAME_KEYS, LOGIC_HZ, pickRunSeed } from "../core/config";
 import { createReplay, REPLAY_SEED, type ReplayEnding } from "../debug2d/replay";
-import type { Direction, Difficulty, Point } from "../core/types";
+import type { Direction, Difficulty, GuardianId, Point } from "../core/types";
+import type { Temple } from "../data/levels/campaign";
 import { debugArena, createChallengeLevel } from "../data/levels/debugArena";
 import { getLanguage, setLanguage, t } from "../i18n";
 import { loadAssets } from "./assets";
@@ -70,7 +72,7 @@ export class TempleApp {
   private training?: TrainingSession;
   private intro = false;
   private lessonSignature = "";
-  private hub?: Sanctuary;
+  private hub?: Sanctuary | PixiSanctuary;
   private readyMs = 0;
   private last = 0;
   private paused = false;
@@ -110,15 +112,21 @@ export class TempleApp {
           warning = t("hub.invalid");
         }
       }
-      this.hub = new Sanctuary(
+      const hubArgs = [
         c,
-        (seed) => this.depart(seed),
+        (seed?: number) => this.depart(seed),
         () => this.changeLanguage(root),
-        (id) => this.beginTrial(id),
+        (id: Trial) => this.beginTrial(id),
         this.audio,
         this.preferences,
-        (temple, role) => this.scene.guardianPortrait(temple, role),
-      );
+        (temple: Temple, role: GuardianId) => this.scene.guardianPortrait(temple, role),
+      ] as const;
+      if (new URLSearchParams(location.search).get("ui") === "pixi") {
+        const { PixiSanctuary } = await import("./pixi/PixiSanctuary");
+        this.hub = new PixiSanctuary(...hubArgs);
+      } else {
+        this.hub = new Sanctuary(...hubArgs);
+      }
       this.paused = true;
     }
     // A restored active expedition has already begun; it still owes one runEnd.
